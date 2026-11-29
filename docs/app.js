@@ -105,6 +105,15 @@
 
   function renderPicks(picks) {
     $('picks-date').textContent = picks && picks.trade_date ? '· ' + picks.trade_date : '';
+    // 选股日期比研报日期旧时说明一句（比如周末：选股停在上周五）。
+    var dateNote = $('picks-date-note');
+    if (picks && picks.trade_date && state.data && state.data.trade_date
+        && picks.trade_date !== state.data.trade_date) {
+      dateNote.textContent = '选股为 ' + picks.trade_date + '（最近交易日）；周末无交易，选股停在上周五。';
+      dateNote.hidden = false;
+    } else if (dateNote) {
+      dateNote.hidden = true;
+    }
     var brief = $('ai-brief');
     if (picks && picks.ai_brief) {
       // AI 复核的 ai_brief 是对象（{mode, headline, ...}），规则版是字符串。
@@ -126,7 +135,12 @@
             esc(p.name) + '</td><td>' + esc(p.final_score) + '</td><td>' + esc(p.industry || '') +
             '</td><td>' + esc(p.risk_level || '') + '</td><td>' + esc(p.ranking_reason || '') + '</td></tr>';
         }).join('');
-        return '<h3>' + esc(STRATEGY_NAMES[s.strategy] || s.strategy) + '（' + (s.picks || []).length + ' 只）</h3>' +
+        // 同一策略有两张表：规则筛选和 AI 复核，标题中文名相同、分数不同。
+        // 来源是 merge 时写的 source 字段（"ai" / "rules"）；老数据没有这
+        // 个字段时不猜、不标，只显示策略名。
+        var label = s.source === 'ai' ? 'AI 复核' : s.source === 'rules' ? '规则筛选' : '';
+        return '<h3>' + esc(STRATEGY_NAMES[s.strategy] || s.strategy) +
+          (label ? ' · ' + label : '') + '（' + (s.picks || []).length + ' 只）</h3>' +
           '<table><thead><tr><th>#</th><th>代码 / 名称</th><th>得分</th><th>行业</th><th>风险</th><th>入选理由</th></tr></thead><tbody>' +
           rows + '</tbody></table>';
       }).join('');
@@ -354,7 +368,9 @@
       var line = pts.map(function (p) { return X(idx[p.date]).toFixed(1) + ',' + Y(p.score).toFixed(1); }).join(' ');
       svg += '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
       pts.forEach(function (p, pi) {
-        var showLabel = n <= 10 || pi === 0 || pi === pts.length - 1;
+        // 只标每条线最后一个点（当天的值）：全标的话分数挨得近的
+        // （比如 48 和 46、37 和 35）在同一个 x 上会压在一起。
+        var showLabel = pi === pts.length - 1;
         svg += '<circle cx="' + X(idx[p.date]).toFixed(1) + '" cy="' + Y(p.score).toFixed(1) + '" r="3" fill="' + color + '"/>';
         if (showLabel) {
           svg += '<text x="' + X(idx[p.date]).toFixed(1) + '" y="' + (Y(p.score) - 7).toFixed(1) +
@@ -379,11 +395,34 @@
       stats.innerHTML = '';
       return;
     }
+    // track_comparison 是对象数组（上游口径），绝不能 JSON.stringify
+    // 直接贴出来——之前就是这么贴的，页面上全是原始 JSON。
+    function fmtPct(v) {
+      if (v == null || isNaN(v)) return '—';
+      return (v > 0 ? '+' : '') + Number(v).toFixed(1) + '%';
+    }
+    function windowCell(win) {
+      if (!win) return '—';
+      if (!win.sample_sufficient || (win.rules_excess_pct == null && win.ai_excess_pct == null)) {
+        return '<span class="muted">待验收（样本不足）</span>';
+      }
+      var cell = '规则 ' + fmtPct(win.rules_excess_pct) + ' / AI ' + fmtPct(win.ai_excess_pct);
+      if (win.paired_days) cell += '（' + win.paired_days + ' 天）';
+      return cell;
+    }
     box.innerHTML = track.history.slice(-10).reverse().map(function (day) {
-      var comps = (day.track_comparison || []).map(function (c) {
-        return esc(typeof c === 'string' ? c : JSON.stringify(c));
-      }).join('；');
-      return '<p><b>' + esc(day.date) + '</b> ' + (comps || '待验收') + '</p>';
+      var comps = (day.track_comparison || []).filter(function (c) { return c && typeof c === 'object'; });
+      if (!comps.length) return '<p><b>' + esc(day.date) + '</b> 待验收</p>';
+      var rows = comps.map(function (c) {
+        var wins = c.windows || {};
+        return '<tr><td><b>' + esc(STRATEGY_NAMES[c.strategy] || c.strategy || '') + '</b></td>' +
+          '<td>' + windowCell(wins['5']) + '</td>' +
+          '<td>' + windowCell(wins['10']) + '</td>' +
+          '<td>' + windowCell(wins['20']) + '</td></tr>';
+      }).join('');
+      return '<h3>' + esc(day.date) + '</h3>' +
+        '<table><thead><tr><th>策略</th><th>T+5 超额</th><th>T+10 超额</th><th>T+20 超额</th></tr></thead><tbody>' +
+        rows + '</tbody></table>';
     }).join('');
     var ss = track.strategy_stats || {};
     var names = Object.keys(ss);
@@ -397,7 +436,13 @@
   }
 
   function renderMarket(market) {
-    $('market-review').textContent = (market && market.review) || '暂无';
+    var box = $('market-review');
+    var review = (market && market.review) || '暂无';
+    // 数据缺失时复盘是 DSA 模板生成的，结论照样下，读起来自相矛盾；
+    // 原文不动，只在上面加一句提示。
+    var note = (market && market.data_missing)
+      ? '<p class="muted">今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。</p>' : '';
+    box.innerHTML = note + esc(review);
   }
 
   function renderPosition(position, risk) {

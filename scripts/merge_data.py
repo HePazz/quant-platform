@@ -29,7 +29,7 @@ latest.json 的 schema（schema_version=1）：
     "picks": {                     # AlphaSift DailyReport 的精简版
       "trade_date": ..., "stale": bool, "ai_brief": "...",
       "market_regime": {...}, "announcement_risks": [...],
-      "strategies": [{"strategy": "dual_low", "picks": [
+      "strategies": [{"strategy": "dual_low", "source": "ai", "picks": [
         {"rank":1,"code":"601997","name":"贵阳银行","final_score":78,
          "screen_score":80,"risk_level":"中","risk_flags":[],
          "industry":"银行","concepts":[],"ranking_reason":"..."}]}]
@@ -38,7 +38,9 @@ latest.json 的 schema（schema_version=1）：
       "002242": {"code":...,"name":...,"score":null,"advice":"...",
                  "summary":"...","html":"data/reports/2026-11-27/xxx.html"}
     },
-    "market": {"review": "..."},   # 大盘复盘文字（有才有）
+    "market": {"review": "...", "data_missing": False},  # 大盘复盘文字；
+      # 涨跌家数/成交额没采到时 DSA 会写明数据缺失、但结论句照样下，
+      # 这种情况下 data_missing 为 true，前端加一句提示，不改原文。
     "track_record": {...},         # evaluate_track.py 写的结果（T+5/T+10/T+20）
     "position": {...},             # position.py 写的结果
     "backtest": {...},             # backtest.py 写的结果
@@ -58,6 +60,25 @@ from pathlib import Path
 from common import load_json, now_cst_iso, repo_root, save_json, setup_logging, today_cst
 
 log = setup_logging("merge_data")
+
+# 大盘复盘是 DSA 模板生成的文字；涨跌家数/成交额没采到时，模板会写明
+# 数据缺失（比如“涨跌家数与成交额数据缺失”“成交额0亿元”），但结论句
+# 照样下（比如“指数集体飙升”），读起来自相矛盾。DSA 自己的排名也
+# 可能标错（比如“概念领跌”里混进正涨幅的）。我们不改上游的文字，
+# 只在这些标记出现时记 data_missing，让前端加一句提示。
+MARKET_DATA_MISSING_MARKERS = (
+    "数据缺失",
+    "数据未采集",
+    "数据为空",
+    "成交额0亿元",
+    "上涨0家",
+)
+
+
+def _market_data_missing(review: str) -> bool:
+    """复盘文字里有没有“数据没采到”的标记。"""
+    text = review or ""
+    return any(m in text for m in MARKET_DATA_MISSING_MARKERS)
 
 # 前端读 latest.json 时，先看这个字段就知道数据新不新鲜
 STALE_AFTER_HOURS = 26
@@ -81,7 +102,14 @@ def _pick_fields(pick: dict) -> dict:
 
 
 def _summarise_picks(report: dict | None) -> dict | None:
-    """把 AlphaSift DailyReport 精简成前端要的形状。"""
+    """把 AlphaSift DailyReport 精简成前端要的形状。
+
+    report.json 里同一策略会出现两次：llm_ranked=False 是纯规则筛选，
+    llm_ranked=True 是 AI 复核过的（LLM 重排）。两张表标题中文名相同、
+    分数不同，不标出来前端根本分不清，所以每条策略记一个 source
+    字段（"ai" / "rules"），前端按它标“AI 复核 / 规则筛选”。
+    注意：pick 自己的 llm_ranked 在 report.json 里没有，两张表都
+    是 False，不能用来区分——只能看策略这一层的 llm_ranked。"""
     if not isinstance(report, dict):
         return None
     strategies = []
@@ -93,6 +121,7 @@ def _summarise_picks(report: dict | None) -> dict | None:
             {
                 "strategy": strat.get("strategy", ""),
                 "market": strat.get("market", "cn"),
+                "source": "ai" if strat.get("llm_ranked") else "rules",
                 "picks": picks,
             }
         )
@@ -303,6 +332,9 @@ def _summarise_summary(summary: dict | None, trade_date_fallback: str) -> dict |
             {
                 "strategy": run.get("strategy", ""),
                 "market": run.get("market", "cn"),
+                # 和 _summarise_picks 一样：llm_ranked 的那次运行是 AI 排过的表，
+                # 没排过的是纯规则表；前端按 source 标“AI 复核 / 规则筛选”。
+                "source": "ai" if llm else "rules",
                 "picks": picks,
             }
         )
@@ -371,7 +403,10 @@ def merge(data_dir: Path, trade_date: str) -> dict:
         if dsa.get("watchlist"):
             latest["watchlist"] = dsa["watchlist"]
         if dsa.get("market_review"):
-            latest["market"] = {"review": dsa["market_review"]}
+            latest["market"] = {
+                "review": dsa["market_review"],
+                "data_missing": _market_data_missing(dsa["market_review"]),
+            }
         log.info("已并入研报：%d 只", len(dsa["reports"]))
     else:
         # 没解析出结构化数据，但 HTML 报告可能在：给前端留一个目录提示

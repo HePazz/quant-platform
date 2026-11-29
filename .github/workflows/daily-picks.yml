@@ -169,6 +169,15 @@ jobs:
       - name: 合并前端数据
         run: python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
 
+      - name: 重算仓位与风控（跟上当日选股）
+        # 2026-11-29 教训：position.py / risk.py 只在 19:22 的汇总建站跑，
+        # 选股这趟只跑 merge_data.py——而 merge 不动 position/risk 段落，
+        # 所以选股更新后仓位表还停在上一趟的选股上（22/37 行对不上，
+        # 当日选股里的名字都配不上，只剩代码）。选股这趟也要重算一次。
+        run: |
+          python scripts/position.py --date "${{ steps.date.outputs.date }}"
+          python scripts/risk.py --date "${{ steps.date.outputs.date }}"
+
       - name: 提交数据更新
         run: |
           git config user.name "github-actions[bot]"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -27,6 +27,7 @@
     <h2>今日选股 <span class="muted" id="picks-date"></span></h2>
     <p class="sched-line"><b>18:37 选股</b> · 选股 = 从全市场筛选股票。收盘后 AlphaSift 全市场筛选，出今日选股名单 + AI 复核 + 每只的风险等级和入选理由。</p>
     <p class="muted" id="picks-note">AlphaSift 盘后筛全市场 A 股（规则打分主、AI 复核副），供次日参考，不是 09:26 竞价选股。</p>
+    <p class="muted" id="picks-date-note" hidden></p>
     <div id="ai-brief" class="brief" hidden></div>
     <div id="picks-list"></div>
     <div id="announcement-risks" hidden>
@@ -150,6 +151,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
