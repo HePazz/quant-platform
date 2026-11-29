@@ -417,6 +417,12 @@ def merge(data_dir: Path, trade_date: str) -> dict:
         else:
             log.info("当日无研报产物（%s），保留旧值", reports_dir)
 
+    # 当日没有新 dsa.json 时沿用旧的大盘复盘：旧数据没有 data_missing 字段，
+    # 在这里补算一次，否则周末（无新研报）那条提示永远出不来。
+    market = latest.get("market")
+    if isinstance(market, dict) and market.get("review") and "data_missing" not in market:
+        market["data_missing"] = _market_data_missing(market["review"])
+
     # --- 尾盘检查 / 竞价复核（当日有才并入，没有就是 null）---
     intra = load_json(data_dir / "intraday" / f"{trade_date}.json")
     latest["intraday"] = intra if isinstance(intra, dict) else None
