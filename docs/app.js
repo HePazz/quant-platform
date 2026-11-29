@@ -108,7 +108,8 @@
   // 反转、momentum=趋势质量、RSI=相对强弱指标、PE=市盈率、PB=市净率、
   // MA<n>=<n>日均线。没见过的英文原样保留。
   var EN_CN = [['screen', '规则筛选'], ['reversal', '超跌反转'], ['momentum', '趋势质量'],
-    ['RSI', '相对强弱指标'], ['PE', '市盈率'], ['PB', '市净率']];
+    ['RSI', '相对强弱指标'], ['PE', '市盈率'], ['PB', '市净率'],
+    ['risk-on', '风险偏好'], ['beta', '贝塔']];
   function translateEn(text) {
     var out = text || '';
     EN_CN.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
@@ -488,7 +489,7 @@
     // 原文不动，只在上面加一句提示。
     var note = (market && market.data_missing)
       ? '<p class="muted">今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。</p>' : '';
-    box.innerHTML = note + esc(review);
+    box.innerHTML = note + esc(translateEn(review));
   }
 
   function renderPosition(position, risk) {

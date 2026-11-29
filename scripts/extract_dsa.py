@@ -201,6 +201,11 @@ _SOURCE_ID_CN = {
     "PB": "市净率",
     "ROE": "净资产收益率",
     "N/A": "无数据",
+    # 兜底：上面没列出的 “XXpartial / XXmissing” 混写（如技术partial、新闻
+    # missing、基本面partial），直接翻成部分/缺失。放最后，先跑上面的
+    # 专名（如 news_context_missing）再跑这两个，不会拆坏专名。
+    "partial": "部分",
+    "missing": "缺失",
 }
 
 
