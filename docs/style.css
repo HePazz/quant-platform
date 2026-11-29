@@ -164,3 +164,13 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
   main { padding: 10px; }
   table { font-size: 13px; }
 }
+
+/* 各区顶部的“几点生成 + 名字含义”行 */
+.sched-line { font-size: 13px; margin: 2px 0 8px; }
+.sched-line b { color: var(--accent); }
+.foot b { color: var(--accent); }
+
+/* 评分日变化 */
+.delta-up { color: #1a9e54; font-weight: 700; }
+.delta-down { color: #d62728; font-weight: 700; }
+.delta-flat { color: var(--muted); }

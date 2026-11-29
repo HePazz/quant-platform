@@ -93,6 +93,7 @@
     renderPicks(data.picks);
     renderAuction(data.auction);
     renderReports(data.reports, data.trade_date);
+    loadScoreHistory();
     renderIntraday(data.intraday);
     renderTrack(data.track_record);
     renderMarket(data.market);
@@ -221,6 +222,153 @@
         (r.advice ? '<p><b>建议：</b>' + esc(r.advice) + '</p>' : '') +
         (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + link + '</div>';
     }).join('');
+  }
+
+  var SCORE_COLORS = ['#0b5fff', '#1a9e54', '#e07b00', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#17becf'];
+
+  /* 评分日变化 + 评分走势：读 data/history.json 里的日期表，再读每天的
+   * data/days/<日期>.json（最近 30 天），从各天研报的 score 连出来。
+   * 不依赖最新那天的接口，和当前看哪一天无关。 */
+  function loadScoreHistory() {
+    var changeBox = $('score-change-box');
+    var trendBox = $('score-trend-box');
+    if (!changeBox || !trendBox) return;
+    changeBox.innerHTML = '<p class="muted">加载中…</p>';
+    trendBox.innerHTML = '<p class="muted">加载中…</p>';
+    loadJson('data/history.json').then(function (h) {
+      var dates = (h.dates || []).slice().sort();
+      if (!dates.length) throw new Error('no dates');
+      var useDates = dates.slice(-30);
+      return Promise.all(useDates.map(function (d) {
+        return loadJson('data/days/' + d + '.json').then(function (j) {
+          return { date: d, reports: j.reports || {} };
+        }).catch(function () { return null; });
+      })).then(function (days) {
+        days = days.filter(function (x) { return x; });
+        if (!days.length) throw new Error('no days');
+        renderScoreChange(days);
+        renderScoreTrend(days);
+      });
+    }).catch(function () {
+      changeBox.innerHTML = '<p class="muted">暂无历史评分。</p>';
+      trendBox.innerHTML = '<p class="muted">暂无历史评分。</p>';
+    });
+  }
+
+  function renderScoreChange(days) {
+    var box = $('score-change-box');
+    var today = days[days.length - 1];
+    if (!today) { box.innerHTML = '<p class="muted">暂无历史评分。</p>'; return; }
+    // 往前找最近一次评分有变化的那天（周末没跑分析时快照相同，跳过它）。
+    var prev = null;
+    for (var i = days.length - 2; i >= 0; i--) {
+      var diff = false;
+      var keys = Object.keys(today.reports);
+      for (var k = 0; k < keys.length; k++) {
+        var c = keys[k];
+        var a = today.reports[c] && today.reports[c].score;
+        var b = days[i].reports[c] && days[i].reports[c].score;
+        if (a != null && a !== b) { diff = true; break; }
+      }
+      if (diff) { prev = days[i]; break; }
+    }
+    if (!prev) prev = days.length >= 2 ? days[days.length - 2] : null;
+    var rows = state.watchlist.map(function (code) {
+      var r = today.reports[code];
+      if (!r || r.score == null) return null;
+      var p = prev && prev.reports[code];
+      return {
+        code: code,
+        name: state.watchlistNames[code] || r.name || '',
+        today: r.score,
+        prev: p ? p.score : null,
+      };
+    }).filter(function (x) { return x; });
+    if (!rows.length) {
+      box.innerHTML = '<p class="muted">暂无评分（等今天 18:07 的分析任务跑完）。</p>';
+      return;
+    }
+    var head = '<p class="muted">对比 ' + esc(today.date) + ' 与 ' + esc(prev ? prev.date : '—') +
+      ' 的研报评分：今天比上次涨了还是跌了几分。</p>';
+    box.innerHTML = head + '<table><thead><tr><th>股票</th><th>今日</th><th>上次</th><th>变化</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var delta = r.prev == null ? null : r.today - r.prev;
+        var cell = delta == null ? '<span class="muted">新加</span>'
+          : delta > 0 ? '<span class="delta-up">▲+' + delta + '</span>'
+          : delta < 0 ? '<span class="delta-down">▼' + delta + '</span>'
+          : '<span class="delta-flat">±0</span>';
+        return '<tr><td>' + esc(r.code) + ' ' + esc(r.name) + '</td><td>' + esc(r.today) + '</td><td>' +
+          (r.prev == null ? '—' : esc(r.prev)) + '</td><td>' + cell + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function renderScoreTrend(days) {
+    var box = $('score-trend-box');
+    var codes = state.watchlist.slice();
+    if (!codes.length) { box.innerHTML = '<p class="muted">暂无自选股。</p>'; return; }
+    var series = {};
+    codes.forEach(function (code) { series[code] = []; });
+    days.forEach(function (d) {
+      codes.forEach(function (code) {
+        var r = d.reports[code];
+        if (r && r.score != null) series[code].push({ date: d.date, score: r.score });
+      });
+    });
+    var drawable = codes.filter(function (c) { return series[c].length >= 2; });
+    var single = codes.filter(function (c) { return series[c].length === 1; });
+    if (!drawable.length) {
+      box.innerHTML = '<p class="muted">暂无走势：每只股至少要有 2 天评分才连得成线。' +
+        (single.length ? '只有 1 天评分：' + single.map(function (c) { return esc(c); }).join('、') + '。' : '') + '</p>';
+      return;
+    }
+    var all = [];
+    drawable.forEach(function (c) { series[c].forEach(function (p) { all.push(p.score); }); });
+    var lo = Math.max(0, Math.min.apply(null, all) - 5);
+    var hi = Math.min(100, Math.max.apply(null, all) + 5);
+    if (hi - lo < 10) { hi = Math.min(100, hi + 5); lo = Math.max(0, lo - 5); }
+    var W = 340, H = 200, PL = 34, PR = 10, PT = 14, PB = 22;
+    var dates = days.map(function (d) { return d.date; });
+    var n = dates.length;
+    function X(i) { return PL + (n <= 1 ? 0 : i * (W - PL - PR) / (n - 1)); }
+    function Y(s) { return PT + (hi - s) * (H - PT - PB) / (hi - lo); }
+    function shortDate(d) { return d.slice(5); }
+    var step = Math.max(1, Math.ceil(n / 8));
+    var svg = '';
+    var ticks = 4;
+    for (var t = 0; t <= ticks; t++) {
+      var v = lo + (hi - lo) * t / ticks;
+      var y = Y(v);
+      svg += '<line x1="' + PL + '" y1="' + y.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y.toFixed(1) +
+        '" stroke="var(--border)" stroke-width="1"' + (t > 0 && t < ticks ? ' stroke-dasharray="3 3"' : '') + '/>' +
+        '<text x="' + (PL - 5) + '" y="' + (y + 3).toFixed(1) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + Math.round(v) + '</text>';
+    }
+    dates.forEach(function (d, i) {
+      if (i % step !== 0 && i !== n - 1) return;
+      svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" font-size="10" fill="var(--muted)" text-anchor="middle">' + esc(shortDate(d)) + '</text>';
+    });
+    drawable.forEach(function (code, ci) {
+      var color = SCORE_COLORS[ci % SCORE_COLORS.length];
+      var pts = series[code];
+      var idx = {};
+      days.forEach(function (d, i) { idx[d.date] = i; });
+      var line = pts.map(function (p) { return X(idx[p.date]).toFixed(1) + ',' + Y(p.score).toFixed(1); }).join(' ');
+      svg += '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
+      pts.forEach(function (p, pi) {
+        var showLabel = n <= 10 || pi === 0 || pi === pts.length - 1;
+        svg += '<circle cx="' + X(idx[p.date]).toFixed(1) + '" cy="' + Y(p.score).toFixed(1) + '" r="3" fill="' + color + '"/>';
+        if (showLabel) {
+          svg += '<text x="' + X(idx[p.date]).toFixed(1) + '" y="' + (Y(p.score) - 7).toFixed(1) +
+            '" font-size="10" font-weight="700" fill="' + color + '" text-anchor="middle">' + p.score + '</text>';
+        }
+      });
+    });
+    var legend = drawable.map(function (code, ci) {
+      var color = SCORE_COLORS[ci % SCORE_COLORS.length];
+      return '<span style="color:' + color + ';">●</span> ' + esc(code) + ' ' + esc(state.watchlistNames[code] || '');
+    }).join(' &nbsp; ');
+    var note = single.length ? '<p class="muted">只有 1 天评分、暂无走势：' + single.map(function (c) { return esc(c); }).join('、') + '。</p>' : '';
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;">' + svg + '</svg>' +
+      '<div style="font-size:13px;margin-top:4px;line-height:1.9;">' + legend + '</div>' + note;
   }
 
   function renderTrack(track) {

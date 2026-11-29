@@ -139,6 +139,9 @@ jobs:
           # 本平台没有推送，报告只写进仓库，前端页面上看。
           alphasift daily-report \
             --pack-dir "${{ github.workspace }}/pack" \
+            --trade-date "${{ steps.date.outputs.date }}" \
+            --expected-trade-date "${{ steps.date.outputs.date }}" \
+            --allow-stale-pack \
             --runs-dir "${{ github.workspace }}/track/data/runs" \
             --output-json "${{ github.workspace }}/track/site/report.json" \
             --output-html "${{ github.workspace }}/track/site/daily_report.html" \

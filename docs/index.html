@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -25,6 +25,7 @@
 <main>
   <section class="card" id="sec-picks">
     <h2>今日选股 <span class="muted" id="picks-date"></span></h2>
+    <p class="sched-line"><b>18:37 选股</b> · 选股 = 从全市场筛选股票。收盘后 AlphaSift 全市场筛选，出今日选股名单 + AI 复核 + 每只的风险等级和入选理由。</p>
     <p class="muted" id="picks-note">AlphaSift 盘后筛全市场 A 股（规则打分主、AI 复核副），供次日参考，不是 09:26 竞价选股。</p>
     <div id="ai-brief" class="brief" hidden></div>
     <div id="picks-list"></div>
@@ -36,19 +37,30 @@
 
   <section class="card" id="sec-auction">
     <h2>开盘复核 <span class="muted" id="auction-date"></span></h2>
-    <p class="muted">每天 09:21 拉集合竞价，复核昨晚选股在当前竞价下还值不值得入；约 09:23 出结果，留两分钟竞价时间。结论按当时竞价状态算，不是 09:25 的最终开盘价。</p>
+    <p class="sched-line"><b>09:21 竞价复核</b> · 复核 = 重新核对。用 9:15–9:25 集合竞价的最新状态，复核昨晚选股今天还值不值得买，出每只股一个结论（值得入 / 谨慎减半 / 高开勿追 / 跳空走弱）+ 量比提示；约 09:23 出结果，留两分钟竞价时间。结论按当时竞价状态算，不是 09:25 的最终开盘价。</p>
     <div id="auction-box"></div>
   </section>
 
   <section class="card" id="sec-reports">
     <h2>自选股研报 <span class="muted" id="reports-date"></span></h2>
+    <p class="sched-line"><b>18:07 研报分析</b> · 研报 = 研究报告。收盘后对自选股做深度分析，出每只股评分 + 买卖建议 + 大盘复盘，每只可点开完整 HTML 报告。</p>
     <p class="muted">DSA 对自选股的深度研报（DeepSeek）。点标题看完整 HTML 报告。</p>
     <div id="reports-list"></div>
   </section>
 
+  <section class="card" id="sec-score-change">
+    <h2>评分日变化</h2>
+    <div id="score-change-box"><p class="muted">加载中…</p></div>
+  </section>
+
+  <section class="card" id="sec-score-trend">
+    <h2>评分走势</h2>
+    <div id="score-trend-box"><p class="muted">加载中…</p></div>
+  </section>
+
   <section class="card" id="sec-intraday">
     <h2>尾盘提醒 <span class="muted" id="intraday-date"></span></h2>
-    <p class="muted">每天 14:30 拉自选股盘中价，对照昨晚研报建议，提醒收盘前动手。</p>
+    <p class="sched-line"><b>14:30 尾盘检查</b> · 尾盘 = 收盘前最后一段交易时间。拿自选股当天的盘中价对照昨晚研报的建议，出每只股一句话提醒（上涨是减仓窗口 / 涨跌超 3% 注意波动等），提醒收盘前动手。</p>
     <div id="intraday-box"></div>
   </section>
 
@@ -65,8 +77,8 @@
   </section>
 
   <section class="card" id="sec-position">
-    <h2>仓位与风控</h2>
-    <p class="muted">半凯利仓位（单只 &lt;5%、单笔 ≤2%）与风控线（止损 8%、跟随止盈 5%）。只是建议，下单由你在券商 App 里决定。</p>
+    <h2>建议仓位与风控</h2>
+    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价那栏是空的，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
     <div id="position-list"></div>
     <div id="risk-checks"></div>
   </section>
@@ -132,11 +144,12 @@
 </dialog>
 
 <footer class="foot">
+  <p class="muted small"><b>19:22 汇总建站</b> · 汇总 = 把当天前面几趟的结果汇总到一起；建站 = 生成页面要读的数据。不产生新分析，汇总完刷新页面就能看到当天全部结果。周六日不开盘，五趟都不跑。</p>
   <p class="muted small">本平台只出买卖建议，不自动交易。选股与研报来自 AlphaSift 与 daily_stock_analysis（上游开源项目），数据以仓库定时运行的产物为准；历史战绩不代表未来收益。</p>
 </footer>
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
