@@ -113,7 +113,10 @@
   function translateEn(text) {
     var out = text || '';
     EN_CN.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
-    return out.replace(/MA(\d+)/g, '$1日均线');
+    out = out.replace(/MA(\d+)/g, '$1日均线');
+    // 大盘复盘里的 “行业板块领涨 Top 5” → “行业板块领涨前 5 名”。
+    out = out.replace(/ Top (\d+)/g, '前 $1 名');
+    return out;
   }
 
   function renderPicks(picks) {
