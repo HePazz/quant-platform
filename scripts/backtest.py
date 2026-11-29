@@ -93,7 +93,7 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         "note": "",
     }
     if not rows:
-        result["note"] = "没有任何已实现收益数据，回测暂无结果。等 track-record 积累后再看。"
+        result["note"] = "没有任何已实现收益数据，回测暂无结果。等历史战绩积累后再看。"
         log.info("回测：暂无数据")
     else:
         # 等权组合：按日期汇总当日平均净收益（扣成本），再连乘

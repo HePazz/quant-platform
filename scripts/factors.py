@@ -125,7 +125,7 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         "note": "",
     }
     if len(obs) < min_obs:
-        result["note"] = f"只有 {len(obs)} 条带未来收益的样本，少于 {min_obs} 条，不下结论。等 track-record 积累几周后再看。"
+        result["note"] = f"只有 {len(obs)} 条带未来收益的样本，少于 {min_obs} 条，不下结论。等历史战绩积累几周后再看。"
         log.info("因子检验：样本不足（%d 条）", len(obs))
     else:
         # 按日期分组算每天的 IC，再对每天的 IC 求均值/标准差得 ICIR

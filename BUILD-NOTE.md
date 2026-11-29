@@ -149,3 +149,5 @@ Actions 页 → 依次点 **每日分析（DSA）** 和 **每日选股（AlphaSi
 - AI 入选理由里的英文是上游策略键名和指标缩写，W-Tao 要求翻成中文。前端 `app.js` 加 `translateEn`（只改显示，不改存的数据）：screen→规则筛选、reversal→超跌反转、momentum→趋势质量、RSI→相对强弱指标、PE→市盈率、PB→市净率、MA<n>→<n>日均线；用在选股入选理由、研报 summary、AI 简报三处。实测：规则筛选 74分、超跌反转 84、趋势质量第一、相对强弱指标超买、市盈率 36.6、市净率0.56、20日均线、5日均线，页面上已无 screen/reversal/momentum/RSI/MA。
 - 报告页（extract_dsa.py 的 `_translate_source_ids`）同样加了这组映射，11-28 的 4 个 HTML 报告页已用新 extract 重新生成并核对过，diff 只有这些翻译（剩下 4 个 "PE" 是 `<!DOCTYPE html>` 里的，不是内容）。
 - 缓存版本：`app.js?v=10`、`style.css?v=2`。
+
+- 续（2026-11-29 17:41 W-Tao：剩下 track-record、ROE、N/A 也翻）：回测/因子那两句“等 track-record 积累后再看”改成“等历史战绩积累后再看”（backtest.py、factors.py 的 note 文案，改完要跑一次 build-site-data 重建数据才生效）；extract 的映射再加 ROE→净资产收益率、N/A→无数据，11-28 的 4 个 HTML 报告页已重新生成并核对过，diff 只有这两处。AlphaSift、DeepSeek、akshare、STOCK_LIST Secret、quant-platform 这些名字不动（专有名词/密钥名）。
