@@ -103,6 +103,18 @@
     resolveWatchlistNames();
   }
 
+  // AI 理由里的英文是上游策略键名和指标缩写，W-Tao 看不懂英文，页面上
+  // 翻成中文（只改显示，不改存的数据）：screen=规则筛选、reversal=超跌
+  // 反转、momentum=趋势质量、RSI=相对强弱指标、PE=市盈率、PB=市净率、
+  // MA<n>=<n>日均线。没见过的英文原样保留。
+  var EN_CN = [['screen', '规则筛选'], ['reversal', '超跌反转'], ['momentum', '趋势质量'],
+    ['RSI', '相对强弱指标'], ['PE', '市盈率'], ['PB', '市净率']];
+  function translateEn(text) {
+    var out = text || '';
+    EN_CN.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
+    return out.replace(/MA(\d+)/g, '$1日均线');
+  }
+
   function renderPicks(picks) {
     $('picks-date').textContent = picks && picks.trade_date ? '· ' + picks.trade_date : '';
     // 选股日期比研报日期旧时说明一句（比如周末：选股停在上周五）。
@@ -120,7 +132,7 @@
       // AI 复核的 ai_brief 是对象（{mode, headline, ...}），规则版是字符串。
       var briefText = typeof picks.ai_brief === 'string' ? picks.ai_brief
         : (picks.ai_brief.headline || picks.ai_brief.regime_interpretation || '');
-      brief.textContent = briefText;
+      brief.textContent = translateEn(briefText);
       brief.hidden = !briefText;
       // 简报是 AI 的观点（DeepSeek），和下面 DSA 的大盘复盘是两个来源、
       // 两种口径，标出来，免得两处结论看着像一个人说的。
@@ -152,7 +164,7 @@
           var riskCn = { low: '低', medium: '中', high: '高' }[p.risk_level] || p.risk_level || '';
           return '<tr><td>' + esc(p.rank) + '</td><td><b>' + esc(p.code) + '</b><br>' +
             esc(p.name) + '</td><td>' + esc(p.final_score) + '</td><td>' + esc(p.industry || '') +
-            '</td><td>' + esc(riskCn) + '</td><td>' + esc(p.ranking_reason || '') + '</td></tr>';
+            '</td><td>' + esc(riskCn) + '</td><td>' + esc(translateEn(p.ranking_reason || '')) + '</td></tr>';
         }).join('');
         // 同一策略有两张表：规则筛选和 AI 复核，标题中文名相同、分数不同。
         // 来源是 merge 时写的 source 字段（"ai" / "rules"）；老数据没有这
@@ -261,7 +273,7 @@
       return '<div class="report"><h3>' + esc(code) + ' ' + esc(r.name || '') +
         (r.score != null ? ' <span class="score">评分 ' + esc(r.score) + '</span>' : '') + '</h3>' +
         (r.advice ? '<p><b>建议：</b>' + esc(r.advice) + '</p>' : '') +
-        (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + link + '</div>';
+        (r.summary ? '<p>' + esc(translateEn(r.summary || '')) + '</p>' : '') + link + '</div>';
     }).join('');
   }
 
