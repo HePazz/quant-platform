@@ -28,6 +28,7 @@
     <p class="sched-line"><b>18:37 选股</b> · 选股 = 从全市场筛选股票。收盘后 AlphaSift 全市场筛选，出今日选股名单 + AI 复核 + 每只的风险等级和入选理由。</p>
     <p class="muted" id="picks-note">AlphaSift 盘后筛全市场 A 股（规则打分主、AI 复核副），供次日参考，不是 09:26 竞价选股。</p>
     <p class="muted" id="picks-date-note" hidden></p>
+    <div id="ai-brief-source" class="muted" hidden></div>
     <div id="ai-brief" class="brief" hidden></div>
     <div id="picks-list"></div>
     <div id="announcement-risks" hidden>
@@ -67,7 +68,7 @@
 
   <section class="card" id="sec-track">
     <h2>T+5 / T+10 / T+20 跟踪</h2>
-    <p class="muted">按 AlphaSift 口径验收：次日开盘价入场，扣除一字涨停；没到期的记待验收。</p>
+    <p class="muted">按 AlphaSift 口径验收：次日开盘价入场，扣除一字涨停；没到期的记待验收。每天只列当天有验收记录的策略，所以三天的行数不一样。</p>
     <div id="track-list"></div>
     <div id="strategy-stats"></div>
   </section>
@@ -79,7 +80,7 @@
 
   <section class="card" id="sec-position">
     <h2>建议仓位与风控 <span id="position-date"></span></h2>
-    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价那栏是空的，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
+    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价没法算，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
     <div id="position-list"></div>
     <div id="risk-checks"></div>
   </section>
@@ -151,6 +152,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

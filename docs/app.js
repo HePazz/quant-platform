@@ -92,7 +92,7 @@
     );
     renderPicks(data.picks);
     renderAuction(data.auction);
-    renderReports(data.reports, data.trade_date);
+    renderReports(data.reports, data.reports_date || data.trade_date);
     loadScoreHistory();
     renderIntraday(data.intraday);
     renderTrack(data.track_record);
@@ -115,17 +115,33 @@
       dateNote.hidden = true;
     }
     var brief = $('ai-brief');
+    var srcLabel = $('ai-brief-source');
     if (picks && picks.ai_brief) {
       // AI 复核的 ai_brief 是对象（{mode, headline, ...}），规则版是字符串。
       var briefText = typeof picks.ai_brief === 'string' ? picks.ai_brief
         : (picks.ai_brief.headline || picks.ai_brief.regime_interpretation || '');
       brief.textContent = briefText;
       brief.hidden = !briefText;
+      // 简报是 AI 的观点（DeepSeek），和下面 DSA 的大盘复盘是两个来源、
+      // 两种口径，标出来，免得两处结论看着像一个人说的。
+      if (srcLabel) {
+        if (typeof picks.ai_brief === 'object' && picks.ai_brief.mode === 'llm') {
+          srcLabel.textContent = 'AI 复核观点' + (picks.ai_brief.model ? '（' + picks.ai_brief.model + '）' : '') + '：';
+          srcLabel.hidden = false;
+        } else {
+          srcLabel.hidden = true;
+        }
+      }
     } else {
       brief.hidden = true;
+      if (srcLabel) srcLabel.hidden = true;
     }
     var box = $('picks-list');
     var strategies = (picks && picks.strategies) || [];
+    // 哪些策略有 AI 复核表：规则表有、AI 表没有的要说明一句，否则看起
+    // 来像漏了（低波质量、放量突破本次就没有 AI 复核）。
+    var aiStrategies = {};
+    strategies.forEach(function (s) { if (s.source === 'ai') aiStrategies[s.strategy] = true; });
     if (!strategies.length) {
       box.innerHTML = '<p class="muted">暂无选股数据（等今天 18:30 的选股任务跑完）。</p>';
     } else {
@@ -146,9 +162,14 @@
           (label ? ' · ' + label : '') + '（' + (s.picks || []).length + ' 只）</h3>';
         // 0 只入选时不画空表，写一句说明。
         if (!(s.picks || []).length) return head + '<p class="muted">今日无入选。</p>';
+        var tail = '';
+        // 规则表有、AI 表没有：说明一句，不是漏了（本次 AI 只复核了部分策略）。
+        if (s.source === 'rules' && !aiStrategies[s.strategy]) {
+          tail = '<p class="muted">本次无 AI 复核。</p>';
+        }
         return head +
           '<table><thead><tr><th>#</th><th>代码 / 名称</th><th>得分</th><th>行业</th><th>风险</th><th>入选理由</th></tr></thead><tbody>' +
-          rows + '</tbody></table>';
+          rows + '</tbody></table>' + tail;
       }).join('');
     }
     // announcement_risks 可能是数组（旧格式），也可能是对象
@@ -448,6 +469,9 @@
   function renderMarket(market) {
     var box = $('market-review');
     var review = (market && market.review) || '暂无';
+    // 旧数据里复盘末尾可能挂一个空的附录标题（【结构化数据附录（系统解
+    // 析用）】），后面没有任何内容，去掉它；新数据 extract 那边已经不写了。
+    review = review.replace(/\n?【结构化数据附录（系统解析用）】\s*$/, '');
     // 数据缺失时复盘是 DSA 模板生成的，结论照样下，读起来自相矛盾；
     // 原文不动，只在上面加一句提示。
     var note = (market && market.data_missing)

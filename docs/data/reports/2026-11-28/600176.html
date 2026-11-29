@@ -51,9 +51,9 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid #eee;color:#999;fon
 <table><thead><tr><th>行动窗口</th><th>当前动作</th><th>下次检查</th></tr></thead><tbody><tr><td>非交易日观察</td><td>禁止追高</td><td>2026-12-01（下一交易日）开盘后及收盘前</td></tr></tbody></table>
 <p><strong>观察条件</strong>:</p>
 <ul><li>下一交易日能否回踩27.40元（MA20）附近缩量企稳，而非放量跌破。</li><li>MA10能否上穿MA20，形成MA5&gt;MA10&gt;MA20的标准多头排列。</li><li>成交量能否恢复至正常水平，确认当日188.8倍放大是否为一次性冲量。</li><li>是否出现减持、业绩预告、监管处罚等公告，弥补新闻数据缺失。</li></ul>
-<p><strong>置信度理由</strong>: 技术数据为partial且含intraday_realtime_overlay，新闻数据missing，当前为非交易日，只能基于2026-11-27完整日线分析，置信度定为中。</p>
+<p><strong>置信度理由</strong>: 技术数据为部分且含盘中实时叠加，新闻数据缺失，当前为非交易日，只能基于2026-11-27完整日线分析，置信度定为中。</p>
 <p><strong>数据限制</strong>:</p>
-<ul><li>技术指标partial，部分实时叠加数据需保守使用。</li><li>新闻数据missing，无法进行消息面风险排查。</li><li>财报字段均为N/A，基本面判断受限。</li><li>成交量较昨日放大188.8倍，存在异常数据或一次性冲量可能。</li><li>technical: partial</li></ul>
+<ul><li>技术指标部分，部分实时叠加数据需保守使用。</li><li>新闻数据缺失，无法进行消息面风险排查。</li><li>财报字段均为N/A，基本面判断受限。</li><li>成交量较昨日放大188.8倍，存在异常数据或一次性冲量可能。</li><li>技术指标：部分</li></ul>
 <h3>🎯 作战计划</h3>
 <p><strong>📍 操作点位</strong></p>
 <table><thead><tr><th>操作点位</th><th>当前价</th></tr></thead><tbody><tr><td>🎯 理想买入点</td><td>27.40元附近（MA20回踩缩量企稳，同时等待MA10上穿MA20确认）。</td></tr><tr><td>🔵 次优买入点</td><td>26.66元附近（MA5），但须确认不有效跌破26.20元且均线转多。</td></tr><tr><td>🛑 止损位</td><td>26.20元（跌破MA10并确认）；已持仓者跌破27.20元先减仓。</td></tr><tr><td>🎊 目标位</td><td>29.55元（平均成本/套牢区），第二目标30.00元整数关口。</td></tr></tbody></table>
@@ -67,7 +67,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid #eee;color:#999;fon
 <p><strong>🐂 最强看多信号</strong>: MA5&gt;MA10且当日放量大涨、价格站上MA20 <strong>🐻 最强看空信号</strong>: 乖离率+6.60%超过5%且筹码分散、现价低于平均成本</p>
 <h3>🧩 关联板块</h3>
 <p>玻纤制造 / 玻璃玻纤 / 建筑材料 / 浙江板块 / PCB</p>
-<p><em>📋 数据来源：行情：腾讯；日线：storage.get_analysis_context；技术指标：partial（含intraday_realtime_overlay）；筹码：akshare；基本面：realtime_quote（partial）；新闻：缺失（news_context_missing）；大盘环境：market_review_runtime。</em></p>
+<p><em>📋 数据来源：行情：腾讯；日线：本地日线缓存；技术指标：部分（含盘中实时叠加）；筹码：akshare；基本面：实时行情（部分）；新闻：缺失（无新闻数据）；大盘环境：大盘复盘（运行时）。</em></p>
 <hr>
 <footer>由 quant-platform 从 DSA 研报生成 · 2026-11-28</footer>
 </main>

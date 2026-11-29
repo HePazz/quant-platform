@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import urllib.request
 from pathlib import Path
 
@@ -400,6 +401,10 @@ def merge(data_dir: Path, trade_date: str) -> dict:
     dsa = load_json(reports_dir / "dsa.json")
     if isinstance(dsa, dict) and dsa.get("reports"):
         latest["reports"] = dsa["reports"]
+        # 研报的实际日期就是这次并入的 dsa.json 所在的日期；周末没有新
+        # dsa.json 时沿用旧研报，reports_date 也沿用旧值，前端标题不再
+        # 拿当日 trade_date 充数（11-29 标题写 11-29、报告却是 11-28 的）。
+        latest["reports_date"] = trade_date
         if dsa.get("watchlist"):
             latest["watchlist"] = dsa["watchlist"]
         if dsa.get("market_review"):
@@ -422,6 +427,16 @@ def merge(data_dir: Path, trade_date: str) -> dict:
     market = latest.get("market")
     if isinstance(market, dict) and market.get("review") and "data_missing" not in market:
         market["data_missing"] = _market_data_missing(market["review"])
+
+    # 研报沿用旧值时 reports_date 也要沿用；老数据没有这个字段时从报告
+    # 链接里反推（data/reports/<日期>/<代码>.html），推不出来就留空，
+    # 前端回退到当日 trade_date。
+    if latest.get("reports") and not latest.get("reports_date"):
+        for _r in (latest.get("reports") or {}).values():
+            _m = re.search(r"data/reports/(\d{4}-\d{2}-\d{2})/", (_r or {}).get("html") or "")
+            if _m:
+                latest["reports_date"] = _m.group(1)
+                break
 
     # --- 尾盘检查 / 竞价复核（当日有才并入，没有就是 null）---
     intra = load_json(data_dir / "intraday" / f"{trade_date}.json")

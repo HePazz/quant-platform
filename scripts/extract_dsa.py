@@ -143,6 +143,7 @@ def _md_to_text(text: str) -> str:
     """把复盘 Markdown 粗转成纯文本（前端用 textContent 显示）：
     去标题/加粗/引用标记，表格行转成空格分隔的文本行（保留指数和
     板块数字），丢分隔行和文末脚注。"""
+    text = _translate_source_ids(text)
     lines = []
     for raw in text.splitlines():
         line = raw.strip()
@@ -164,7 +165,38 @@ def _md_to_text(text: str) -> str:
         line = line.replace("**", "").replace("__", "")
         line = re.sub(r"^>\s*", "", line)
         lines.append(line)
+    # 末尾挂一个空的附录标题（【结构化数据附录（系统解析用）】），后面
+    # 没有任何内容时去掉它，否则前端复盘正文最后一行悬着一个空标题。
+    while lines and lines[-1].strip() == "【结构化数据附录（系统解析用）】":
+        lines.pop()
     return "\n".join(lines).strip()
+
+
+# DSA 报告里的数据来源写的是内部标识（storage.get_analysis_context、
+# intraday_realtime_overlay、realtime_quote……），读起来像代码。只在
+# 生成展示文本/HTML 时把已知的标识翻成中文，不改原意；没见过的原样保留。
+_SOURCE_ID_CN = {
+    "storage.get_analysis_context": "本地日线缓存",
+    "intraday_realtime_overlay": "盘中实时叠加",
+    "market_review_runtime": "大盘复盘（运行时）",
+    "news_context_missing": "无新闻数据",
+    "realtime_quote": "实时行情",
+    "technical: partial": "技术指标：部分",
+    "技术指标：partial": "技术指标：部分",
+    "为partial": "为部分",
+    "指标partial": "指标部分",
+    "数据missing": "数据缺失",
+    "：missing": "：缺失",
+    "：partial": "：部分",
+    "（partial）": "（部分）",
+    "（missing）": "（缺失）",
+}
+
+
+def _translate_source_ids(text: str) -> str:
+    for src, cn in _SOURCE_ID_CN.items():
+        text = text.replace(src, cn)
+    return text
 
 
 def _split_stock_sections(text: str) -> dict[str, tuple[str, str]]:
@@ -251,6 +283,7 @@ def _md_section_to_html(body: str) -> str:
     1. 有序列表、GFM 表格、--- 分隔线、段落；行内支持
     **加粗** / *斜体* / `代码` / [链接](url)。
     """
+    body = _translate_source_ids(body)
     lines = body.splitlines()
     out: list[str] = []
     para: list[str] = []
