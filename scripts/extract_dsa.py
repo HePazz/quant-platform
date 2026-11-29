@@ -190,12 +190,22 @@ _SOURCE_ID_CN = {
     "：partial": "：部分",
     "（partial）": "（部分）",
     "（missing）": "（缺失）",
+    # AI/DSA 理由里的英文策略键名和指标缩写（W-Tao 看不懂英文，翻成中文）：
+    # screen=规则筛选、reversal=超跌反转、momentum=趋势质量、RSI=相对强
+    # 弱指标、PE=市盈率、PB=市净率。MA<n> 用下面的正则翻成 <n>日均线。
+    "screen": "规则筛选",
+    "reversal": "超跌反转",
+    "momentum": "趋势质量",
+    "RSI": "相对强弱指标",
+    "PE": "市盈率",
+    "PB": "市净率",
 }
 
 
 def _translate_source_ids(text: str) -> str:
     for src, cn in _SOURCE_ID_CN.items():
         text = text.replace(src, cn)
+    text = re.sub(r"MA(\d+)", r"\1日均线", text)
     return text
 
 
