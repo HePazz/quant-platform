@@ -86,9 +86,15 @@
     } catch (e) {}
     $('sample-banner').hidden = !data.sample;
     var gen = data.generated_at ? new Date(data.generated_at) : null;
+    // toLocaleString('zh-CN') 出来是 2026/11/29，和前面的 2026-11-29 混用，统一用 -。
+    function fmtDT(d) {
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+        p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
     setStatus(
       (data.trade_date ? data.trade_date + ' ' : '') +
-      (gen ? '更新于 ' + gen.toLocaleString('zh-CN', { hour12: false }) : '暂无数据')
+      (gen ? '更新于 ' + fmtDT(gen) : '暂无数据')
     );
     renderPicks(data.picks);
     renderAuction(data.auction);
@@ -267,6 +273,16 @@
     $('reports-date').textContent = tradeDate ? '· ' + tradeDate : '';
     var box = $('reports-list');
     var codes = Object.keys(reports || {});
+    // 卡片按自选股顺序排，别按数据字典的顺序乱排；不在自选股里的排最后。
+    var order = {};
+    state.watchlist.forEach(function (c, i) { order[c] = i; });
+    codes.sort(function (a, b) {
+      var x = order[a], y = order[b];
+      if (x == null && y == null) return a < b ? -1 : 1;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return x - y;
+    });
     if (!codes.length) {
       box.innerHTML = '<p class="muted">暂无研报（等今天 18:00 的分析任务跑完）。</p>';
       return;
@@ -286,12 +302,37 @@
   /* 评分日变化 + 评分走势：读 data/history.json 里的日期表，再读每天的
    * data/days/<日期>.json（最近 30 天），从各天研报的 score 连出来。
    * 不依赖最新那天的接口，和当前看哪一天无关。 */
+  // 周末/节假日没跑分析时，当天的快照和上一天完全相同（顺延）。
+  // “今天”取最近一次评分真正变了的那天，走势图也不画顺延的假点。
+  function effectiveDays(days) {
+    function same(a, b) {
+      var codes = state.watchlist.slice();
+      for (var i = 0; i < codes.length; i++) {
+        var c = codes[i];
+        var x = a.reports[c] && a.reports[c].score;
+        var y = b.reports[c] && b.reports[c].score;
+        if (x !== y) return false;
+      }
+      return true;
+    }
+    var out = days.slice();
+    while (out.length >= 2 && same(out[out.length - 1], out[out.length - 2])) out.pop();
+    return out;
+  }
+
   function loadScoreHistory() {
     var changeBox = $('score-change-box');
     var trendBox = $('score-trend-box');
     if (!changeBox || !trendBox) return;
     changeBox.innerHTML = '<p class="muted">加载中…</p>';
     trendBox.innerHTML = '<p class="muted">加载中…</p>';
+    // 8 秒还没回来就当加载失败，写清楚，别一直“加载中…”。
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      changeBox.innerHTML = '<p class="muted">历史评分加载超时，请刷新重试。</p>';
+      trendBox.innerHTML = '<p class="muted">历史评分加载超时，请刷新重试。</p>';
+    }, 8000);
     loadJson('data/history.json').then(function (h) {
       var dates = (h.dates || []).slice().sort();
       if (!dates.length) throw new Error('no dates');
@@ -303,10 +344,13 @@
       })).then(function (days) {
         days = days.filter(function (x) { return x; });
         if (!days.length) throw new Error('no days');
+        days = effectiveDays(days);
+        done = true; clearTimeout(timer);
         renderScoreChange(days);
         renderScoreTrend(days);
       });
     }).catch(function () {
+      done = true; clearTimeout(timer);
       changeBox.innerHTML = '<p class="muted">暂无历史评分。</p>';
       trendBox.innerHTML = '<p class="muted">暂无历史评分。</p>';
     });
@@ -346,8 +390,9 @@
       return;
     }
     var head = '<p class="muted">对比 ' + esc(today.date) + ' 与 ' + esc(prev ? prev.date : '—') +
-      ' 的研报评分：今天比上次涨了还是跌了几分。</p>';
-    box.innerHTML = head + '<table><thead><tr><th>股票</th><th>今日</th><th>上次</th><th>变化</th></tr></thead><tbody>' +
+      ' 的研报评分：涨了还是跌了几分。</p>';
+    box.innerHTML = head + '<table><thead><tr><th>股票</th><th>' + esc(today.date.slice(5)) + '</th><th>' +
+      esc(prev ? prev.date.slice(5) : '—') + '</th><th>变化</th></tr></thead><tbody>' +
       rows.map(function (r) {
         var delta = r.prev == null ? null : r.today - r.prev;
         var cell = delta == null ? '<span class="muted">新加</span>'
@@ -380,9 +425,9 @@
     }
     var all = [];
     drawable.forEach(function (c) { series[c].forEach(function (p) { all.push(p.score); }); });
-    var lo = Math.max(0, Math.min.apply(null, all) - 5);
-    var hi = Math.min(100, Math.max.apply(null, all) + 5);
-    if (hi - lo < 10) { hi = Math.min(100, hi + 5); lo = Math.max(0, lo - 5); }
+    // Y 轴取 10 的整倍数，刻度均匀（20、30、40……），别出 24、32、41 这种数。
+    var lo = Math.max(0, Math.floor((Math.min.apply(null, all) - 5) / 10) * 10);
+    var hi = Math.min(100, Math.ceil((Math.max.apply(null, all) + 5) / 10) * 10);
     var W = 340, H = 200, PL = 34, PR = 10, PT = 14, PB = 22;
     var dates = days.map(function (d) { return d.date; });
     var n = dates.length;
@@ -508,7 +553,12 @@
         if (p.code && p.name && !names[p.code]) names[p.code] = p.name;
       });
     });
-    box.innerHTML = codes.length
+    // 仓位标题是仓位表的日期，选股可能比它旧（周末：仓位 11-29、选股 11-27），
+    // 不说明口径会以为仓位是按今天选股算的。
+    var picksDate = state.data && state.data.picks && state.data.picks.trade_date;
+    var basisNote = (picksDate && position && position.trade_date && picksDate !== position.trade_date)
+      ? '<p class="muted">仓位按 ' + esc(picksDate) + ' 的选股算（最近交易日）。</p>' : '';
+    box.innerHTML = basisNote + (codes.length
       ? '<table><thead><tr><th>代码</th><th>建议仓位</th><th>止损</th><th>跟随止盈</th><th>依据</th></tr></thead><tbody>' +
         codes.map(function (code) {
           var p = positions[code];
@@ -517,7 +567,7 @@
             esc(p.stop_loss_pct) + '%</td><td>+' + esc(p.trailing_take_profit_pct) + '%</td><td>' +
             esc(p.note || p.source || '') + '</td></tr>';
         }).join('') + '</tbody></table>'
-      : '<p class="muted">暂无仓位建议（等跟踪数据积累）。</p>';
+      : '<p class="muted">暂无仓位建议（等跟踪数据积累）。</p>');
     var checks = (risk && risk.account_checks) || [];
     $('risk-checks').innerHTML = checks.length
       ? '<h3>账户级风控线（自己对照券商 App）</h3><ul>' +

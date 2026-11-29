@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -93,7 +93,7 @@
 
   <section class="card" id="sec-watchlist">
     <h2>自选股管理</h2>
-    <p class="muted">下面是当前自选股（刚保存过会按你保存的显示）。改完点“保存到仓库”，会写回仓库的 STOCK_LIST Secret，下次定时运行生效。要改需要先在设置里贴 GitHub 令牌（只存在你自己浏览器里）。</p>
+    <p class="muted">下面是当前自选股（刚保存过会按你保存的显示）。改完点“保存到仓库”，会写回仓库的 STOCK_LIST 密钥，下次定时运行生效。要改需要先在设置里贴 GitHub 令牌（只存在你自己浏览器里）。</p>
     <div id="watchlist-list"></div>
     <div class="row">
       <input id="new-code" type="text" inputmode="numeric" placeholder="加一只：6 位代码，如 000001" maxlength="6">
@@ -152,6 +152,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
