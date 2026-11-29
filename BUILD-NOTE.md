@@ -143,3 +143,9 @@ Actions 页 → 依次点 **每日分析（DSA）** 和 **每日选股（AlphaSi
 6. **T+ 表三天行数不同无说明**：说明里加一句“每天只列当天有验收记录的策略，所以三天的行数不一样。”
 7. **报告页混英文内部标识**：`extract_dsa.py` 加 `_SOURCE_ID_CN` 映射（storage.get_analysis_context→本地日线缓存、intraday_realtime_overlay→盘中实时叠加、realtime_quote→实时行情、market_review_runtime→大盘复盘（运行时）、news_context_missing→无新闻数据、technical: partial→技术指标：部分等），只翻已知的标识，没见过的原样保留；11-28 的 4 个 HTML 报告页已用新 extract 重新生成并核对过，diff 只有这些翻译。**主站 AI 入选理由里的英文片段（screen、reversal、momentum）是 AI 原文，没动**——那是 AI 自己写的理由，改写等于篡改 AI 的话。
 - 缓存版本：`app.js?v=9`、`style.css?v=2`。
+
+## 十一、2026-11-29 英文翻译（W-Tao：看不懂英文）
+
+- AI 入选理由里的英文是上游策略键名和指标缩写，W-Tao 要求翻成中文。前端 `app.js` 加 `translateEn`（只改显示，不改存的数据）：screen→规则筛选、reversal→超跌反转、momentum→趋势质量、RSI→相对强弱指标、PE→市盈率、PB→市净率、MA<n>→<n>日均线；用在选股入选理由、研报 summary、AI 简报三处。实测：规则筛选 74分、超跌反转 84、趋势质量第一、相对强弱指标超买、市盈率 36.6、市净率0.56、20日均线、5日均线，页面上已无 screen/reversal/momentum/RSI/MA。
+- 报告页（extract_dsa.py 的 `_translate_source_ids`）同样加了这组映射，11-28 的 4 个 HTML 报告页已用新 extract 重新生成并核对过，diff 只有这些翻译（剩下 4 个 "PE" 是 `<!DOCTYPE html>` 里的，不是内容）。
+- 缓存版本：`app.js?v=10`、`style.css?v=2`。
