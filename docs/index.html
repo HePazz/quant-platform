@@ -78,7 +78,7 @@
   </section>
 
   <section class="card" id="sec-position">
-    <h2>建议仓位与风控</h2>
+    <h2>建议仓位与风控 <span id="position-date"></span></h2>
     <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价那栏是空的，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
     <div id="position-list"></div>
     <div id="risk-checks"></div>
@@ -151,6 +151,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

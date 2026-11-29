@@ -131,16 +131,22 @@
     } else {
       box.innerHTML = strategies.map(function (s) {
         var rows = (s.picks || []).map(function (p) {
+          // 上游 AI 的风险等级是英文 low / medium / high，页面上翻成中文；
+          // 规则版已经是中文（低/中/中高/高），原样显示。
+          var riskCn = { low: '低', medium: '中', high: '高' }[p.risk_level] || p.risk_level || '';
           return '<tr><td>' + esc(p.rank) + '</td><td><b>' + esc(p.code) + '</b><br>' +
             esc(p.name) + '</td><td>' + esc(p.final_score) + '</td><td>' + esc(p.industry || '') +
-            '</td><td>' + esc(p.risk_level || '') + '</td><td>' + esc(p.ranking_reason || '') + '</td></tr>';
+            '</td><td>' + esc(riskCn) + '</td><td>' + esc(p.ranking_reason || '') + '</td></tr>';
         }).join('');
         // 同一策略有两张表：规则筛选和 AI 复核，标题中文名相同、分数不同。
         // 来源是 merge 时写的 source 字段（"ai" / "rules"）；老数据没有这
         // 个字段时不猜、不标，只显示策略名。
         var label = s.source === 'ai' ? 'AI 复核' : s.source === 'rules' ? '规则筛选' : '';
-        return '<h3>' + esc(STRATEGY_NAMES[s.strategy] || s.strategy) +
-          (label ? ' · ' + label : '') + '（' + (s.picks || []).length + ' 只）</h3>' +
+        var head = '<h3>' + esc(STRATEGY_NAMES[s.strategy] || s.strategy) +
+          (label ? ' · ' + label : '') + '（' + (s.picks || []).length + ' 只）</h3>';
+        // 0 只入选时不画空表，写一句说明。
+        if (!(s.picks || []).length) return head + '<p class="muted">今日无入选。</p>';
+        return head +
           '<table><thead><tr><th>#</th><th>代码 / 名称</th><th>得分</th><th>行业</th><th>风险</th><th>入选理由</th></tr></thead><tbody>' +
           rows + '</tbody></table>';
       }).join('');
@@ -358,7 +364,9 @@
     }
     dates.forEach(function (d, i) {
       if (i % step !== 0 && i !== n - 1) return;
-      svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" font-size="10" fill="var(--muted)" text-anchor="middle">' + esc(shortDate(d)) + '</text>';
+      // 首尾两个标签分别左对齐 / 右对齐，否则 "11-29" 会被卡片右缘切掉一半。
+      var anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+      svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" font-size="10" fill="var(--muted)" text-anchor="' + anchor + '">' + esc(shortDate(d)) + '</text>';
     });
     drawable.forEach(function (code, ci) {
       var color = SCORE_COLORS[ci % SCORE_COLORS.length];
@@ -370,11 +378,13 @@
       pts.forEach(function (p, pi) {
         // 只标每条线最后一个点（当天的值）：全标的话分数挨得近的
         // （比如 48 和 46、37 和 35）在同一个 x 上会压在一起。
+        // 最后一个点的标签右对齐，避免被卡片右缘切掉。
         var showLabel = pi === pts.length - 1;
+        var labelAnchor = idx[p.date] === n - 1 ? 'end' : 'middle';
         svg += '<circle cx="' + X(idx[p.date]).toFixed(1) + '" cy="' + Y(p.score).toFixed(1) + '" r="3" fill="' + color + '"/>';
         if (showLabel) {
           svg += '<text x="' + X(idx[p.date]).toFixed(1) + '" y="' + (Y(p.score) - 7).toFixed(1) +
-            '" font-size="10" font-weight="700" fill="' + color + '" text-anchor="middle">' + p.score + '</text>';
+            '" font-size="10" font-weight="700" fill="' + color + '" text-anchor="' + labelAnchor + '">' + p.score + '</text>';
         }
       });
     });
@@ -447,6 +457,7 @@
 
   function renderPosition(position, risk) {
     var box = $('position-list');
+    $('position-date').textContent = position && position.trade_date ? '· ' + position.trade_date : '';
     var positions = (position && position.positions) || {};
     var codes = Object.keys(positions);
     // 仓位表本身只存代码，名字从当日选股里找；找不到的只显示代码
