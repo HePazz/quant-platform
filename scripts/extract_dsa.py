@@ -176,6 +176,13 @@ def _md_to_text(text: str) -> str:
 # intraday_realtime_overlay、realtime_quote……），读起来像代码。只在
 # 生成展示文本/HTML 时把已知的标识翻成中文，不改原意；没见过的原样保留。
 _SOURCE_ID_CN = {
+    # 标识后面直接跟中文、没括号的（如 storage.get_analysis_context日线、
+    # market_review_runtime大盘摘要），要整段一起翻，不然会翻成
+    # “本地日线缓存日线”“大盘复盘（运行时）大盘摘要”这种重复。放最前面，
+    # 先跑长串再跑短的。
+    "storage.get_analysis_context日线": "本地日线缓存",
+    "market_review_runtime大盘摘要": "大盘复盘（运行时）",
+    "realtime_quote基本面（部分）": "实时行情（基本面，部分）",
     "storage.get_analysis_context": "本地日线缓存",
     "intraday_realtime_overlay": "盘中实时叠加",
     "market_review_runtime": "大盘复盘（运行时）",
