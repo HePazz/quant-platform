@@ -178,3 +178,15 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
 /* 长串无空格文本（比如没断行的 JSON）会把页面撑宽、横向溢出；
  * 允许在任意字符处断行。不要用 overflow-x: hidden 藏问题。 */
 #track-list, #risks-list, .brief, td { overflow-wrap: anywhere; }
+
+/* 选股表：排名/代码/得分/风险是短数字和短词，不许拦腰折断；
+ * 入选理由才允许断行。之前 td 全加 overflow-wrap: anywhere，
+ * 把 76.51 拆成“76.5”/“1”了。 */
+#picks-list th { white-space: nowrap; }
+#picks-list td:nth-child(1), #picks-list td:nth-child(2),
+#picks-list td:nth-child(3), #picks-list td:nth-child(5) { white-space: nowrap; }
+#picks-list td { overflow-wrap: break-word; }
+
+/* 自选股输入框要占满行宽，不然占位文字“加一只：6 位代码，如 000001”
+ * 末尾的 1 会被框宽裁掉。 */
+#new-code { flex: 1; min-width: 180px; }
