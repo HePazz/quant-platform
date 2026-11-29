@@ -537,7 +537,34 @@
     // 原文不动，只在上面加一句提示。
     var note = (market && market.data_missing)
       ? '<p class="muted">今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。</p>' : '';
-    box.innerHTML = note + esc(translateEn(review));
+    var html = esc(translateEn(review));
+    // 复盘里的指数表是纯文本行（“指数 最新 涨跌幅 …”起头、接着 6 行
+    // 指数），直接贴出来数字挤在一起。认出这几行，画成真正的表格；
+    // 认不出来就原样贴（和原来一样），不报错。
+    var lines = html.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var t = lines[i].trim();
+      if (t.indexOf('指数 最新 涨跌幅') !== 0) continue;
+      var head = t.split(/\s+/);
+      var rows = [];
+      var j = i + 1;
+      while (j < lines.length) {
+        var m = lines[j].trim().match(/^(\S+)\s+([\d.]+)\s+(\S+)\s+([+-][\d.]+%)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+%)\s+([\d.]+)$/);
+        if (!m) break;
+        rows.push(m.slice(1));
+        j++;
+      }
+      if (!rows.length) break;
+      var table = '<table><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        rows.map(function (r) {
+          // 第 3 列是 🟢/🔴 + 涨跌幅，拼成一格。
+          var cells = [r[0], r[1], r[2] + ' ' + r[3], r[4], r[5], r[6], r[7], r[8]];
+          return '<tr>' + cells.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table>';
+      lines.splice(i, j - i, table);
+      break;
+    }
+    box.innerHTML = note + lines.join('\n');
   }
 
   function renderPosition(position, risk) {
