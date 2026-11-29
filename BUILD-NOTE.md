@@ -153,3 +153,5 @@ Actions 页 → 依次点 **每日分析（DSA）** 和 **每日选股（AlphaSi
 - 续（2026-11-29 17:41 W-Tao：剩下 track-record、ROE、N/A 也翻）：回测/因子那两句“等 track-record 积累后再看”改成“等历史战绩积累后再看”（backtest.py、factors.py 的 note 文案，改完要跑一次 build-site-data 重建数据才生效）；extract 的映射再加 ROE→净资产收益率、N/A→无数据，11-28 的 4 个 HTML 报告页已重新生成并核对过，diff 只有这两处。AlphaSift、DeepSeek、akshare、STOCK_LIST Secret、quant-platform 这些名字不动（专有名词/密钥名）。
 
 - 续（2026-11-29 17:55 验收又发现两处，也翻了）：大盘复盘里的 risk-on→风险偏好、beta→贝塔（app.js 的 translateEn 加映射，renderMarket 也过翻译，之后每天的新复盘自动翻）；报告页置信度理由里的混写“技术partial、新闻missing、基本面partial”（extract 的映射加兜底 partial→部分、missing→缺失，放最后、先跑专名，11-28 的 000625、002709 两页重新生成并核对过，diff 只有这两处；002242、600176 不用重生成）。缓存版本：app.js?v=11。
+
+- 续（2026-11-29 20:46 W-Tao：修标点）：报告页置信度理由里上游原文 “。；” 连用（“故置信度只能为中。；当前市场…”），extract 的映射加 “。；”→“。”，11-28 的报告页重新生成并核对过，diff 只有这两处标点（000625、002709 各一处；002242、600176 没有这处标点，不用重生成——但本次 4 页都重新生成过，内容一致）。大盘复盘里没有 “。；”，不用动前端。
