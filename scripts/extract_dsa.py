@@ -224,6 +224,14 @@ _SOURCE_ID_CN = {
 def _translate_source_ids(text: str) -> str:
     for src, cn in _SOURCE_ID_CN.items():
         text = text.replace(src, cn)
+    # 数据透视里的筹码行是三个裸数字（获利比例 | 平均成本 | 90%集中度），
+    # 读不出来哪项是哪项。顺序是报告自己在“筹码风险”段里写明的，四份
+    # 报告都对得上（002242: 91.4/31.06/31.46、000625: 42.1/29.55/28.24、
+    # 600176: 1.8/7.2/23.39、002709: 8.6/28.05/25.53），直接标出来。
+    # 第三个数已经带“90%筹码集中度”字样的不动；“警惕”只出现在这 4 行上。
+    text = re.sub(r"\*\*筹码\*\*: ([\d.]+) \| ([\d.]+) \| ",
+                  r"**筹码**: 获利比例 \1% | 平均成本 \2 元 | ", text)
+    text = re.sub(r" \| ([\d.]+) 警惕", r" | 90% 集中度 \1% 警惕", text)
     text = re.sub(r"MA(\d+)", r"\1日均线", text)
     return text
 
@@ -381,6 +389,10 @@ def _md_section_to_html(body: str) -> str:
                 i += 1
             out.append("<ol>" + "".join("<li>" + _inline_md(t) + "</li>" for t in items) + "</ol>")
             continue
+        # 最强看多/看空信号是两条独立的信号，各自成段，别挤在同一个 <p> 里。
+        # 🐂/🐻 只出现在这 8 行上，不会误伤别的行。
+        if line.startswith("**🐂") or line.startswith("**🐻"):
+            flush_para()
         para.append(line)
         i += 1
     flush_para()
