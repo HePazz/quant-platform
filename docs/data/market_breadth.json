@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-30",
+  "complete": true,
+  "source": "sina",
+  "up_count": 4551,
+  "down_count": 897,
+  "flat_count": 132,
+  "limit_up_count": 150,
+  "limit_down_count": 0,
+  "total_amount": 13919.98,
+  "stocks": 5580,
+  "cross_check": {
+    "eastmoney": {
+      "up_count": 4160,
+      "down_count": 929,
+      "flat_count": 126,
+      "limit_up_count": 129,
+      "limit_down_count": 0,
+      "total_amount": 1151586.49,
+      "stocks": 5565,
+      "stale": false
+    },
+    "sina": {
+      "up_count": 4551,
+      "down_count": 897,
+      "flat_count": 132,
+      "limit_up_count": 150,
+      "limit_down_count": 0,
+      "total_amount": 13919.98,
+      "stocks": 5580,
+      "stale": false
+    },
+    "common_stocks": 4829,
+    "mismatch": 3269,
+    "mismatch_rate": 0.677,
+    "agree": false,
+    "decision": "sources disagree (3269/4829 mismatch, rate 67.70%), use sina (more stocks)"
+  },
+  "errors": {}
+}
