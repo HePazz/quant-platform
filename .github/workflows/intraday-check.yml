@@ -12,6 +12,7 @@ name: 尾盘检查（自选股）
 
 on:
   schedule:
+    # 2026-11-30：定时从未触发过，重新提交以便 GitHub 重新注册 schedule。
     # 周一到周五 14:30 北京时间（收盘前 30 分钟）
     - cron: '30 6 * * 1-5'
   workflow_dispatch:
