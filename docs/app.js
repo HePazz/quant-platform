@@ -1040,16 +1040,35 @@
     document.head.appendChild(script);
   }
   function stockCheckAvg5Volume(code, cb) {
-    var sym = stockCheckSymbol(code);
-    fetch('https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=' + sym + '&scale=240&ma=no&datalen=6')
-      .then(function (r) { return r.json(); })
-      .then(function (bars) {
-        if (!Array.isArray(bars) || !bars.length) return cb(null);
-        var vols = bars.slice(-5).map(function (b) { return parseFloat(b.volume); }).filter(isFinite);
-        if (!vols.length) return cb(null);
-        cb(vols.reduce(function (a, b) { return a + b; }, 0) / vols.length / 100);
-      })
-      .catch(function () { cb(null); });
+    // 5 日均量：用东财日 K 接口（push2his）。它带 Access-Control-Allow-Origin: *，
+    // 浏览器 fetch 能读。之前用的新浪日 K 接口不带这个头，浏览器跨域直接拦住，
+    // 所以量比永远取不到（curl 能通是因为 curl 不管跨域）。
+    // 东财日 K 的成交量（f56）单位是手，和腾讯实时行情的量（手）一致，直接相比，不用换算。
+    var secid = (code.charAt(0) === '6' ? '1.' : '0.') + code;
+    var now = new Date();
+    function fmt(d) {
+      return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    }
+    var end = fmt(now);
+    var beg = fmt(new Date(now.getTime() - 21 * 86400000));
+    var url = 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + secid +
+      '&klt=101&fqt=1&beg=' + beg + '&end=' + end +
+      '&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57&lmt=120&_=' + Date.now();
+    var timer = setTimeout(function () { cb(null); }, 10000);
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      var ks = j && j.data && j.data.klines;
+      if (!Array.isArray(ks) || !ks.length) return cb(null);
+      var vols = ks.slice(-5).map(function (s) {
+        var v = parseFloat(String(s).split(',')[5]);
+        return isFinite(v) ? v : null;
+      }).filter(function (v) { return v != null; });
+      if (!vols.length) return cb(null);
+      cb(vols.reduce(function (a, b) { return a + b; }, 0) / vols.length);
+    }).catch(function () {
+      clearTimeout(timer);
+      cb(null);
+    });
   }
   function stockCheckRender(q, ratio) {
     var per = stockCheckPeriod();
@@ -1120,7 +1139,9 @@
     function stockCheckAfterQuote(q) {
       if (stockCheckPeriod() === 'closed') return stockCheckRender(q, null);
       stockCheckAvg5Volume(code, function (avg) {
-        var ratio = (avg && q.volume) ? (q.volume / 100 / avg) : null;
+        // 均量和实时量都是手，直接相比。之前这里多除了一个 100（新浪日 K 是股才要除，
+        // 东财日 K 已经是手），就算取到了量比也会小 100 倍。
+        var ratio = (avg && q.volume) ? (q.volume / avg) : null;
         stockCheckRender(q, ratio);
       });
     }
