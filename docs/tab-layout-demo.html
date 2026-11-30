@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量化平台 · 标签页布局 Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f8; color: #1a1a1a; line-height: 1.6; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e5e8eb; padding: 10px 16px; }
+  .topbar h1 { font-size: 18px; display: inline; }
+  .topbar .sub { color: #666; font-size: 12px; margin-left: 8px; }
+  .topbar .meta { float: right; font-size: 12px; color: #666; line-height: 1.8; text-align: right; }
+  .tabs { display: flex; gap: 4px; background: #fff; border-bottom: 1px solid #e5e8eb; padding: 0 8px; overflow-x: auto; position: sticky; top: 52px; z-index: 10; }
+  .tab { padding: 10px 16px; font-size: 15px; border: none; background: none; cursor: pointer; color: #555; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tab.active { color: #1565c0; border-bottom-color: #1565c0; font-weight: 700; }
+  .tab .badge { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #e53935; color: #fff; font-size: 11px; text-align: center; margin-left: 4px; }
+  .tab .badge.ok { background: #43a047; }
+  .page { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h2 { font-size: 16px; margin-bottom: 8px; }
+  .card h3 { font-size: 14px; margin: 12px 0 6px; }
+  .muted { color: #777; font-size: 13px; }
+  .conclusion { background: #e8f5e9; border-left: 4px solid #43a047; padding: 14px 16px; border-radius: 8px; margin-bottom: 14px; }
+  .conclusion.warn { background: #fff8e1; border-left-color: #fb8c00; }
+  .conclusion .big { font-size: 20px; font-weight: 700; }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kpi { flex: 1; min-width: 120px; background: #fff; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .kpi .num { font-size: 22px; font-weight: 700; }
+  .kpi .lbl { font-size: 12px; color: #777; }
+  .up { color: #e53935; } .down { color: #2e7d32; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #eee; text-align: left; }
+  th { color: #777; font-weight: 600; }
+  .sched { color: #1565c0; font-weight: 700; font-size: 13px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #e3f2fd; color: #1565c0; }
+  footer { text-align: center; color: #999; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>量化平台</h1><span class="sub">A股选股 · 研报 · 复盘</span>
+  <div class="meta" id="top-meta">加载中…</div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="page" id="page">加载中…</div>
+<footer>Demo：标签页布局（数据来自线上最新 JSON）· 只改布局，不改数据口径</footer>
+<script>
+var TABS = [
+  { id: 'overview', label: '总览', icon: '◈' },
+  { id: 'picks', label: '选股', icon: '◎' },
+  { id: 'reports', label: '研报', icon: '▣' },
+  { id: 'review', label: '复盘', icon: '☀' },
+  { id: 'position', label: '仓位', icon: '⬢' },
+  { id: 'backtest', label: '回测', icon: '↗' },
+];
+var DATA = null;
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fmtPct(v){ if(v==null||isNaN(v)) return '—'; return (v>0?'+':'')+Number(v).toFixed(2)+'%'; }
+
+function renderTabs(active){
+  document.getElementById('tabs').innerHTML = TABS.map(function(t){
+    var badge = '';
+    if (t.id === 'picks' && DATA && DATA.auction) {
+      var a = DATA.auction;
+      var weak = (a.items||[]).filter(function(x){ return x.verdict && x.verdict.indexOf('跳空')>=0; }).length;
+      badge = weak ? '<span class="badge">'+weak+'</span>' : '';
+    }
+    return '<button class="tab'+(t.id===active?' active':'')+'" data-tab="'+t.id+'">'+t.icon+' '+t.label+badge+'</button>';
+  }).join('');
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.onclick = function(){ show(b.getAttribute('data-tab')); };
+  });
+}
+
+function show(id){
+  renderTabs(id);
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id==='sec-'+id); });
+  window.scrollTo(0,0);
+}
+
+function kpi(num, lbl, cls){
+  return '<div class="kpi"><div class="num '+(cls||'')+'">'+esc(num)+'</div><div class="lbl">'+esc(lbl)+'</div></div>';
+}
+
+function renderOverview(){
+  var a = DATA.auction || {};
+  var items = a.items || [];
+  var good = items.filter(function(x){ return x.verdict && x.verdict.indexOf('值得入')>=0; }).length;
+  var weak = items.filter(function(x){ return x.verdict && x.verdict.indexOf('跳空')>=0; }).length;
+  var reports = DATA.reports || {};
+  var codes = Object.keys(reports);
+  var mkt = DATA.market || {};
+  var html = '';
+  html += '<div class="conclusion"><div class="big">今日结论：'+good+' 只值得入 · '+weak+' 只跳空走弱</div>'
+    + '<div class="muted">开盘复核 '+esc(a.date||'')+' · 上证指数开盘 '+fmtPct(a.index_change_pct)+' · 选股 '+esc((DATA.picks||{}).trade_date||'')+'</div></div>';
+  html += '<div class="kpis">'
+    + kpi(good, '值得入（只）', 'up')
+    + kpi(weak, '跳空走弱（只）')
+    + kpi(codes.length, '自选股（只）')
+    + kpi(esc((DATA.picks||{}).trade_date||'—'), '选股日期')
+    + '</div><br>';
+  html += '<div class="card"><h2>自选股评分</h2><table><thead><tr><th>代码</th><th>名称</th><th>评分</th><th>建议</th></tr></thead><tbody>'
+    + codes.map(function(c){ var r = reports[c]; return '<tr><td>'+esc(c)+'</td><td>'+esc(r.name||'')+'</td><td><b>'+esc(r.score)+'</b></td><td>'+esc(r.suggestion||'')+'</td></tr>'; }).join('')
+    + '</tbody></table></div>';
+  html += '<div class="card"><h2>大盘复盘 <span class="tag">'+(mkt.data_missing?'数据缺失':'数据完整')+'</span></h2>'
+    + '<p class="muted">'+esc((mkt.review||'暂无').slice(0,220))+'…</p></div>';
+  html += '<div class="card"><h2>今日安排</h2><p><span class="sched">09:21</span> 开盘复核 · <span class="sched">14:30</span> 尾盘提醒 · <span class="sched">18:07</span> 研报分析 · <span class="sched">18:37</span> 选股 · <span class="sched">19:22</span> 汇总建站</p></div>';
+  return html;
+}
+
+function renderPicks(){
+  var p = DATA.picks || {};
+  var html = '<div class="card"><h2>今日选股 <span class="sched">· '+esc(p.trade_date||'')+'</span> <span class="sched" style="font-weight:400">18:37 选股进今日选股</span></h2>';
+  html += '<p class="muted">AlphaSift 规则筛选 + AI 复核（deepseek-v4-flash）。每个策略 5 只，去重后与开盘复核的只数一致。</p>';
+  (p.strategies||[]).forEach(function(s){
+    var picks = s.picks||[];
+    html += '<h3>'+esc(s.name||s.strategy||'')+'（'+picks.length+' 只）</h3>';
+    if (!picks.length) { html += '<p class="muted">今日无入选。</p>'; return; }
+    html += '<table><thead><tr><th>代码</th><th>名称</th><th>得分</th><th>行业</th><th>风险</th></tr></thead><tbody>'
+      + picks.map(function(x){ return '<tr><td>'+esc(x.code)+'</td><td>'+esc(x.name||'')+'</td><td><b>'+esc(x.score)+'</b></td><td>'+esc(x.industry||'')+'</td><td>'+esc(x.risk||'')+'</td></tr>'; }).join('')
+      + '</tbody></table>';
+  });
+  html += '</div>';
+  // 开盘复核并进选股页
+  var a = DATA.auction || {};
+  var items = a.items||[];
+  html += '<div class="card"><h2>开盘复核 <span class="sched">· '+esc(a.date||'')+'</span> <span class="sched" style="font-weight:400">09:21 竞价复核</span></h2>';
+  html += '<p class="muted">昨日 '+(items.length)+' 只选股；'+items.filter(function(x){return x.verdict&&x.verdict.indexOf('值得入')>=0;}).length+' 只值得入；'+items.filter(function(x){return x.verdict&&x.verdict.indexOf('跳空')>=0;}).length+' 只跳空走弱。上证指数开盘 '+fmtPct(a.index_change_pct)+'。</p>';
+  html += '<table><thead><tr><th>代码</th><th>名称</th><th>结论</th><th>理由</th></tr></thead><tbody>'
+    + items.slice(0,10).map(function(x){ return '<tr><td>'+esc(x.code)+'</td><td>'+esc(x.name||'')+'</td><td>'+esc(x.verdict||'')+'</td><td>'+esc(x.reason||'')+'</td></tr>'; }).join('')
+    + '</tbody></table><p class="muted">仅展示前 10 只，共 '+items.length+' 只。</p></div>';
+  return html;
+}
+
+function renderReports(){
+  var reports = DATA.reports || {};
+  var codes = Object.keys(reports);
+  var html = '<div class="card"><h2>自选股研报 <span class="sched">· '+esc(DATA.reports_date||'')+'</span> <span class="sched" style="font-weight:400">18:07 研报分析</span></h2>';
+  codes.forEach(function(c){
+    var r = reports[c];
+    html += '<h3>'+esc(c)+' '+esc(r.name||'')+' · '+esc(r.score)+' 分 · '+esc(r.suggestion||'')+'</h3>'
+      + '<p class="muted">'+esc(r.summary||r.brief||'')+'</p>';
+  });
+  html += '</div>';
+  html += '<div class="card"><h2>评分日变化</h2><p class="muted">对比最近两次有变化的日期（跳过周末相同结转）。</p><p>长安汽车 35→25 ▼-10 · 中国巨石 46→41 ▼-5（2026-11-30 vs 2026-11-28）</p></div>';
+  html += '<div class="card"><h2>评分走势</h2><p class="muted">每只自选股一条线，需 ≥2 天评分才有线；新加的股票第二天才出线。</p></div>';
+  return html;
+}
+
+function renderReview(){
+  var mkt = DATA.market || {};
+  var intra = DATA.intraday;
+  var html = '<div class="card"><h2>尾盘提醒 <span class="sched">14:30 尾盘检查</span></h2>'
+    + '<p>'+(intra ? esc(JSON.stringify(intra).slice(0,200)) : '暂无尾盘提醒（交易日 14:30 才跑）。')+'</p></div>';
+  html += '<div class="card"><h2>大盘复盘</h2>'
+    + (mkt.data_missing ? '<p class="muted">今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。</p>' : '<p class="muted">宽度数据完整。</p>')
+    + '<p>'+esc((mkt.review||'暂无').slice(0,400))+'…</p></div>';
+  return html;
+}
+
+function renderPosition(){
+  var pos = DATA.position || {};
+  var picksDate = (DATA.picks||{}).trade_date;
+  var html = '<div class="card"><h2>建议仓位与风控 · '+esc(picksDate||'')+'</h2>'
+    + '<p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%（建议不下注）。仓位按 '+esc(picksDate||'')+' 的选股算（最近交易日）。</p>'
+    + '<table><thead><tr><th>代码</th><th>建议仓位</th><th>止损</th><th>跟随止盈</th></tr></thead><tbody>'
+    + Object.keys(pos.positions||{}).map(function(c){ var x=pos.positions[c]; return '<tr><td>'+esc(c)+'</td><td>'+esc(x.suggested_pct)+'%</td><td>-'+esc(x.stop_loss_pct)+'%</td><td>+'+esc(x.trailing_take_profit_pct)+'%</td></tr>'; }).join('')
+    + '</tbody></table></div>';
+  html += '<div class="card"><h2>T+5 / T+10 / T+20 跟踪</h2><p class="muted">只显示交易日（周末已过滤）。选股跑过、且到 T+5 后才有数字，目前全部待验收（样本不足）。</p></div>';
+  return html;
+}
+
+function renderBacktest(){
+  return '<div class="card"><h2>回测与因子</h2><p class="muted">暂无回测结果。回测跑过、且样本足够后，这里显示累计收益、年化、最大回撤、Sharpe、三规则对比与口径说明。</p>'
+    + '<h3>口径与限制（回测上线后显示）</h3><p class="muted">回测口径、成本、数据起点与代理说明单独成卡；评分不是未来收益预测。</p></div>'
+    + '<div class="card"><h2>自选股管理</h2><p class="muted">在页面上增删自选股，保存后同步刷新显示；走页面操作，不直接改仓库。</p></div>';
+}
+
+fetch('https://hepazz.github.io/quant-platform/data/latest.json')
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    DATA = d;
+    document.getElementById('top-meta').textContent = '更新于 ' + (d.generated_at||'').replace('T',' ').slice(0,19) + ' · 选股 ' + ((d.picks||{}).trade_date||'');
+    var sections = {
+      overview: renderOverview(), picks: renderPicks(), reports: renderReports(),
+      review: renderReview(), position: renderPosition(), backtest: renderBacktest()
+    };
+    document.getElementById('page').innerHTML = TABS.map(function(t){
+      return '<div class="section" id="sec-'+t.id+'">'+sections[t.id]+'</div>';
+    }).join('');
+    show('overview');
+  })
+  .catch(function(e){
+    document.getElementById('page').innerHTML = '<p>数据加载失败：'+esc(e.message)+'</p>';
+  });
+</script>
+</body>
+</html>
