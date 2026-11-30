@@ -1,6 +1,6 @@
 {
   "backtest": {
-    "trade_date": "2026-11-29",
+    "trade_date": "2026-11-30",
     "observations": 0,
     "cost_round_trip_pct": 0.96,
     "cumulative_net_pct": null,
@@ -10,14 +10,14 @@
     "note": "没有任何已实现收益数据，回测暂无结果。等历史战绩积累后再看。"
   },
   "factors": {
-    "trade_date": "2026-11-29",
+    "trade_date": "2026-11-30",
     "observations": 0,
     "ic": null,
     "icir": null,
     "verdict": "样本不足",
     "note": "只有 0 条带未来收益的样本，少于 20 条，不下结论。等历史战绩积累几周后再看。"
   },
-  "generated_at": "2026-11-30T18:49:17+08:00",
+  "generated_at": "2026-11-30T19:22:41+08:00",
   "market": {
     "review": "🎯 大盘复盘\n2026-11-30 大盘复盘 📈\n今日是典型的“成长扩散型普涨”：中小盘与科技成长全面爆发、权重仅象征性跟随，核心矛盾在于情绪极热（涨停265家、跌停0家）与权重滞涨之间的剪刀差；明日优先观察高位扩散能否延续、以及科创50与创业板是否会高开回落。\n一、盘面总览\n今日市场处于强势扩散状态：上涨家数接近5000家、下跌仅500余家，涨停265家而跌停为零，这是A股少见的“无对抗式普涨”。两市成交额2.35万亿元，属于明显放量格局，说明这不是存量资金的高低切换，而是有增量资金进场推升。情绪温度处于高位偏热区，风险偏好显著抬升，但“零跌停+265涨停”的组合也意味着短期获利盘堆积速度很快。\n- 盘面信号：90/100（强势，可进攻）\n- 信号依据：上涨家数占比 90%，赚钱效应扩散；主要指数平均涨跌幅 +2.75%；涨跌停差 +265\n- 操作建议：风险偏好尚可，关注主线延续与仓位纪律。\n指标 数值 观察\n上涨/下跌/平盘 4958 / 524 / 98 上涨占比(不含平盘) 90.4%\n涨停/跌停 265 / 0 涨跌停差 +265\n两市成交额 23465 亿 高活跃度\n二、指数结构\n指数呈现清晰的梯度上行：科创50（+5.63%）> 创业板指（+4.02%）> 深证成指（+3.14%）> 上证指数（+1.89%）> 沪深300（+1.26%）> 上证50（+0.57%）。弹性越大的指数涨幅越高，说明资金主线在科技成长与中小市值，而非权重蓝筹。\n- 护盘/带动力：深市与双创是今日真正的发动机，科创50单日近6%的涨幅具备标志性意义，说明硬科技方向获得集中买入。\n- 拖累项：上证50仅涨0.57%，银行（货币金融服务-0.72%）、煤炭、铁路运输逆势下跌，权重不仅未参与，反而构成指数上行的“减速带”。这解释了为何上证指数明显跑输深证。\n- 关键位置：按今日涨幅倒推，上证今日开盘约在3606点附近，收盘3674点，全天基本是单边上行结构；创业板开盘约在2444点附近。因此3600—3610一带（上证）与2440—2450一带（创业板）是今日多头成本区，一旦回补即意味着今日涨幅被大幅吞没，是判断行情是否延续的核心参考位。\n指数 最新 涨跌幅 开盘 最高 最低 振幅 成交额(亿)\n上证指数 3674.49 🟢 +1.89% 3600.54 3674.49 3592.51 2.27% 10948\n深证成指 11153.74 🟢 +3.14% 10853.29 11178.30 10708.00 4.35% 12289\n创业板指 2542.18 🟢 +4.02% 2442.59 2556.16 2392.07 6.71% 6488\n科创50 1422.00 🟢 +5.63% 1353.14 1429.61 1332.43 7.22% 1674\n上证50 2850.91 🟢 +0.57% 2819.13 2859.78 2815.45 1.56% 2033\n沪深300 4114.32 🟢 +1.26% 4051.88 4119.38 4026.77 2.28% 7031\n三、板块主线\n行业端呈现“两极分化但极端不对称”的特征：\n1. 建筑安装（+9.81%）、房屋建筑（+8.93%）：涨幅接近涨停板幅度，属于典型的单一强催化驱动型脉冲。地产链/基建链同时出现在涨幅榜前列，通常对应政策或订单类事件，但本次新闻数据缺失，催化无法验证，只能按“待确认脉冲”对待，持续性存疑，次日需重点看龙头是否连板、板块是否缩量分化。\n2. 仪器仪表制造（+9.76%）：与科创50、创业板的高弹性相互印证，属于科技制造主线的行业映射——这条线的持续性优于建筑链，因为它有指数级别的量价配合，而非单纯的低位补涨。\n3. 领跌方向：铁路运输、货币金融、煤炭开采均为典型的低估值防御+高股息资产。它们在普涨日逆势下跌，是明确的资金流出信号，说明当下是“卖防御、买成长”的进攻型配置，而非避险格局。\n需提示：这些行业板块涨幅接近10%，很可能受行业分类样本数量影响，存在统计口径放大的可能，不宜简单等同于对应个股的实际涨幅。\n概念题材数据缺失，无法判断题材层面的接力结构，这是本次复盘最大的信息盲区。\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 建筑安装业 +9.81%\n2 仪器仪表制造业 +9.76%\n3 房屋建筑业 +8.93%\n4 计算机、通信和其他电子设备制造业 +8.63%\n5 通用设备制造业 +8.54%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 铁路运输业 -1.26%\n2 货币金融服务 -0.72%\n3 煤炭开采和洗选业 -0.62%\n4 其他金融业 -0.27%\n5 社会工作 +0.00%\n四、资金与情绪\n- 量能：2.35万亿元属于放量水平，配合近5000家上涨，量价关系健康，属于“放量上涨”成立的情形。\n- 宽度：4958:524的涨跌比接近9.5:1，市场宽度极佳，属于全面扩散而非结构性行情。\n- 高度：265家涨停、0家跌停，说明短线打板资金极度活跃，赚钱效应强，但同时也是情绪过热的典型读数——历史上零跌停+高涨停的组合，往往对应次日的分歧放大与炸板率上升。\n- 结构隐忧：资金集中在中小盘与成长，权重被抽血。这种结构的脆弱点在于：一旦题材端出现高位分歧，缺乏权重承接，指数回撤会较快。\n五、消息催化\n本次数据未提供任何新闻内容（近三日新闻为空），因此无法确认建筑链、仪器仪表大幅上涨的具体触发事件，也无法判断是否已被市场充分消化。\n在此前提下，只能给出方法论层面的提示：\n- 若建筑/地产链的上涨源于政策类事件，通常具备中期延续性，可跟踪后续细则；\n- 若源于单笔订单或地方性项目，多为一次性脉冲；\n- 科技制造方向即使无明确新闻，其上涨也由指数级别的量价确认支撑，可信度相对更高。\n任何关于催化剂的定性判断，在拿到新闻原文前都应视为未验证假设。\n六、明日交易计划\n结论：进攻，但只做“有量价确认的进攻”，不做情绪末端的追高。\n- 仓位区间：6—7成。已确认放量普涨，不应轻仓；但零跌停的高热读数决定了不宜满仓压上。\n- 关注方向：\n1. 科创50、创业板方向的科技制造（与仪器仪表形成呼应），优先选今日放量、非一字板的品种；\n2. 建筑链龙头次日封板与溢价情况，作为判断该脉冲是否升级为趋势的依据；\n3. 上证50是否出现补涨——若权重补涨，则行情从题材扩散转为全面上行，可加仓；若权重继续走弱，则维持结构性判断。\n- 回避方向：铁路运输、煤炭、货币金融等高股息防御板块，当前处于资金流出端，反弹以减仓思路对待；同时回避今日已连续加速、无换手的高位股。\n- 失效条件（明确触发即降仓）：次日涨停家数降至100家以下、跌停重新出现、成交额回落至2万亿以下，或上证失守3600—3610（今日多头成本区），任一条件成立即视为本轮扩散结束，仓位降至3成以下。\n七、风险提示\n1. 情绪过热风险：零跌停+265涨停是不可持续的状态，次日高开回落、炸板率上升的概率不低。\n2. 结构失衡风险：权重持续走弱、资金单边抱团成长，一旦题材退潮，缺少承接盘。\n3. 催化剂不可验证风险：本次无新闻数据，建筑链等大幅上涨的驱动逻辑无法确认，存在“利好已被消化”或“纯资金炒作”的可能。\n4. 统计口径风险：行业板块涨幅接近10%，可能受样本数量影响，不可直接外推至个股。\n5. 数据缺口风险：缺前一日成交额与概念板块数据，无法判断量能扩张幅度与题材接力强度，本报告结论的置信度相应下降。\n建议仅供参考，不构成投资建议。",
     "data_missing": true
@@ -2728,8 +2728,8 @@
   "sample": false,
   "schema_version": 1,
   "track_record": {
-    "trade_date": "2026-11-29",
-    "days": 3,
+    "trade_date": "2026-11-30",
+    "days": 4,
     "history": [
       {
         "date": "2026-11-27",
@@ -4582,6 +4582,791 @@
             "path": "site/daily_report.html",
             "trade_date": "2026-11-27",
             "expected_trade_date": null,
+            "pack_is_stale": false,
+            "reason": null
+          }
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "track_comparison": [
+          {
+            "market": "cn",
+            "strategy": "balanced_alpha",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 33.9,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "blue_chip_income",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 83.3,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "capital_heat",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 42.9,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "dual_low",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 54.8,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "momentum_quality",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 83.3,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "oversold_reversal",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 54.8,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "quality_value",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 62.5,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "shrink_pullback",
+            "rules_runs": 3,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 27.0,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "volume_breakout",
+            "rules_runs": 3,
+            "ai_runs": 1,
+            "common_days": 1,
+            "first_ai_date": "2026-11-30",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 100.0,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "runs_count": 47,
+          "runs_sha256": "3f235daf11364cc26263170c792fcc930862dff04721bc7b5a9f8c8c6f63f8c7",
+          "files": {
+            "evaluation.json": "66bb5837a0a69e0d7ba04bc1bbcbdf151b7ba0ddb05f4adcf1fac8c176048188",
+            "patterns.json": "b9fd4bbae16e7083bc3ab50dc60985d857a6fc27171e7853ff6e6bf6e06595ea",
+            "report.json": "c9eb461bde58c37c20c41d2cc624797b862befc6a8eb29b5b64d5659d98b2dc0",
+            "daily_report.html": "1a2cfc66a7660c0bf31a5e370e133244106e7179e3d189e9277cd8e244a22223",
+            "days/2026-11-26.json": "ea0757ee09441a96de8553522af748c5c51885fb714090e02ea2011830a3211e",
+            "days/2026-11-27.json": "9173b0f4b8316526a78175696710cfdf2ec47cac51bc3053eec1cc81eab38ced",
+            "days/2026-11-30.json": "c8f5eb50687acba435e0dbd3c79562da01d21f13e0c478c85ca8255f8be797f0"
+          },
+          "manifest_path": "site/manifest.sha256"
+        },
+        "artifacts": {
+          "patterns": {
+            "exists": true,
+            "path": "site/patterns.json",
+            "trade_date": "2026-11-30",
+            "expected_trade_date": "2026-11-30",
+            "pack_is_stale": false,
+            "has_replay": false,
+            "reason": null
+          },
+          "report": {
+            "exists": true,
+            "path": "site/report.json",
+            "trade_date": "2026-11-30",
+            "expected_trade_date": "2026-11-30",
+            "pack_is_stale": false,
+            "reason": null
+          },
+          "daily_report_html": {
+            "exists": true,
+            "path": "site/daily_report.html",
+            "trade_date": "2026-11-30",
+            "expected_trade_date": "2026-11-30",
             "pack_is_stale": false,
             "reason": null
           }
