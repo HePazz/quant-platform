@@ -120,6 +120,10 @@
     var out = text || '';
     EN_CN.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
     out = out.replace(/MA(\d+)/g, '$1日均线');
+    // 概念领跌榜里常混进正涨幅的（上游 DSA 排名标错，4/5 是涨的），
+    // 叫“领跌”会误导人，改叫“涨幅最小”才诚实。行业领跌榜全是负的，是对的，不改。
+    // 放在 “ Top N → 前 N 名” 之前，不然 “领跌 Top 5” 会先变成 “领跌前 5 名”。
+    out = out.replace(/概念板块领跌 Top 5/g, '概念板块涨幅最小前 5 名');
     // 大盘复盘里的 “行业板块领涨 Top 5” → “行业板块领涨前 5 名”。
     out = out.replace(/ Top (\d+)/g, '前 $1 名');
     return out;
@@ -502,7 +506,14 @@
       if (win.paired_days) cell += '（' + win.paired_days + ' 天）';
       return cell;
     }
-    box.innerHTML = track.history.slice(-10).reverse().map(function (day) {
+    box.innerHTML = track.history.filter(function (day) {
+      // 跟踪只看交易日：周末（周六/周日）不开盘，不应出现验收标题。
+      // 上游 history 里会混进周末日期（比如 11-28 周六、11-29 周日），显示出来
+      // 和页脚“周六日不开盘”自相矛盾，这里直接过滤掉。
+      var d = new Date(day.date + 'T12:00:00');
+      var wd = d.getDay();
+      return wd !== 0 && wd !== 6;
+    }).slice(-10).reverse().map(function (day) {
       var comps = (day.track_comparison || []).filter(function (c) { return c && typeof c === 'object'; });
       if (!comps.length) return '<p><b>' + esc(day.date) + '</b> 待验收</p>';
       var rows = comps.map(function (c) {
@@ -569,7 +580,11 @@
 
   function renderPosition(position, risk) {
     var box = $('position-list');
-    $('position-date').textContent = position && position.trade_date ? '· ' + position.trade_date : '';
+    // 仓位标题用选股的日期（仓位就是按那天选股算的），不用仓位表自己的日期；
+    // 仓位表是周日 11-29 生成的，标题写 11-29 会以为是按周日选股算的（周日不开盘）。
+    var picksDate = state.data && state.data.picks && state.data.picks.trade_date;
+    var titleDate = picksDate || (position && position.trade_date);
+    $('position-date').textContent = titleDate ? '· ' + titleDate : '';
     var positions = (position && position.positions) || {};
     var codes = Object.keys(positions);
     // 仓位表本身只存代码，名字从当日选股里找；找不到的只显示代码
@@ -582,7 +597,6 @@
     });
     // 仓位标题是仓位表的日期，选股可能比它旧（周末：仓位 11-29、选股 11-27），
     // 不说明口径会以为仓位是按今天选股算的。
-    var picksDate = state.data && state.data.picks && state.data.picks.trade_date;
     var basisNote = (picksDate && position && position.trade_date && picksDate !== position.trade_date)
       ? '<p class="muted">仓位按 ' + esc(picksDate) + ' 的选股算（最近交易日）。</p>' : '';
     box.innerHTML = basisNote + (codes.length
