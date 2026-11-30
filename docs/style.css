@@ -170,6 +170,22 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
 .sched-line b { color: var(--accent); }
 .foot b { color: var(--accent); }
 
+/* 临时查股结论：大字结论，颜色按结论分（值得入绿、谨慎黄、勿追/走弱红） */
+.verdict { font-size: 22px; font-weight: 700; margin: 6px 0; }
+.verdict.good { color: #1a9e54; }
+.verdict.half { color: #b7791f; }
+.verdict.chase, .verdict.weak { color: #d62728; }
+.tag {
+  background: #e8f5e9;
+  border-left: 3px solid #43a047;
+  padding: 8px 10px;
+  border-radius: 4px;
+  margin: 6px 0;
+}
+@media (prefers-color-scheme: dark) {
+  .tag { background: #1b3a1e; }
+}
+
 /* 评分日变化 */
 .delta-up { color: #1a9e54; font-weight: 700; }
 .delta-down { color: #d62728; font-weight: 700; }

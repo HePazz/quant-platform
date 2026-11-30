@@ -937,6 +937,195 @@
 
   /* ---------------- 启动 ---------------- */
 
+  // 临时查股：总览页输代码即查，不用等服务器跑。行情三个源轮着试
+  // （腾讯 → 东财 → 新浪），哪个通了用哪个；结论阈值和开盘复核同一套。
+  function stockCheckPeriod() {
+    var now = new Date();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    if (mins >= 9 * 60 + 15 && mins <= 9 * 60 + 25) return 'auction';
+    if ((mins >= 9 * 60 + 30 && mins <= 11 * 60 + 30) || (mins >= 13 * 60 && mins <= 15 * 60)) return 'trading';
+    return 'closed';
+  }
+  function stockCheckVerdict(pct) {
+    if (pct > 5.0) return { text: '高开勿追', cls: 'chase', note: '开盘涨幅已吃掉预期，不追。' };
+    if (pct > 3.0) return { text: '谨慎，减半', cls: 'half', note: '高开较多，减半参与。' };
+    if (pct >= -2.0) return { text: '值得入', cls: 'good', note: '在买入区间内。' };
+    return { text: '跳空走弱，谨慎', cls: 'weak', note: '低开，先查有无利空再决定。' };
+  }
+  function stockCheckSymbol(code) {
+    return (code.charAt(0) === '6' ? 'sh' : 'sz') + code;
+  }
+  function stockCheckTencent(code, cb) {
+    var sym = stockCheckSymbol(code);
+    var script = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function () { finish(null, '腾讯超时'); }, 10000);
+    function finish(q, err) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      cb(q, err);
+    }
+    script.onerror = function () { finish(null, '腾讯不通'); };
+    script.onload = function () {
+      try {
+        var raw = window['v_' + sym];
+        if (!raw) return finish(null, '腾讯返回空');
+        var f = String(raw).split('~');
+        if (f.length < 7) return finish(null, '腾讯格式不对');
+        var price = parseFloat(f[3]), prev = parseFloat(f[4]), vol = parseInt(parseFloat(f[6]), 10);
+        if (!isFinite(price) || !isFinite(prev)) return finish(null, '腾讯价格不对');
+        var pct = null, qt = null;
+        for (var i = 0; i < f.length; i++) {
+          if (/^\d{14}$/.test(f[i] || '')) {
+            qt = f[i].slice(8, 10) + ':' + f[i].slice(10, 12);
+            var v = parseFloat(f[i + 2]);
+            if (isFinite(v)) pct = v;
+            break;
+          }
+        }
+        if (pct == null) pct = Math.round((price - prev) / prev * 10000) / 100;
+        finish({ code: f[2], name: f[1], price: price, prevClose: prev, open: parseFloat(f[5]) || null, volume: vol, changePct: pct, quoteTime: qt, source: '腾讯' });
+      } catch (e) { finish(null, '腾讯解析失败'); }
+    };
+    script.src = 'https://qt.gtimg.cn/q=' + sym + '&_=' + Date.now();
+    document.head.appendChild(script);
+  }
+  function stockCheckEastmoney(code, cb) {
+    var secid = (code.charAt(0) === '6' ? '1.' : '0.') + code;
+    var url = 'https://push2.eastmoney.com/api/qt/stock/get?secid=' + secid +
+      '&fields=f43,f44,f45,f46,f47,f57,f58,f60,f168,f169&_=' + Date.now();
+    var timer = setTimeout(function () { cb(null, '东财超时'); }, 10000);
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      var d = j && j.data;
+      if (!d || d.f43 == null) return cb(null, '东财返回空');
+      var price = parseFloat(d.f43), prev = parseFloat(d.f60);
+      if (!isFinite(price) || !isFinite(prev)) return cb(null, '东财价格不对');
+      var pct = parseFloat(d.f168);
+      if (!isFinite(pct)) pct = Math.round((price - prev) / prev * 10000) / 100;
+      cb({ code: d.f57, name: d.f58, price: price, prevClose: prev, open: parseFloat(d.f46) || null, volume: parseInt(d.f47, 10), changePct: pct, quoteTime: null, source: '东财' });
+    }).catch(function () {
+      clearTimeout(timer);
+      cb(null, '东财不通');
+    });
+  }
+  function stockCheckSina(code, cb) {
+    var sym = stockCheckSymbol(code);
+    var script = document.createElement('script');
+    var done = false;
+    var timer = setTimeout(function () { finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查'); }, 10000);
+    function finish(q, err) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      cb(q, err);
+    }
+    script.onerror = function () { finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查'); };
+    script.onload = function () {
+      try {
+        var raw = window['hq_str_' + sym];
+        if (!raw) return finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查');
+        var f = String(raw).split(',');
+        if (f.length < 9) return finish(null, '新浪格式不对');
+        var price = parseFloat(f[3]), prev = parseFloat(f[2]);
+        if (!isFinite(price) || !isFinite(prev)) return finish(null, '新浪价格不对');
+        var pct = Math.round((price - prev) / prev * 10000) / 100;
+        finish({ code: code, name: f[0], price: price, prevClose: prev, open: parseFloat(f[1]) || null, volume: parseInt(parseFloat(f[8]), 10), changePct: pct, quoteTime: null, source: '新浪' });
+      } catch (e) { finish(null, '新浪解析失败'); }
+    };
+    script.src = 'https://hq.sinajs.cn/list=' + sym + '&_=' + Date.now();
+    document.head.appendChild(script);
+  }
+  function stockCheckAvg5Volume(code, cb) {
+    var sym = stockCheckSymbol(code);
+    fetch('https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=' + sym + '&scale=240&ma=no&datalen=6')
+      .then(function (r) { return r.json(); })
+      .then(function (bars) {
+        if (!Array.isArray(bars) || !bars.length) return cb(null);
+        var vols = bars.slice(-5).map(function (b) { return parseFloat(b.volume); }).filter(isFinite);
+        if (!vols.length) return cb(null);
+        cb(vols.reduce(function (a, b) { return a + b; }, 0) / vols.length / 100);
+      })
+      .catch(function () { cb(null); });
+  }
+  function stockCheckRender(q, ratio) {
+    var per = stockCheckPeriod();
+    var v = stockCheckVerdict(q.changePct);
+    var pctCls = q.changePct >= 0 ? 'up' : 'down';
+    var pctText = (q.changePct >= 0 ? '+' : '') + q.changePct.toFixed(2) + '%';
+    // 昨晚选股有没有这只？有就把得分带上（和开盘复核标题上的一样）。
+    var scoreText = '';
+    if (state.data && state.data.picks && state.data.picks.strategies) {
+      outer: for (var si = 0; si < state.data.picks.strategies.length; si++) {
+        var sp = state.data.picks.strategies[si].picks || [];
+        for (var pi = 0; pi < sp.length; pi++) {
+          if (sp[pi].code === q.code && sp[pi].final_score != null) {
+            scoreText = ' · 昨晚选股得分 ' + Number(sp[pi].final_score).toFixed(2);
+            break outer;
+          }
+        }
+      }
+    }
+    var html = '<h3 style="margin:8px 0 2px">' + esc(q.name) + ' <span class="muted">' + esc(q.code) + '</span></h3>'
+      + '<p class="muted small">行情时间 ' + esc(q.quoteTime || '—') + ' · 行情来源 ' + esc(q.source || '—') + ' · ' + esc(per === 'auction' ? '竞价' : per === 'trading' ? '盘中' : '收盘后') + esc(scoreText) + '</p>'
+      + '<div class="kpis">'
+      + '<div class="kpi"><div class="num ' + pctCls + '">' + q.price.toFixed(2) + '</div><div class="lbl">现价（元）</div></div>'
+      + '<div class="kpi"><div class="num ' + pctCls + '">' + pctText + '</div><div class="lbl">涨跌幅</div></div>'
+      + '<div class="kpi"><div class="num">' + q.prevClose.toFixed(2) + '</div><div class="lbl">昨收（元）</div></div>'
+      + '<div class="kpi"><div class="num">' + (ratio == null ? '—' : ratio.toFixed(2)) + '</div><div class="lbl">量比' + (ratio == null ? '（未取到）' : '') + '</div></div>'
+      + '</div>';
+    if (per === 'auction' || per === 'trading') {
+      html += '<div class="verdict ' + v.cls + '">' + (per === 'auction' ? '结论：' : '按当前价：') + v.text + '</div>'
+        + '<p>' + (per === 'auction' ? '竞价 ' : '现价 ') + q.price.toFixed(2) + ' 元（昨收 ' + q.prevClose.toFixed(2) + ' 元），' + pctText
+        + '；' + (per === 'auction' ? '竞价量 ' + q.volume + ' 手' : '成交量 ' + q.volume + ' 手')
+        + (ratio == null ? '，量比未取到。' : '，量比 ' + ratio.toFixed(2) + '。')
+        + v.note
+        + (ratio != null && q.changePct > 0 ? (ratio > 2 ? '资金强。' : ratio < 1 ? '量能不足。' : '') : '')
+        + '</p>';
+      if (per === 'trading') html += '<p class="muted small">盘中价格一直在变，这个结论只按当前价算，仅供参考；想等稳一点的结论，看次日 09:21 的开盘复核。</p>';
+    } else {
+      html += '<p class="muted">已收盘。现在查只能看到收盘价，给不了“能不能入”的结论——等下一个交易日 09:15–09:25 竞价时再查，或者看这只票的研报。</p>';
+    }
+    if (state.data && state.data.reports && state.data.reports[q.code]) {
+      var r = state.data.reports[q.code];
+      html += '<div class="tag"><b>自选股研报（' + esc(state.data.reports_date || '') + '）：</b>评分 ' + esc(r.score) + '，建议：' + esc(r.suggestion || '—') + '。点标题看完整报告。</div>';
+    } else {
+      html += '<p class="muted small">这只票不在自选股里，没有研报。想长期跟踪它，可以在回测标签的自选股管理里加上。</p>';
+    }
+    $('stock-check-result').innerHTML = html;
+  }
+  function runStockCheck(code) {
+    code = (code || '').replace(/\D/g, '').slice(0, 6);
+    if (!/^\d{6}$/.test(code)) {
+      $('stock-check-result').innerHTML = '<p>请输入 6 位股票代码，如 600519。</p>';
+      return;
+    }
+    $('stock-check-result').innerHTML = '<p class="muted">正在拉 ' + esc(code) + ' 的实时行情…</p>';
+    stockCheckTencent(code, function (q, err) {
+      if (q) return stockCheckAfterQuote(q);
+      stockCheckEastmoney(code, function (q2, err2) {
+        if (q2) return stockCheckAfterQuote(q2);
+        stockCheckSina(code, function (q3, err3) {
+          if (!q3) {
+            $('stock-check-result').innerHTML = '<p>查不到：' + esc(err3 || '行情未取到') + '。换个代码试试，或等会再查。</p>';
+            return;
+          }
+          stockCheckAfterQuote(q3);
+        });
+      });
+    });
+    function stockCheckAfterQuote(q) {
+      if (stockCheckPeriod() === 'closed') return stockCheckRender(q, null);
+      stockCheckAvg5Volume(code, function (avg) {
+        var ratio = (avg && q.volume) ? (q.volume / 100 / avg) : null;
+        stockCheckRender(q, ratio);
+      });
+    }
+  }
+
   // 标签页切换：点哪个标签，显示哪个板块，其他的藏起来。默认总览。
   // 记住上次点的标签（只存在你自己浏览器里），下次打开还是那个标签。
   var TAB_KEY = 'qp_active_tab';
@@ -960,6 +1149,9 @@
     var savedTab = localStorage.getItem(TAB_KEY);
     if (savedTab && document.getElementById('panel-' + savedTab)) showTab(savedTab);
   } catch (e) {}
+
+  $('btn-stock-check').addEventListener('click', function () { runStockCheck($('stock-check-code').value); });
+  $('stock-check-code').addEventListener('keydown', function (e) { if (e.key === 'Enter') runStockCheck(e.target.value); });
 
   $('btn-refresh').addEventListener('click', function () {
     setStatus('刷新中…');
