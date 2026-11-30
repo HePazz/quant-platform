@@ -295,7 +295,10 @@
       html += '<p class="muted">今日无竞价复核数据。</p>';
     } else {
       html += picks.map(function (p) {
-        return '<div class="report"><h3>' + esc(p.code) + ' ' + esc(p.name || '') + '</h3>' +
+        // 得分是昨晚选股的综合得分（final_score），放标题上，复核时一眼看得出这只股昨晚排第几档。
+        var score = (p.final_score != null && isFinite(p.final_score))
+          ? ' <span class="score">得分 ' + Number(p.final_score).toFixed(2) + '</span>' : '';
+        return '<div class="report"><h3>' + esc(p.code) + ' ' + esc(p.name || '') + score + '</h3>' +
           (p.verdict ? '<p><b>结论：</b>' + esc(p.verdict) + '</p>' : '') +
           (p.reason ? '<p>' + esc(p.reason) + '</p>' : '') + '</div>';
       }).join('');
