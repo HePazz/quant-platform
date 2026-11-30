@@ -1,0 +1,41 @@
+diff --git a/src/core/pipeline.py b/src/core/pipeline.py
+index 1a70bab..32ba4a6 100644
+--- a/src/core/pipeline.py
++++ b/src/core/pipeline.py
+@@ -1466,18 +1466,24 @@ class StockAnalysisPipeline:
+                     except (TypeError, ValueError):
+                         pass
+                 if vol is not None and enhanced.get('yesterday'):
+-                    yest_vol = enhanced['yesterday'].get('volume') if isinstance(
+-                        enhanced['yesterday'], dict
+-                    ) else None
+-                    if yest_vol is not None:
+-                        try:
+-                            yv = float(yest_vol)
+-                            if yv > 0:
+-                                enhanced['volume_change_ratio'] = round(
+-                                    float(vol) / yv, 2
+-                                )
+-                        except (TypeError, ValueError):
+-                            pass
++                    # [quant-platform 补丁] 实时量与日线量单位不一致：
++                    # 实时行情量（腾讯）已归一为股，日线量（efinance/akshare）单位为手，
++                    # 直接相除会放大约 100 倍（如 116.84 倍）。盘后运行时日线已含当日
++                    # 收盘量，基础上下文的日线/日线量比已正确，不应被实时量覆盖。
++                    # 仅当基础上下文未提供量比时，才用实时量计算（盘中兜底）。
++                    if enhanced.get('volume_change_ratio') is None:
++                        yest_vol = enhanced['yesterday'].get('volume') if isinstance(
++                            enhanced['yesterday'], dict
++                        ) else None
++                        if yest_vol is not None:
++                            try:
++                                yv = float(yest_vol)
++                                if yv > 0:
++                                    enhanced['volume_change_ratio'] = round(
++                                        float(vol) / yv, 2
++                                    )
++                            except (TypeError, ValueError):
++                                pass
+ 
+         # ETF/index flag for analyzer prompt (Fixes #274)
+         enhanced['is_index_etf'] = SearchService.is_index_or_etf(
