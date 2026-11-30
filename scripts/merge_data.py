@@ -67,19 +67,32 @@ log = setup_logging("merge_data")
 # 照样下（比如“指数集体飙升”），读起来自相矛盾。DSA 自己的排名也
 # 可能标错（比如“概念领跌”里混进正涨幅的）。我们不改上游的文字，
 # 只在这些标记出现时记 data_missing，让前端加一句提示。
+# 注意：裸的“数据缺失”不能算——复盘里常写“新闻数据缺失”“筹码数据缺失”，
+# 那些说的不是涨跌家数/成交额。2026-11-30 就因此误判：宽度数据 4958/524 全，
+# 却因一句“新闻数据缺失”挂了提示。“数据缺失”只在同一句提到涨跌家数或
+# 成交额时才算；宽度数据文件（market_breadth.json）是 ground truth，
+# 当日完整且有上涨家数时直接判不缺。
 MARKET_DATA_MISSING_MARKERS = (
-    "数据缺失",
     "数据未采集",
     "数据为空",
     "成交额0亿元",
     "上涨0家",
 )
 
+_BREADTH_MISSING_RE = re.compile(
+    r"(涨跌家数|成交额)[^。\n]{0,30}数据缺失|数据缺失[^。\n]{0,30}(涨跌家数|成交额)"
+)
 
-def _market_data_missing(review: str) -> bool:
-    """复盘文字里有没有“数据没采到”的标记。"""
+
+def _market_data_missing(review: str, breadth: dict | None = None) -> bool:
+    """复盘文字里有没有“涨跌家数/成交额没采到”的标记。"""
+    # 宽度数据文件是 ground truth：当日完整且有上涨家数，就不缺。
+    if isinstance(breadth, dict) and breadth.get("complete") and (breadth.get("up_count") or 0) > 0:
+        return False
     text = review or ""
-    return any(m in text for m in MARKET_DATA_MISSING_MARKERS)
+    if any(m in text for m in MARKET_DATA_MISSING_MARKERS):
+        return True
+    return bool(_BREADTH_MISSING_RE.search(text))
 
 # 前端读 latest.json 时，先看这个字段就知道数据新不新鲜
 STALE_AFTER_HOURS = 26
@@ -397,6 +410,12 @@ def merge(data_dir: Path, trade_date: str) -> dict:
     else:
         log.info("当日无选股产物（%s），保留旧值", picks_dir)
 
+    # 宽度数据文件（DSA 爬虫写）是判断涨跌家数/成交额是否缺失的 ground truth；
+    # 日期对不上（陈旧）时不认，退回文字标记判断。
+    breadth = load_json(data_dir / "market_breadth.json")
+    if not isinstance(breadth, dict) or breadth.get("date") != trade_date:
+        breadth = None
+
     # --- DSA 研报 ---
     dsa = load_json(reports_dir / "dsa.json")
     if isinstance(dsa, dict) and dsa.get("reports"):
@@ -410,7 +429,7 @@ def merge(data_dir: Path, trade_date: str) -> dict:
         if dsa.get("market_review"):
             latest["market"] = {
                 "review": dsa["market_review"],
-                "data_missing": _market_data_missing(dsa["market_review"]),
+                "data_missing": _market_data_missing(dsa["market_review"], breadth),
             }
         log.info("已并入研报：%d 只", len(dsa["reports"]))
     else:
@@ -426,7 +445,7 @@ def merge(data_dir: Path, trade_date: str) -> dict:
     # 在这里补算一次，否则周末（无新研报）那条提示永远出不来。
     market = latest.get("market")
     if isinstance(market, dict) and market.get("review") and "data_missing" not in market:
-        market["data_missing"] = _market_data_missing(market["review"])
+        market["data_missing"] = _market_data_missing(market["review"], breadth)
 
     # 研报沿用旧值时 reports_date 也要沿用；老数据没有这个字段时从报告
     # 链接里反推（data/reports/<日期>/<代码>.html），推不出来就留空，
