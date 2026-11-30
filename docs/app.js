@@ -145,7 +145,7 @@
       ? '<table><thead><tr><th>代码</th><th>名称</th><th>评分</th><th>建议</th></tr></thead><tbody>'
         + codes.map(function (c) {
             var r = reports[c];
-            return '<tr><td>' + esc(c) + '</td><td>' + esc(r.name || '') + '</td><td><b>' + esc(r.score) + '</b></td><td>' + esc(r.suggestion || '') + '</td></tr>';
+            return '<tr><td>' + esc(c) + '</td><td>' + esc(r.name || '') + '</td><td><b>' + esc(r.score) + '</b></td><td>' + esc(r.advice || '') + '</td></tr>';
           }).join('') + '</tbody></table>'
       : '<p class="muted">暂无研报。</p>';
     // 大盘一句话
@@ -1091,7 +1091,7 @@
     }
     if (state.data && state.data.reports && state.data.reports[q.code]) {
       var r = state.data.reports[q.code];
-      html += '<div class="tag"><b>自选股研报（' + esc(state.data.reports_date || '') + '）：</b>评分 ' + esc(r.score) + '，建议：' + esc(r.suggestion || '—') + '。点标题看完整报告。</div>';
+      html += '<div class="tag"><b>自选股研报（' + esc(state.data.reports_date || '') + '）：</b>评分 ' + esc(r.score) + '，建议：' + esc(r.advice || '—') + '。点标题看完整报告。</div>';
     } else {
       html += '<p class="muted small">这只票不在自选股里，没有研报。想长期跟踪它，可以在回测标签的自选股管理里加上。</p>';
     }
