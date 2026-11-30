@@ -42,6 +42,21 @@ def _get_json(url, timeout=25, headers=None):
         return json.load(r)
 
 
+def _to_float(v, default=None):
+    """把接口里的数字转 float；'-'（停牌/未开盘）等非数字返回 default。"""
+    if v is None:
+        return default
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip()
+    if s in ("", "-", "--", "null", "None"):
+        return default
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return default
+
+
 def _is_star_chinext(code):
     # 科创板 688 / 创业板 300、301：涨跌幅限制 20%，其余 10%
     return code.startswith(("688", "300", "301"))
@@ -98,10 +113,9 @@ def fetch_eastmoney():
             break
         for it in diff:
             code = str(it.get("f12") or "")
-            chg = it.get("f3")
-            amt = it.get("f20")
-            rows.append((code, float(chg) if chg is not None else None,
-                         float(amt) if amt is not None else 0.0))
+            chg = _to_float(it.get("f3"))
+            amt = _to_float(it.get("f20"), 0.0)
+            rows.append((code, chg, amt or 0.0))
         if len(rows) >= total or len(diff) < 5000:
             break
         pn += 1
@@ -126,10 +140,9 @@ def fetch_sina():
             break
         for it in d:
             code = str(it.get("code") or "")
-            chg = it.get("changepercent")
-            amt = it.get("amount")
-            rows.append((code, float(chg) if chg is not None else None,
-                         float(amt) if amt is not None else 0.0))
+            chg = _to_float(it.get("changepercent"))
+            amt = _to_float(it.get("amount"), 0.0)
+            rows.append((code, chg, amt or 0.0))
         if len(d) < 100:
             break
         page += 1

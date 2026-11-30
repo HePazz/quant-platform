@@ -66,16 +66,21 @@ jobs:
           ref: ${{ env.DSA_SHA }}
           path: vendor/dsa
 
-      - name: 打上游补丁（成交量单位：实时量股 vs 日线量手）
+      - name: 打上游补丁（成交量单位 + 市场宽度文件）
         run: |
-          # 根因：DSA 的 _enhance_context 把实时行情量（腾讯，已归一为股）
+          # 补丁 1 成交量单位：DSA 的 _enhance_context 把实时行情量（腾讯，已归一为股）
           # 除以昨日日线量（efinance/akshare，单位手），量比被放大约 100 倍
           # （如 116.84 倍）。盘后运行时日线已含当日收盘量，基础上下文的
           # 日线/日线量比已正确，不应被覆盖。补丁只在基础上下文缺失量比时
           # 才用实时量兜底。升级 DSA_SHA 后若此步失败，需按新版代码重做补丁。
+          # 补丁 2 市场宽度：DSA 的 get_market_stats 走付费源/东财/新浪，在机房 IP 上
+          # 拿不到涨跌家数；改为优先读爬虫预抓的 market_breadth.json（当日且完整才用，
+          # 否则继续走正常数据源链）。
           cd vendor/dsa
           git apply ../../patches/dsa-volume-unit.patch
           grep -q "quant-platform 补丁" src/core/pipeline.py
+          git apply ../../patches/dsa-market-stats.patch
+          grep -q "quant-platform 补丁" data_provider/base.py
 
       - name: 设置 Python 3.11
         uses: actions/setup-python@v5
@@ -104,6 +109,16 @@ jobs:
             exit 1
           fi
 
+      - name: 爬市场宽度（涨跌家数/成交额，供大盘复盘用）
+        # 免费源在机房 IP 上拿不到宽度数据，DSA 的 get_market_stats 会返回全 0。
+        # 先跑爬虫（东财→新浪），写 docs/data/market_breadth.json，再拷进 vendor/dsa
+        # 供补丁读取。爬虫失败不阻断分析（continue-on-error），DSA 会回落到原链路。
+        continue-on-error: true
+        run: |
+          python3 scripts/fetch_market_breadth.py --out docs/data/market_breadth.json --date "${{ steps.date.outputs.date }}" || echo "breadth scraper failed, DSA will fall back"
+          cp docs/data/market_breadth.json vendor/dsa/market_breadth.json 2>/dev/null || echo "no breadth file to copy"
+          cat docs/data/market_breadth.json 2>/dev/null || echo "no breadth file"
+
       - name: 执行分析（不推送）
         working-directory: vendor/dsa
         env:
@@ -116,6 +131,8 @@ jobs:
           REPORT_TYPE: ${{ vars.REPORT_TYPE || 'simple' }}
           MARKET_REVIEW_ENABLED: 'true'
           MARKET_REVIEW_REGION: 'cn'
+          # 爬虫预抓的宽度文件（补丁优先读；当日且完整才用，否则走正常数据源链）
+          MARKET_BREADTH_FILE: 'market_breadth.json'
           LOG_LEVEL: INFO
           MAX_WORKERS: '1'
           # 002242 取数慢（Efinance 失败走 Akshare 备用）会吃满默认 300 秒，

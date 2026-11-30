@@ -1,0 +1,41 @@
+--- a/data_provider/base.py
++++ b/data_provider/base.py
+@@ -3453,6 +3453,38 @@
+     ) -> Dict[str, Any]:
+         """获取市场涨跌统计（自动切换数据源）"""
+         logger.info("[MarketStats] component=market_stats action=start purpose=%s", purpose)
++        # [quant-platform 补丁] 优先读爬虫预抓的市场宽度（scripts/fetch_market_breadth.py
++        # 在工作流里先跑，写 market_breadth.json；免费源在机房 IP 上拿不到宽度数据）。
++        # 文件须为当日（北京时间）且 complete=true，否则继续走正常数据源链。
++        try:
++            import json as _json
++            import os as _os
++            from datetime import datetime as _dt, timedelta as _td, timezone as _tz
++            _breadth_file = _os.environ.get("MARKET_BREADTH_FILE", "market_breadth.json")
++            _today_bj = (_dt.now(_tz.utc) + _td(hours=8)).date().isoformat()
++            if _os.path.exists(_breadth_file):
++                with open(_breadth_file, encoding="utf-8") as _f:
++                    _b = _json.load(_f)
++                if _b.get("complete") and _b.get("date") == _today_bj:
++                    _data = {
++                        "up_count": _b.get("up_count", 0),
++                        "down_count": _b.get("down_count", 0),
++                        "flat_count": _b.get("flat_count", 0),
++                        "limit_up_count": _b.get("limit_up_count", 0),
++                        "limit_down_count": _b.get("limit_down_count", 0),
++                        "total_amount": _b.get("total_amount", 0.0),
++                    }
++                    logger.info(
++                        "[MarketStats] component=market_stats action=provider_success "
++                        "purpose=%s provider=BreadthFile source=%s",
++                        purpose, _b.get("source"),
++                    )
++                    return {**_data, "provider": "BreadthFile"} if include_provider else _data
++        except Exception as _e:
++            logger.warning(
++                "[MarketStats] component=market_stats action=breadth_file_failed "
++                "purpose=%s error=%s", purpose, _e,
++            )
+         stats_kwargs = {} if allow_cache else {"allow_cache": False}
+         tickflow_fetcher = self._get_tickflow_fetcher()
+         if tickflow_fetcher is not None:

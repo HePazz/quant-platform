@@ -213,3 +213,16 @@ Actions 页 → 依次点 **每日分析（DSA）** 和 **每日选股（AlphaSi
 - **换数据源治标不治本**：Tencent 没有 get_market_stats（返回 None）；baostock/pytdx/yfinance 也没有宽度接口。免费源里只有东财/新浪能给宽度，而它们在机房 IP 上就是拿不到。
 - **治本选项（需 W-Tao 决定，要花钱）**：Tushare（需 TUSHARE_TOKEN，2000 积分，约 ¥500/年）或 TickFlow（付费 API）。接上后宽度数据就能正常进复盘。
 - **免费修法（待定）**：展示层加一句澄清（“上证50能否止跌”指权重成分股），并把数据缺失提示做得更醒目——治标，不改 LLM 原文。
+
+### 宽度爬虫（2026-11-30，W-Tao：拿不到就用爬虫去爬，不用非要接 API）
+- **实测（本地 VM，机房 IP）**：东财 push2 clist 502、新浪 403、腾讯超时——和 DSA 在 GitHub Actions 上的失败一致。**新浪能爬通**：`Market_Center.getHQNodeData` 每页 100 条循环翻页，全 A 5580 只，1 分 44 秒；11-27 数据：上涨 5381、下跌 181、平盘 18、涨停 542、跌停 1、两市成交额 20169.56 亿（上证 9298 + 深证 10700 ≈ 2 万亿，对得上）。
+- **同花顺 realhead 是个坑**：通是通的，但 407 字段是总市值不是成交额（上证 4.8 万亿），指数 realhead 里没有成交额字段，已从兜底里去掉。
+- **脚本**：`scripts/fetch_market_breadth.py`，东财 → 新浪顺序试，算宽度写 `docs/data/market_breadth.json`（date/up/down/flat/limit_up/limit_down/total_amount/source/complete）。涨停阈值：科创/创业板 19.9%，其余 9.9%。
+- **探针**：`.github/workflows/probe-breadth.yml`（手动触发），验证爬虫在 GitHub Actions 机房 IP 上是否能通。已上传并触发，待看结果。验证通过后：把爬虫接进 daily-analysis.yml（DSA 运行前跑），再给 DSA 打补丁让 `get_market_stats` 优先读这个 JSON。
+
+### 宽度爬虫探针结果（2026-11-30 09:05，PR #6，提交 05750cc）
+- **探针跑通了**：GitHub Actions 上新浪返回 5580 行，complete=true，工作流 Success（1 分 14 秒）。证明机房 IP 能拿到新浪数据，爬虫路线可行。
+- **但这次是开盘前快照**：09:05 跑的，市场 09:30 才开，所以上涨 0、下跌 0、平盘 5580、成交额 0——不是数据错，是还没开盘。交易时段再跑才有真实宽度。
+- **东财在 GitHub 上不是 502，是解析错**：`ValueError: could not convert string to float: '-'`——东财回了数据，但未开盘时涨跌幅字段是 '-'，float('-') 崩了。已修：加 `_to_float`，'-'/空/非数字按 None 处理（停牌股不计入涨跌，平盘按 0 算）。
+- **接线（已做，待 18:07 验证）**：daily-analysis.yml 里 DSA 运行前先跑爬虫（`continue-on-error`，失败不阻断分析），写 `docs/data/market_breadth.json` 并拷进 vendor/dsa；补丁 `patches/dsa-market-stats.patch` 让 DSA 的 `get_market_stats` 优先读该文件（须为当日北京时间且 complete=true，否则走原链路）；MARKET_BREADTH_FILE 环境变量指向它。补丁在 pin 的 SHA 上验证过可应用、语法通过、逻辑模拟通过（当日+完整命中、旧日期/不完整不命中）。
+- **探针工作流**：`.github/workflows/probe-breadth.yml` 验证完可删（暂时保留，交易时段可再触发一次确认真实宽度）。
