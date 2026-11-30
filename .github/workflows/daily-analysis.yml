@@ -66,6 +66,17 @@ jobs:
           ref: ${{ env.DSA_SHA }}
           path: vendor/dsa
 
+      - name: 打上游补丁（成交量单位：实时量股 vs 日线量手）
+        run: |
+          # 根因：DSA 的 _enhance_context 把实时行情量（腾讯，已归一为股）
+          # 除以昨日日线量（efinance/akshare，单位手），量比被放大约 100 倍
+          # （如 116.84 倍）。盘后运行时日线已含当日收盘量，基础上下文的
+          # 日线/日线量比已正确，不应被覆盖。补丁只在基础上下文缺失量比时
+          # 才用实时量兜底。升级 DSA_SHA 后若此步失败，需按新版代码重做补丁。
+          cd vendor/dsa
+          git apply ../../patches/dsa-volume-unit.patch
+          grep -q "quant-platform 补丁" src/core/pipeline.py
+
       - name: 设置 Python 3.11
         uses: actions/setup-python@v5
         with:
