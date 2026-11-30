@@ -10,7 +10,7 @@
 <header class="top">
   <div>
     <h1>量化平台</h1>
-    <p class="sub">A 股 · 只出买卖建议，不自动交易 · 数据每天收盘后更新</p>
+    <p class="sub">A 股 · 只出买卖建议，不自动交易 · 收盘后更新数据，14:30 另有尾盘提醒</p>
   </div>
   <div class="top-right">
     <span id="data-status" class="status">加载中…</span>
@@ -124,7 +124,7 @@
   <div class="tab-panel" id="panel-position" role="tabpanel">
   <section class="card" id="sec-position">
     <h2>建议仓位与风控 <span id="position-date"></span></h2>
-    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价没法算，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
+    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价没法算，因为没有你的成本价。大盘复盘里说的 5-7 成是整仓的大盘仓位建议，和这里逐只算的半凯利不是同一个口径，别直接对比。只是建议，下单由你在券商 App 里决定。</p>
     <div id="position-list"></div>
     <div id="risk-checks"></div>
   </section>
@@ -167,6 +167,7 @@
       <label for="history-select">看哪一天：</label>
       <select id="history-select"></select>
     </div>
+    <p class="muted">选一天，整个页面都会回到那天的数据，不只是这一块。</p>
   </section>
   </div>
 </main>
@@ -208,6 +209,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
