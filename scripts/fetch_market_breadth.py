@@ -121,13 +121,15 @@ def _is_stale(breadth, n_rows):
 
 
 def fetch_eastmoney():
-    """东财 push2 全 A 股行情。返回 rows 或抛异常。"""
+    """东财 push2 全 A 股行情。返回 rows 或抛异常。
+    注意：接口把 pz 截到 100 行/页（传 5000 也只回 100 行），必须按 pn 翻页
+    凑够 total，否则只能拿到 100 只股。"""
     rows = []
     pn = 1
     total = None
     while True:
         url = (
-            "https://push2.eastmoney.com/api/qt/clist/get?pn=%d&pz=5000&po=1&np=1"
+            "https://push2.eastmoney.com/api/qt/clist/get?pn=%d&pz=100&po=1&np=1"
             "&ut=bd1d9ddb04089700cf9c27f6f742628&fltt=2&invt=2&fid=f3"
             "&fs=m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23"
             "&fields=f12,f14,f2,f3,f20" % pn
@@ -144,10 +146,12 @@ def fetch_eastmoney():
             chg = _to_float(it.get("f3"))
             amt = _to_float(it.get("f20"), 0.0)
             rows.append((code, chg, amt or 0.0))
-        if len(rows) >= total or len(diff) < 5000:
+        if len(rows) >= total:
             break
         pn += 1
-        time.sleep(0.5)
+        if pn > 100:  # 安全上限（全 A 约 5300 只，100 行/页约 53 页）
+            break
+        time.sleep(0.3)
     if len(rows) < 1000:
         raise ValueError(f"eastmoney rows too few: {len(rows)}")
     return rows
