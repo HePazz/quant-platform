@@ -107,6 +107,63 @@
     renderBacktest(data.backtest, data.factors);
     renderWatchlist();
     resolveWatchlistNames();
+    renderOverview(data);
+  }
+
+  // 总览页：先给结论，再给关键数字。标签页布局的第一屏，早上扫一眼就够。
+  function renderOverview(data) {
+    var auction = data.auction || {};
+    // 开盘复核的数组叫 picks（不是 items），结论在 verdict 字段；
+    // 指数涨跌在 market_regime.index_change_pct 里。
+    var items = auction.picks || [];
+    function isGood(x) { return x.verdict && x.verdict.indexOf('值得入') >= 0; }
+    function isWeak(x) { return x.verdict && x.verdict.indexOf('跳空') >= 0; }
+    var good = items.filter(isGood).length;
+    var weak = items.filter(isWeak).length;
+    var idxChg = (auction.market_regime || {}).index_change_pct;
+    var reports = data.reports || {};
+    var codes = Object.keys(reports);
+    var market = data.market || {};
+    // 结论卡
+    var concl = $('overview-conclusion');
+    if (items.length) {
+      concl.innerHTML = '<div class="conclusion"><div class="big">今日结论：' + good + ' 只值得入 · ' + weak + ' 只跳空走弱</div>'
+        + '<div class="muted">开盘复核 ' + esc(auction.date || '') + ' · 上证指数开盘 ' + fmtPct(idxChg)
+        + ' · 选股 ' + esc((data.picks || {}).trade_date || '') + '</div></div>';
+    } else {
+      concl.innerHTML = '<div class="conclusion"><div class="big">今日结论：暂无开盘复核</div>'
+        + '<div class="muted">开盘复核在交易日 09:21 跑，约 09:23 出结果。</div></div>';
+    }
+    // KPI
+    $('overview-kpis').innerHTML =
+      '<div class="kpi"><div class="num up">' + good + '</div><div class="lbl">值得入（只）</div></div>'
+      + '<div class="kpi"><div class="num">' + weak + '</div><div class="lbl">跳空走弱（只）</div></div>'
+      + '<div class="kpi"><div class="num">' + codes.length + '</div><div class="lbl">自选股（只）</div></div>'
+      + '<div class="kpi"><div class="num">' + esc((data.picks || {}).trade_date || '—') + '</div><div class="lbl">选股日期</div></div>';
+    // 自选股评分
+    $('overview-reports').innerHTML = codes.length
+      ? '<table><thead><tr><th>代码</th><th>名称</th><th>评分</th><th>建议</th></tr></thead><tbody>'
+        + codes.map(function (c) {
+            var r = reports[c];
+            return '<tr><td>' + esc(c) + '</td><td>' + esc(r.name || '') + '</td><td><b>' + esc(r.score) + '</b></td><td>' + esc(r.suggestion || '') + '</td></tr>';
+          }).join('') + '</tbody></table>'
+      : '<p class="muted">暂无研报。</p>';
+    // 大盘一句话
+    var review = (market.review || '暂无').replace(/\n/g, ' ');
+    $('overview-market').innerHTML = '<p class="muted">'
+      + (market.data_missing ? '今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。' : '')
+      + esc(review.slice(0, 220)) + '…</p>';
+    // 选股标签上的跳空走弱角标
+    var badge = $('tab-badge-picks');
+    if (badge) {
+      if (weak > 0) { badge.textContent = weak; badge.hidden = false; }
+      else badge.hidden = true;
+    }
+  }
+
+  function fmtPct(v) {
+    if (v == null || isNaN(v)) return '—';
+    return (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
   }
 
   // AI 理由里的英文是上游策略键名和指标缩写，W-Tao 看不懂英文，页面上
@@ -876,6 +933,30 @@
   }
 
   /* ---------------- 启动 ---------------- */
+
+  // 标签页切换：点哪个标签，显示哪个板块，其他的藏起来。默认总览。
+  // 记住上次点的标签（只存在你自己浏览器里），下次打开还是那个标签。
+  var TAB_KEY = 'qp_active_tab';
+  function showTab(id) {
+    var tabs = document.querySelectorAll('#tabs .tab');
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + id);
+    });
+    try { localStorage.setItem(TAB_KEY, id); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('#tabs .tab').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+  try {
+    var savedTab = localStorage.getItem(TAB_KEY);
+    if (savedTab && document.getElementById('panel-' + savedTab)) showTab(savedTab);
+  } catch (e) {}
 
   $('btn-refresh').addEventListener('click', function () {
     setStatus('刷新中…');

@@ -191,3 +191,76 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
 /* 自选股输入框要占满行宽，不然占位文字“加一只：6 位代码，如 000001”
  * 末尾的 1 会被框宽裁掉。 */
 #new-code { flex: 1; min-width: 180px; }
+
+/* 标签页导航：顶部固定，一屏一任务，不用长滚找结论 */
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tab {
+  border: none;
+  background: none;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 700;
+}
+.tab-badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+  margin-left: 2px;
+  vertical-align: 1px;
+}
+
+/* 标签页内容：只显示当前标签的，其他藏起来 */
+.tab-panel { display: none; }
+.tab-panel.active { display: grid; gap: 14px; }
+
+/* 总览结论卡：先给结论 */
+.conclusion {
+  background: #e8f5e9;
+  border-left: 4px solid #43a047;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+.conclusion .big { font-size: 20px; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .conclusion { background: #1b3a1e; border-left-color: #66bb6a; }
+}
+
+/* 总览 KPI */
+.kpis { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.kpi {
+  flex: 1;
+  min-width: 110px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.kpi .num { font-size: 22px; font-weight: 700; }
+.kpi .lbl { font-size: 12px; color: var(--muted); }
+.kpi .num.up { color: #e53935; }
