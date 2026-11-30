@@ -48,7 +48,7 @@
 <body>
 <main>
   <h1>临时查股</h1>
-  <p class="sub">Demo：输一只票的代码，马上看这会能不能入。竞价时段（9:15–9:25）按开盘复核同一套规则给结论；盘中给实时价和涨跌幅；收盘后给收盘价。数据直接拉腾讯实时行情，不用等服务器跑。</p>
+  <p class="sub">Demo：输一只票的代码，马上看这会能不能入。竞价时段（9:15–9:25）按开盘复核同一套规则给结论；盘中给实时价和涨跌幅；收盘后给收盘价。行情三个源轮着试（腾讯 → 东财 → 新浪），哪个通了用哪个，三个都不通才报错，不编假数。</p>
 
   <div class="card">
     <div class="row">
@@ -132,14 +132,17 @@
   function tencentSymbol(code) {
     return (code.charAt(0) === '6' ? 'sh' : 'sz') + code;
   }
-  // 腾讯实时行情 JSONP：qt.gtimg.cn/q=sz000001，返回 v_sz000001="51~平安银行~000001~11.50~11.20~11.25~...~20261130120000~0.30~2.68~..."
-  // 字段：1 名称，2 代码，3 现价，4 昨收，5 今开，6 成交量（手），时间戳后第 2 个是涨跌幅。
-  // 腾讯不通时 fallback 新浪 hq.sinajs.cn（格式：hq_str_sh601727="上海电气,今开,昨收,现价,最高,最低,..."），
-  // 新浪在他浏览器上有时返回 Forbidden，所以只是备用，两个都不通就报错。
+  // 实时行情三源链（按顺序试，哪个通了用哪个，三个都不通就报错）：
+  // 1. 腾讯 qt.gtimg.cn（JSONP，字段：1 名称，2 代码，3 现价，4 昨收，5 今开，6 成交量，时间戳后第 2 个是涨跌幅）
+  // 2. 东财 push2.eastmoney.com（fetch，CORS 通，字段：f43 现价，f44 最高，f45 最低，f46 今开，f47 量，f57 代码，f58 名称，f60 昨收，f168 涨跌幅）
+  // 3. 新浪 hq.sinajs.cn（JSONP，字段：0 名称，1 今开，2 昨收，3 现价，8 成交量；他在浏览器上有时返回 Forbidden，只作备用）
   function fetchQuote(code, cb) {
     fetchTencent(code, function (q, err) {
       if (q) return cb(q, null);
-      fetchSina(code, cb);
+      fetchEastmoney(code, function (q2, err2) {
+        if (q2) return cb(q2, null);
+        fetchSina(code, cb);
+      });
     });
   }
   function fetchTencent(code, cb) {
@@ -179,11 +182,30 @@
     script.src = 'https://qt.gtimg.cn/q=' + sym + '&_=' + Date.now();
     document.head.appendChild(script);
   }
+  function fetchEastmoney(code, cb) {
+    var secid = (code.charAt(0) === '6' ? '1.' : '0.') + code;
+    var url = 'https://push2.eastmoney.com/api/qt/stock/get?secid=' + secid +
+      '&fields=f43,f44,f45,f46,f47,f57,f58,f60,f168,f169&_=' + Date.now();
+    var timer = setTimeout(function () { cb(null, '东财超时'); }, 10000);
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      var d = j && j.data;
+      if (!d || d.f43 == null) return cb(null, '东财返回空');
+      var price = parseFloat(d.f43), prev = parseFloat(d.f60);
+      if (!isFinite(price) || !isFinite(prev)) return cb(null, '东财价格不对');
+      var pct = parseFloat(d.f168);
+      if (!isFinite(pct)) pct = Math.round((price - prev) / prev * 10000) / 100;
+      cb({ code: d.f57, name: d.f58, price: price, prevClose: prev, open: parseFloat(d.f46) || null, volume: parseInt(d.f47, 10), changePct: pct, quoteTime: null, source: '东财' });
+    }).catch(function () {
+      clearTimeout(timer);
+      cb(null, '东财不通');
+    });
+  }
   function fetchSina(code, cb) {
     var sym = tencentSymbol(code);
     var script = document.createElement('script');
     var done = false;
-    var timer = setTimeout(function () { finish(null, '腾讯和新浪行情都不通，换个网络或等会再查'); }, 10000);
+    var timer = setTimeout(function () { finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查'); }, 10000);
     function finish(q, err) {
       if (done) return;
       done = true;
@@ -191,11 +213,11 @@
       if (script.parentNode) script.parentNode.removeChild(script);
       cb(q, err);
     }
-    script.onerror = function () { finish(null, '腾讯和新浪行情都不通，换个网络或等会再查'); };
+    script.onerror = function () { finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查'); };
     script.onload = function () {
       try {
         var raw = window['hq_str_' + sym];
-        if (!raw) return finish(null, '腾讯和新浪行情都不通，换个网络或等会再查');
+        if (!raw) return finish(null, '腾讯、东财、新浪三个行情源都不通，换个网络或等会再查');
         var f = String(raw).split(',');
         if (f.length < 9) return finish(null, '新浪行情格式不对');
         var price = parseFloat(f[3]), prev = parseFloat(f[2]);
@@ -225,8 +247,21 @@
     var per = periodNow();
     var v = verdictFor(q.changePct);
     var pctCls = q.changePct >= 0 ? 'up' : 'down';
+    // 这只票昨晚选股有没有入选？有就把得分也带上（和开盘复核标题上的一样）。
+    var scoreText = '';
+    if (latest && latest.picks && latest.picks.strategies) {
+      outer: for (var si = 0; si < latest.picks.strategies.length; si++) {
+        var sp = latest.picks.strategies[si].picks || [];
+        for (var pi = 0; pi < sp.length; pi++) {
+          if (sp[pi].code === q.code && sp[pi].final_score != null) {
+            scoreText = ' · 昨晚选股得分 ' + Number(sp[pi].final_score).toFixed(2);
+            break outer;
+          }
+        }
+      }
+    }
     var html = '<h2 style="margin:0">' + esc(q.name) + ' <span class="muted">' + esc(q.code) + '</span></h2>'
-      + '<p class="muted small">行情时间 ' + esc(q.quoteTime || '—') + ' · 行情来源 ' + esc(q.source || '—') + ' · ' + esc(per === 'auction' ? '竞价' : per === 'trading' ? '盘中' : '收盘后') + '</p>'
+      + '<p class="muted small">行情时间 ' + esc(q.quoteTime || '—') + ' · 行情来源 ' + esc(q.source || '—') + ' · ' + esc(per === 'auction' ? '竞价' : per === 'trading' ? '盘中' : '收盘后') + esc(scoreText) + '</p>'
       + '<div class="kpis">'
       + '<div class="kpi"><div class="num ' + pctCls + '">' + q.price.toFixed(2) + '</div><div class="lbl">现价（元）</div></div>'
       + '<div class="kpi"><div class="num ' + pctCls + '">' + pctText(q.changePct) + '</div><div class="lbl">涨跌幅</div></div>'
