@@ -148,11 +148,19 @@
             return '<tr><td>' + esc(c) + '</td><td>' + esc(r.name || '') + '</td><td><b>' + esc(r.score) + '</b></td><td>' + esc(r.advice || '') + '</td></tr>';
           }).join('') + '</tbody></table>'
       : '<p class="muted">暂无研报。</p>';
-    // 大盘一句话
-    var review = (market.review || '暂无').replace(/\n/g, ' ');
+    // 大盘一句话：只取复盘的第一段结论（到第一个"一、"小节为止），去掉复盘自己的标题行；
+    // 太长才截断，断在句号处，不能把数字拦腰截断（之前 slice(0,220) 把"4551家"截成"45…"）。
+    var review = (market.review || '暂无').split('\n一、')[0]
+      .replace(/^🎯\s*大盘复盘\s*\n?/, '')
+      .replace(/^\d{4}-\d{2}-\d{2}\s*大盘复盘\s*\n?/, '')
+      .replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+    if (review.length > 220) {
+      var cutAt = review.lastIndexOf('。', 220);
+      review = cutAt > 80 ? review.slice(0, cutAt + 1) : review.slice(0, 220) + '…';
+    }
     $('overview-market').innerHTML = '<p class="muted">'
       + (market.data_missing ? '今日涨跌家数、成交额数据缺失，大盘复盘为模板生成，结论仅供参考。' : '')
-      + esc(review.slice(0, 220)) + '…</p>';
+      + esc(review) + '</p>';
     // 选股标签上的跳空走弱角标
     var badge = $('tab-badge-picks');
     if (badge) {
