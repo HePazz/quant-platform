@@ -80,6 +80,8 @@ NOTE = (
     "结论按约 09:21 的集合竞价状态算出，不是 09:25 的最终开盘价；"
     "最后几分钟价格仍可能变动，下单前以实际开盘价为准，"
     "开盘价冲出阈值时仍按规则不追。"
+    "若运行时间已过 09:30（开盘后补跑），则改用开盘价算涨幅、量比不显示，"
+    "因为盘中累计量没法和 10 分钟竞价窗口比。"
 )
 
 
@@ -115,6 +117,15 @@ def _parse_quote_line(line: str) -> dict | None:
         volume = int(float(fields[6]))
     except (TypeError, ValueError):
         return None
+    # 今开（字段 5）：竞价时还没定（为 0 或空），开盘后才有。晚跑时用它算开盘涨幅。
+    open_price = None
+    if len(fields) > 5:
+        try:
+            v = float(fields[5])
+            if v > 0:
+                open_price = v
+        except (TypeError, ValueError):
+            open_price = None
     change_pct = None
     quote_time = None
     quote_date = None
@@ -136,6 +147,7 @@ def _parse_quote_line(line: str) -> dict | None:
         "name": name,
         "price": price,
         "prev_close": prev_close,
+        "open_price": open_price,
         "volume": volume,
         "change_pct": round(change_pct, 2),
         "quote_time": quote_time,
@@ -283,10 +295,12 @@ def _pct_text(pct: float) -> str:
 
 
 def build_reason(
-    quote: dict, volume_ratio: float | None
+    quote: dict, volume_ratio: float | None, price_label: str = "竞价"
 ) -> tuple[str, str]:
     """按规则拼一只股的复核理由。返回 (结论, 理由)。
-    理由一定写清数字（竞价价、涨幅、量比），不编基本面。"""
+    理由一定写清数字（竞价价/开盘价、涨幅、量比），不编基本面。
+    price_label：按时跑是“竞价”，开盘后补跑是“开盘”（用开盘价算涨幅）。
+    补跑时不显示量（盘中累计量没法和竞价窗口比）和量比。"""
     if "error" in quote:
         return "", f"竞价行情未取到（{quote['error']}），无法复核。"
     price = quote["price"]
@@ -294,14 +308,16 @@ def build_reason(
     pct = quote["change_pct"]
     volume = quote["volume"]
     verdict = verdict_for(pct)
-    reason = (
-        f"竞价 {price} 元（昨收 {prev_close} 元），{_pct_text(pct)}；"
-        f"竞价量 {volume} 手"
-    )
-    if volume_ratio is None:
-        reason += "，量比未取到。"
+    reason = f"{price_label} {price} 元（昨收 {prev_close} 元），{_pct_text(pct)}"
+    if price_label == "开盘":
+        # 补跑：量是盘中累计量，不是竞价量，不显示；量比也不算
+        reason += "；量比未取到（开盘后补跑）。"
     else:
-        reason += f"，量比 {volume_ratio:.2f}。"
+        reason += f"；竞价量 {volume} 手"
+        if volume_ratio is None:
+            reason += "，量比未取到。"
+        else:
+            reason += f"，量比 {volume_ratio:.2f}。"
     if verdict == "高开勿追":
         reason += "开盘涨幅已吃掉预期，不追。"
     elif verdict == "谨慎，减半":
@@ -391,10 +407,29 @@ def check(data_dir: Path, date: str) -> dict:
             "picks": [],
             "summary": "今日休市（无交易），无竞价复核。",
         }
+    # 是否开盘后补跑：行情时间戳 >= 09:30 说明集合竞价已结束，
+    # 此时现价是盘中价、量是盘中累计量，都不能按竞价口径用。
+    # 补跑改用开盘价算涨幅（开盘缺口才是要判断的），量比不算。
+    late_run = False
+    for q in fetched:
+        qt = q.get("quote_time") or ""
+        if qt >= "09:30":
+            late_run = True
+            break
+    if late_run:
+        log.info("开盘后补跑（行情时间已过 09:30）：改用开盘价算涨幅，不算量比")
     index_quote = quotes.get("000001", {})
     index_pct = index_quote.get("change_pct")
+    # 补跑时指数也改用开盘价算（和个股一致），标签改为“开盘”
+    index_label = "竞价"
+    if late_run and index_quote.get("open_price") and index_quote.get("prev_close"):
+        index_pct = round(
+            (index_quote["open_price"] - index_quote["prev_close"])
+            / index_quote["prev_close"] * 100, 2
+        )
+        index_label = "开盘"
     if isinstance(index_pct, (int, float)):
-        regime_note = f"上证指数竞价{_pct_text(index_pct)}"
+        regime_note = f"上证指数{index_label}{_pct_text(index_pct)}"
         if index_pct < -1:
             regime_note += "，低开超 1%，整体宜降仓或不做"
         regime_note += "。"
@@ -436,15 +471,25 @@ def check(data_dir: Path, date: str) -> dict:
                 }
             )
             continue
+        # 补跑：用开盘价重算涨幅，价格字段也换成开盘价，量比置空
+        price_label = "竞价"
+        if late_run and quote.get("open_price") and quote.get("prev_close"):
+            open_pct = round(
+                (quote["open_price"] - quote["prev_close"]) / quote["prev_close"] * 100, 2
+            )
+            quote = dict(quote)
+            quote["price"] = quote["open_price"]
+            quote["change_pct"] = open_pct
+            price_label = "开盘"
         avg5_hands = avg5.get(p["code"])
         volume_ratio = None
-        if isinstance(avg5_hands, (int, float)) and avg5_hands > 0:
+        if not late_run and isinstance(avg5_hands, (int, float)) and avg5_hands > 0:
             # 竞价 10 分钟 vs 全天 240 分钟：分母取 5 日均量 / 24，
             # 再按已过的竞价分钟数折算（09:21 时 ×6/10）
             volume_ratio = round(
                 quote["volume"] / (avg5_hands / 24.0 * (elapsed_min / 10.0)), 2
             )
-        verdict, reason = build_reason(quote, volume_ratio)
+        verdict, reason = build_reason(quote, volume_ratio, price_label)
         rows.append(
             {
                 "code": p["code"],
