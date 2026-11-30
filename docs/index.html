@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -19,10 +19,43 @@
   </div>
 </header>
 
+<nav class="tabs" id="tabs" role="tablist" aria-label="板块导航">
+  <button class="tab active" type="button" data-tab="overview" role="tab" aria-selected="true">◈ 总览</button>
+  <button class="tab" type="button" data-tab="picks" role="tab" aria-selected="false">◎ 选股 <span class="tab-badge" id="tab-badge-picks" hidden></span></button>
+  <button class="tab" type="button" data-tab="reports" role="tab" aria-selected="false">▣ 研报</button>
+  <button class="tab" type="button" data-tab="review" role="tab" aria-selected="false">☀ 复盘</button>
+  <button class="tab" type="button" data-tab="position" role="tab" aria-selected="false">⬢ 仓位</button>
+  <button class="tab" type="button" data-tab="backtest" role="tab" aria-selected="false">↗ 回测</button>
+</nav>
+
 <div id="sample-banner" class="banner" hidden>当前是示例数据：仓库还没跑过一次，跑完第一次定时任务后这里会显示真实数据。</div>
 <div id="error-banner" class="banner error" hidden></div>
 
 <main>
+  <!-- 总览：先给结论 -->
+  <div class="tab-panel active" id="panel-overview" role="tabpanel">
+    <section class="card" id="sec-overview">
+      <h2>今日结论</h2>
+      <div id="overview-conclusion"><p class="muted">加载中…</p></div>
+      <div class="kpis" id="overview-kpis"></div>
+    </section>
+    <section class="card" id="sec-overview-watchlist">
+      <h2>自选股评分</h2>
+      <div id="overview-reports"></div>
+    </section>
+    <section class="card" id="sec-overview-market">
+      <h2>大盘一句话</h2>
+      <div id="overview-market"></div>
+    </section>
+    <section class="card" id="sec-overview-schedule">
+      <h2>今日安排</h2>
+      <p><span class="sched-line"><b>09:21</b> 开盘复核 · <b>14:30</b> 尾盘提醒 · <b>18:07</b> 研报分析 · <b>18:37</b> 选股 · <b>19:22</b> 汇总建站</span></p>
+      <p class="muted">周六日不开盘，五趟都不跑。时间是北京时间。</p>
+    </section>
+  </div>
+
+  <!-- 选股：今日选股 + 开盘复核 -->
+  <div class="tab-panel" id="panel-picks" role="tabpanel">
   <section class="card" id="sec-picks">
     <h2>今日选股 <span class="muted" id="picks-date"></span></h2>
     <p class="sched-line"><b>18:37 选股</b> · 选股 = 从全市场筛选股票。收盘后 AlphaSift 全市场筛选，出今日选股名单 + AI 复核 + 每只的风险等级和入选理由。</p>
@@ -42,7 +75,10 @@
     <p class="sched-line"><b>09:21 竞价复核</b> · 复核 = 重新核对。用 9:15–9:25 集合竞价的最新状态，复核昨晚选股今天还值不值得买，出每只股一个结论（值得入 / 谨慎减半 / 高开勿追 / 跳空走弱）+ 量比提示；约 09:23 出结果，留两分钟竞价时间。结论按当时竞价状态算，不是 09:25 的最终开盘价。</p>
     <div id="auction-box"></div>
   </section>
+  </div>
 
+  <!-- 研报：自选股研报 + 评分日变化 + 评分走势 -->
+  <div class="tab-panel" id="panel-reports" role="tabpanel">
   <section class="card" id="sec-reports">
     <h2>自选股研报 <span class="muted" id="reports-date"></span></h2>
     <p class="sched-line"><b>18:07 研报分析</b> · 研报 = 研究报告。收盘后对自选股做深度分析，出每只股评分 + 买卖建议 + 大盘复盘，每只可点开完整 HTML 报告。</p>
@@ -59,11 +95,29 @@
     <h2>评分走势</h2>
     <div id="score-trend-box"><p class="muted">加载中…</p></div>
   </section>
+  </div>
 
+  <!-- 复盘：尾盘提醒 + 大盘复盘 -->
+  <div class="tab-panel" id="panel-review" role="tabpanel">
   <section class="card" id="sec-intraday">
     <h2>尾盘提醒 <span class="muted" id="intraday-date"></span></h2>
     <p class="sched-line"><b>14:30 尾盘检查</b> · 尾盘 = 收盘前最后一段交易时间。拿自选股当天的盘中价对照昨晚研报的建议，出每只股一句话提醒（上涨是减仓窗口 / 涨跌超 3% 注意波动等），提醒收盘前动手。</p>
     <div id="intraday-box"></div>
+  </section>
+
+  <section class="card" id="sec-market">
+    <h2>大盘复盘</h2>
+    <div id="market-review" class="brief">暂无</div>
+  </section>
+  </div>
+
+  <!-- 仓位：建议仓位与风控 + T+5/T+10/T+20 跟踪 -->
+  <div class="tab-panel" id="panel-position" role="tabpanel">
+  <section class="card" id="sec-position">
+    <h2>建议仓位与风控 <span id="position-date"></span></h2>
+    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价没法算，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
+    <div id="position-list"></div>
+    <div id="risk-checks"></div>
   </section>
 
   <section class="card" id="sec-track">
@@ -72,19 +126,10 @@
     <div id="track-list"></div>
     <div id="strategy-stats"></div>
   </section>
+  </div>
 
-  <section class="card" id="sec-market">
-    <h2>大盘复盘</h2>
-    <div id="market-review" class="brief">暂无</div>
-  </section>
-
-  <section class="card" id="sec-position">
-    <h2>建议仓位与风控 <span id="position-date"></span></h2>
-    <p class="muted">这里不是你的真实持仓——平台没有你的持仓数据。每行是给这只选股算的建议仓位：半凯利公式，用策略的历史胜率和盈亏比算；现在还没有历史战绩，用默认值（胜率 45%、盈亏比 1.0）算出来期望为负，所以全是 0%，建议不下注。止损 8%、跟随止盈 5% 是定死的规则；止损价没法算，因为没有你的成本价。只是建议，下单由你在券商 App 里决定。</p>
-    <div id="position-list"></div>
-    <div id="risk-checks"></div>
-  </section>
-
+  <!-- 回测：回测与因子 + 自选股管理 + 历史 -->
+  <div class="tab-panel" id="panel-backtest" role="tabpanel">
   <section class="card" id="sec-backtest">
     <h2>回测与因子</h2>
     <div id="backtest-box"></div>
@@ -114,6 +159,7 @@
       <select id="history-select"></select>
     </div>
   </section>
+  </div>
 </main>
 
 <dialog id="settings-dialog">
@@ -153,6 +199,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
