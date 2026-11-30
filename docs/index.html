@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -38,6 +38,15 @@
       <h2>今日结论</h2>
       <div id="overview-conclusion"><p class="muted">加载中…</p></div>
       <div class="kpis" id="overview-kpis"></div>
+    </section>
+    <section class="card" id="sec-stock-check">
+      <h2>临时查股</h2>
+      <p class="muted">临时看到一只票，输代码马上看这会能不能入。竞价时段（9:15–9:25）按开盘复核同一套规则给结论；盘中给实时价和涨跌幅；收盘后只给收盘价。</p>
+      <div class="row">
+        <input id="stock-check-code" type="text" inputmode="numeric" placeholder="输 6 位代码，如 600519" maxlength="6">
+        <button id="btn-stock-check" type="button" class="primary">查一下</button>
+      </div>
+      <div id="stock-check-result"><p class="muted">行情三个源轮着试（腾讯 → 东财 → 新浪），哪个通了用哪个，三个都不通才报错，不编假数。</p></div>
     </section>
     <section class="card" id="sec-overview-watchlist">
       <h2>自选股评分</h2>
@@ -199,6 +208,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
