@@ -22,7 +22,16 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from common import load_json, repo_root, save_json, setup_logging, today_cst
+from common import (
+    load_json,
+    load_strategy_config,
+    repo_root,
+    save_json,
+    setup_logging,
+    strategy_number,
+    strategy_section,
+    today_cst,
+)
 
 log = setup_logging("risk")
 
@@ -33,24 +42,20 @@ ACCOUNT_CHECKS = [
 ]
 
 
+def _load_risk_config(root: Path) -> dict:
+    """读风控线配置（P0-1：文件缺失/语法错/值不是数字时直接抛异常中断，
+    不再记 warning 用默认值）。单个 key 缺失时用代码默认值。"""
+    cfg = load_strategy_config(root)
+    risk = strategy_section(cfg, "risk")
+    return {
+        "stop_loss_pct": strategy_number(risk, "stop_loss_pct", 8.0, "risk.stop_loss_pct"),
+        "trailing_take_profit_pct": strategy_number(risk, "trailing_take_profit_pct", 5.0, "risk.trailing_take_profit_pct"),
+    }
+
+
 def compute(data_dir: Path, trade_date: str) -> dict:
     root = repo_root()
-    cfg = {}
-    try:
-        import yaml  # type: ignore
-    except ImportError:
-        yaml = None
-    risk_cfg = {"stop_loss_pct": 8.0, "trailing_take_profit_pct": 5.0}
-    if yaml is not None:
-        path = root / "config" / "strategy.yaml"
-        if path.is_file():
-            try:
-                with open(path, "r", encoding="utf-8") as f:
-                    loaded = yaml.safe_load(f) or {}
-                if isinstance(loaded.get("risk"), dict):
-                    risk_cfg.update(loaded["risk"])
-            except Exception as exc:
-                log.warning("读 strategy.yaml 失败，用默认值：%s", exc)
+    risk_cfg = _load_risk_config(root)
 
     latest = load_json(data_dir / "latest.json", {}) or {}
     picks = (latest.get("picks") or {}).get("strategies") or []
