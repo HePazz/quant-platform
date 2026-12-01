@@ -1,7 +1,7 @@
 name: zhipu-probe
 
-# 临时诊断：直连智谱 OpenAI 兼容接口，抓 glm-5.3-flash 的原始返回
-# 诊断完删除。只读 secret、不写任何数据、不碰 daily-analysis。
+# 临时诊断 v2：用接近真实研报的长提示词，直连智谱验证关思考 + 强制 JSON 是否生效
+# 诊断完删除。只读 secret、不写任何数据、不碰 daily-analysis 工作流。
 on:
   workflow_dispatch:
 
@@ -12,16 +12,25 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: 直连智谱抓原始返回
+      - name: 真实提示词验证
         env:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import json, os, time, urllib.request, urllib.error
           key = os.environ["ZHIPU_API_KEY"]
           url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+          prompt = (
+              "你是A股分析师。分析股票 002242 九阳股份。数据：现价 14.32 元，涨跌幅 +2.1%，"
+              "近5日均量 180万手，今日量比 1.8，MACD 金叉，RSI 62，PE 18.5，所属概念：小家电、消费电子。"
+              "新闻：公司发布新品破壁机，机构评级买入。请只返回一个 JSON 对象，不要任何其他文字，"
+              "格式：{\"score\": 0-100整数, \"action\": \"买入/持有/观望/减仓/卖出\", "
+              "\"reasons\": [\"理由1\", \"理由2\"], \"risks\": [\"风险1\"], \"summary\": \"一句话总结\"}。"
+              "要求：score 给整数，action 只能是五个词之一，reasons 至少两条。"
+          )
           def call(payload, label):
               print(f"\n===== {label} =====", flush=True)
+              t0 = time.time()
               req = urllib.request.Request(
                   url,
                   data=json.dumps(payload).encode(),
@@ -29,17 +38,26 @@ jobs:
                   method="POST",
               )
               try:
-                  with urllib.request.urlopen(req, timeout=120) as r:
+                  with urllib.request.urlopen(req, timeout=180) as r:
                       body = r.read().decode("utf-8", "replace")
-                      print("HTTP", r.status, flush=True)
-                      print("BODY:", body[:4000], flush=True)
+                      print("HTTP", r.status, "耗时 %.1fs" % (time.time() - t0), flush=True)
+                      d = json.loads(body)
+                      ch = d["choices"][0]["message"]
+                      print("content:", json.dumps(ch.get("content"), ensure_ascii=False)[:2000], flush=True)
+                      print("reasoning_content 长度:", len(ch.get("reasoning_content") or ""), flush=True)
+                      print("usage:", json.dumps(d.get("usage"), ensure_ascii=False), flush=True)
+                      try:
+                          parsed = json.loads(ch.get("content") or "")
+                          print("JSON 解析成功，score =", parsed.get("score"), "action =", parsed.get("action"), flush=True)
+                      except Exception as e:
+                          print("JSON 解析失败:", repr(e), flush=True)
               except urllib.error.HTTPError as e:
                   print("HTTP", e.code, flush=True)
-                  print("BODY:", e.read().decode("utf-8", "replace")[:4000], flush=True)
+                  print("BODY:", e.read().decode("utf-8", "replace")[:2000], flush=True)
               except Exception as e:
                   print("ERROR:", repr(e), flush=True)
-          msgs = [{"role": "user", "content": "只返回一个 JSON 对象，不要任何其他文字：{\"score\": 55, \"action\": \"观望\"}"}]
-          call({"model": "glm-5.3-flash", "messages": msgs}, "A 非流式基础")
-          call({"model": "glm-5.3-flash", "messages": msgs, "stream": True}, "B 流式")
-          call({"model": "glm-5.3-flash", "messages": msgs, "response_format": {"type": "json_object"}}, "C 非流式 + json_object")
+          msgs = [{"role": "user", "content": prompt}]
+          call({"model": "glm-5.3-flash", "messages": msgs}, "A 真实提示词（默认思考）")
+          call({"model": "glm-5.3-flash", "messages": msgs, "thinking": {"type": "disabled"}}, "B 真实提示词 + 关思考")
+          call({"model": "glm-5.3-flash", "messages": msgs, "thinking": {"type": "disabled"}, "response_format": {"type": "json_object"}}, "C 真实提示词 + 关思考 + json_object")
           PY
