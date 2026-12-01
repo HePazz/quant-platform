@@ -21,7 +21,16 @@ import json
 import math
 from pathlib import Path
 
-from common import load_json, repo_root, save_json, setup_logging, today_cst
+from common import (
+    load_json,
+    load_strategy_config,
+    repo_root,
+    save_json,
+    setup_logging,
+    strategy_number,
+    strategy_section,
+    today_cst,
+)
 
 log = setup_logging("factors")
 
@@ -98,24 +107,18 @@ def _collect_observations(picks_root: Path) -> list[dict]:
 
 
 def compute(data_dir: Path, trade_date: str) -> dict:
-    cfg = {"ic_usable": 0.03, "icir_reliable": 0.5, "min_observations": 20}
-    try:
-        import yaml  # type: ignore
-    except ImportError:
-        yaml = None
-    if yaml is not None:
-        path = repo_root() / "config" / "strategy.yaml"
-        if path.is_file():
-            try:
-                with open(path, "r", encoding="utf-8") as f:
-                    loaded = yaml.safe_load(f) or {}
-                if isinstance(loaded.get("factors"), dict):
-                    cfg.update(loaded["factors"])
-            except Exception as exc:
-                log.warning("读 strategy.yaml 失败，用默认值：%s", exc)
+    # P0-1（顺带修：factors.py 原来也是同一处静默 fallback）：文件缺失/
+    # 语法错/值不是数字时直接抛异常中断，不再记 warning 用默认值。
+    cfg = load_strategy_config(repo_root())
+    factors_cfg = strategy_section(cfg, "factors")
+    thresholds = {
+        "ic_usable": strategy_number(factors_cfg, "ic_usable", 0.03, "factors.ic_usable"),
+        "icir_reliable": strategy_number(factors_cfg, "icir_reliable", 0.5, "factors.icir_reliable"),
+        "min_observations": strategy_number(factors_cfg, "min_observations", 20, "factors.min_observations"),
+    }
 
     obs = _collect_observations(data_dir / "picks")
-    min_obs = int(cfg["min_observations"])
+    min_obs = int(thresholds["min_observations"])
     result: dict = {
         "trade_date": trade_date,
         "observations": len(obs),
@@ -146,8 +149,8 @@ def compute(data_dir: Path, trade_date: str) -> dict:
             icir = mean_ic / std_ic if std_ic > 0 else None
             result["ic"] = round(mean_ic, 4)
             result["icir"] = round(icir, 4) if icir is not None else None
-            usable = abs(mean_ic) > float(cfg["ic_usable"])
-            reliable = icir is not None and abs(icir) > float(cfg["icir_reliable"])
+            usable = abs(mean_ic) > float(thresholds["ic_usable"])
+            reliable = icir is not None and abs(icir) > float(thresholds["icir_reliable"])
             if usable and reliable:
                 result["verdict"] = "可用且可靠"
             elif usable:
