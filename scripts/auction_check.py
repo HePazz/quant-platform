@@ -13,9 +13,10 @@
   - 竞价行情：腾讯免费行情接口 qt.gtimg.cn（不用 Key），
     09:21 时返回的是指示性竞价（撮合价、昨收）；但腾讯的成交量字段
     在集合竞价时段恒为 0（当日累计量，09:25 撮合前没有成交），
-    所以竞价量改从东财批量行情（push2 ulist.np，f5）取，东财
-    在竞价时段返回指示性撮合量；东财取不到时回落到腾讯，为 0
-    则按未取到处理，不拿 0 算量比。
+    所以竞价量改从东财、同花顺、新浪三路并行取（东财 push2
+    ulist.np 的 f5、同花顺 realhead 的 field 13、新浪 hq 的
+    第 8 字段），哪个先给数用哪个；三路都拿不到时回落到腾讯，
+    为 0 则按未取到处理，不拿 0 算量比。
   - 5 日均量：新浪免费日 K（CN_MarketDataService.getKLineData），
     只用来算量比的分母；新浪失败时用东财历史 K 线兜底
     （push2his，f56 已是手，不用除 100）。
@@ -87,6 +88,17 @@ EASTMONEY_KLINE_URL = (
 )
 EM_QUOTE_TIMEOUT = 8
 EM_KLINE_TIMEOUT = 15
+# 竞价量多源：东财、同花顺、新浪三路并行取，哪个先给数用哪个。
+# 东财 push2 从 GitHub Actions 机房时好时坏（常 502），同花顺
+# realhead 与新浪 hq 是另外两路独立源；三路都拿不到才回落腾讯
+#（腾讯竞价时段恒为 0），为 0 时按未取到处理，不拿 0 算量比。
+# 注意各家量的单位：东财 f5 已是手；同花顺 field 13 与新浪第 8
+# 字段都是股，要除 100 才是手。
+TONGHUASHUN_QUOTE_URL = "http://d.10jqka.com.cn/v2/realhead/hs_{code}/last.js"
+SINA_QUOTE_URL = "https://hq.sinajs.cn/list={symbols}"
+THS_QUOTE_TIMEOUT = 5
+SINA_QUOTE_TIMEOUT = 8
+THS_WORKERS = 8
 QUOTE_TIMEOUT = 30
 QUOTE_RETRIES = 1
 KLINE_TIMEOUT = 15
@@ -148,7 +160,100 @@ def fetch_eastmoney_volumes(codes: list[str]) -> dict[str, int]:
     return out
 
 
-def _eastmoney_avg5_volume(code: str) -> float | None:
+def fetch_tonghuashun_volumes(codes: list[str]) -> dict[str, int]:
+    """同花顺 realhead 取竞价量。单只一个请求（批量接口不支持多码），
+    用线程池并行拉；items 里 field 13 是成交量（股），除 100 得手。
+    只收 >0 的；失败不抛异常。"""
+    def _one(code: str) -> tuple[str, int | None]:
+        try:
+            req = urllib.request.Request(
+                TONGHUASHUN_QUOTE_URL.format(code=code),
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=THS_QUOTE_TIMEOUT) as resp:
+                text = resp.read().decode("utf-8", errors="ignore")
+            start = text.find("(")
+            end = text.rfind(")")
+            if start < 0 or end <= start:
+                return code, None
+            payload = json.loads(text[start + 1 : end])
+            vol = (payload.get("items") or {}).get("13")
+            if isinstance(vol, (int, float, str)):
+                try:
+                    v = float(vol) / 100.0  # 股 → 手
+                except (TypeError, ValueError):
+                    return code, None
+                if v > 0:
+                    return code, int(v)
+            return code, None
+        except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+            log.warning("拉取 %s 同花顺行情失败：%s", code, exc)
+            return code, None
+
+    with ThreadPoolExecutor(max_workers=THS_WORKERS) as pool:
+        results = list(pool.map(_one, codes))
+    return {c: v for c, v in results if v is not None}
+
+
+def fetch_sina_volumes(codes: list[str]) -> dict[str, int]:
+    """新浪 hq.sinajs.cn 批量取竞价量。第 8 字段是成交量（股），除 100 得手。
+    必须带 Referer，否则返回 Forbidden。只收 >0 的；失败不抛异常。"""
+    symbols = ",".join(_sina_symbol(c) for c in codes)
+    try:
+        req = urllib.request.Request(
+            SINA_QUOTE_URL.format(symbols=symbols),
+            headers={
+                "User-Agent": "Mozilla/5.0",
+                "Referer": "https://finance.sina.com.cn",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=SINA_QUOTE_TIMEOUT) as resp:
+            text = resp.read().decode("gbk", errors="ignore")
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+        log.warning("拉取新浪竞价量失败：%s", exc)
+        return {}
+    out: dict[str, int] = {}
+    for line in text.splitlines():
+        m = re.match(r'var hq_str_(sh|sz)(\d+)="([^"]*)";?\s*$', line.strip())
+        if not m:
+            continue
+        code = m.group(2)
+        fields = m.group(3).split(",")
+        if len(fields) < 9:
+            continue
+        try:
+            vol = float(fields[8]) / 100.0  # 股 → 手
+        except (TypeError, ValueError):
+            continue
+        if vol > 0:
+            out[code] = int(vol)
+    return out
+
+
+def fetch_auction_volumes(codes: list[str]) -> dict[str, int]:
+    """竞价量多源并行取：东财、同花顺、新浪三路同时拉，合并时按
+    东财 > 同花顺 > 新浪的优先级，第一个 >0 的为准。任一路失败
+    不影响其他路；三路都拿不到返回空 dict，调用方再用腾讯的量。"""
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        fut_em = pool.submit(fetch_eastmoney_volumes, codes)
+        fut_ths = pool.submit(fetch_tonghuashun_volumes, codes)
+        fut_sina = pool.submit(fetch_sina_volumes, codes)
+        em_vols = fut_em.result()
+        ths_vols = fut_ths.result()
+        sina_vols = fut_sina.result()
+    merged: dict[str, int] = {}
+    for code in codes:
+        v = em_vols.get(code) or ths_vols.get(code) or sina_vols.get(code)
+        if v:
+            merged[code] = v
+    log.info(
+        "竞价量取数：东财 %d 只、同花顺 %d 只、新浪 %d 只，合并后 %d 只",
+        len(em_vols),
+        len(ths_vols),
+        len(sina_vols),
+        len(merged),
+    )
+    return merged
     """东财历史 K 线取最近 5 个完整交易日的均量（手）。失败返回 None。
     东财 K 线 f56 成交量单位已是手（与新浪的股不同），不用除 100。"""
     today = today_cst()
@@ -542,9 +647,9 @@ def check(data_dir: Path, date: str) -> dict:
             )
             break
     avg5 = fetch_avg5_volumes([p["code"] for p in picks])
-    # 竞价量：东财 f5 在集合竞价时返回指示性撮合量，腾讯同字段竞价时恒为 0。
-    # 优先用东财（>0 才算），否则用腾讯；都拿不到就按未取到处理。
-    em_vols = fetch_eastmoney_volumes([p["code"] for p in picks])
+    # 竞价量：东财、同花顺、新浪三路并行取，哪个先给数用哪个；三路都
+    # 拿不到就回落到腾讯（竞价时恒为 0），为 0 时按未取到处理。
+    em_vols = fetch_auction_volumes([p["code"] for p in picks])
     rows = []
     for p in picks:
         quote = quotes.get(p["code"], {"error": "行情无返回"})
