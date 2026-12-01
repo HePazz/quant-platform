@@ -11,10 +11,12 @@
 #     gemini/gemini-3.5-flash-lite 做 Gemini 内回退，LITELLM_FALLBACK_MODELS
 #     再挂 openai/glm-5.3-flash 和 deepseek-v4-flash；全失败分析才报 LLM 错误。
 #     智谱走 OpenAI 兼容接口（LLM_ZHIPU_PROTOCOL='openai'，
-#     BASE_URL='https://openai.bigmodel.cn/api/paas/v4'），模型写作
+#     BASE_URL='https://open.bigmodel.cn/api/paas/v4'），模型写作
 #     openai/glm-5.3-flash：DSA 环境里的 LiteLLM 版本不认 zhipu/ 这个提供商
 #     前缀（2026-12-01 测试直接报 LLM Provider NOT provided），兼容接口
-#     是唯一能走通的路。智谱 glm-5.3-flash 是实名赠送的 500 万 tokens
+#     是唯一能走通的路。注意：地址是 open.bigmodel.cn，不是
+#     openai.bigmodel.cn——后者是智谱开放平台的网页，调它只会返回 HTML
+#     （2026-12-01 直测四次调用全因此失败）。智谱 glm-5.3-flash 是实名赠送的 500 万 tokens
 #     资源包抵扣（不是永久免费模型），用完就按量计费；DeepSeek 是 W-Tao
 #     花钱买的 Key，放最后省着用。
 #     历史：2026-11-27 由 Gemini 切到 DeepSeek，是因为 Gemini 免费版当天
@@ -167,7 +169,7 @@ jobs:
           LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           LLM_ZHIPU_MODELS: 'glm-5.3-flash'
           LLM_ZHIPU_PROTOCOL: 'openai'
-          LLM_ZHIPU_BASE_URL: 'https://openai.bigmodel.cn/api/paas/v4'
+          LLM_ZHIPU_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_DEEPSEEK_MODELS: 'deepseek-v4-flash'
