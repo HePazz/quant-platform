@@ -5,10 +5,6 @@
 #     不传上游那几百个可选变量；尤其不传任何通知类变量；
 #   - main.py 必须加 --no-notify（双保险：就算以后有人误配了通知变量也不推送）；
 #   - 报告不只留 Artifacts，还要拷贝进 docs/data/reports/<日期>/ 供前端读。
-#   临时测试版（2026-12-01 17:00，第二轮）：主模型强制切到智谱，验证正式
-#   环境里 openai/glm-5.3-flash 能不能真正调通。上一轮（PR #30）因依赖下载
-#   偶发 431 字节错误页、23 秒失败，没走到 LLM 调用。这轮加了安装重试。
-#   测完立刻恢复成 Gemini 优先。
 #   - 模型：2026-12-01 三级兜底（W-Tao 定：免费的先用，付费的放最后）——
 #     Gemini 免费层优先，智谱次之，DeepSeek 最后兜底。
 #     主模型 gemini/gemini-3.6-flash（DSA 上游默认），DSA 会自动再加
@@ -176,8 +172,8 @@ jobs:
           LLM_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_DEEPSEEK_MODELS: 'deepseek-v4-flash'
           LLM_CHANNELS: 'gemini,zhipu,deepseek'
-          LITELLM_MODEL: 'openai/glm-5.3-flash'
-          LITELLM_FALLBACK_MODELS: 'deepseek/deepseek-v4-flash'
+          LITELLM_MODEL: 'gemini/gemini-3.6-flash'
+          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash,deepseek/deepseek-v4-flash'
           REPORT_TYPE: ${{ vars.REPORT_TYPE || 'simple' }}
           MARKET_REVIEW_ENABLED: 'true'
           MARKET_REVIEW_REGION: 'cn'
