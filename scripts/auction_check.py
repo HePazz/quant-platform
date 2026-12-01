@@ -11,9 +11,14 @@
   - 昨晚选股：docs/data/picks/ 下最近一个日期的 summary.json
     （latest.cn[]，每只 pick 有 rank/code/name/industry/price/final_score）
   - 竞价行情：腾讯免费行情接口 qt.gtimg.cn（不用 Key），
-    09:21 时返回的是指示性竞价（撮合价、竞价量、昨收）
+    09:21 时返回的是指示性竞价（撮合价、昨收）；但腾讯的成交量字段
+    在集合竞价时段恒为 0（当日累计量，09:25 撮合前没有成交），
+    所以竞价量改从东财批量行情（push2 ulist.np，f5）取，东财
+    在竞价时段返回指示性撮合量；东财取不到时回落到腾讯，为 0
+    则按未取到处理，不拿 0 算量比。
   - 5 日均量：新浪免费日 K（CN_MarketDataService.getKLineData），
-    只用来算量比的分母
+    只用来算量比的分母；新浪失败时用东财历史 K 线兜底
+    （push2his，f56 已是手，不用除 100）。
 输出：
   docs/data/auction/<YYYY-MM-DD>.json（前端接线后由 merge_data.py 并进 latest.json）
 
@@ -53,6 +58,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date as date_cls
+from datetime import timedelta
 from pathlib import Path
 
 from common import load_json, now_cst_iso, repo_root, save_json, setup_logging, today_cst
@@ -64,6 +70,23 @@ SINA_KLINE_URL = (
     "https://quotes.sina.cn/cn/api/json_v2.php/"
     "CN_MarketDataService.getKLineData?symbol={symbol}&scale=240&ma=no&datalen=6"
 )
+# 东财：竞价量 + 5 日均量兜底。腾讯 qt 的成交量字段在集合竞价时段恒为 0
+#（当日累计量，09:25 撮合前没有成交），所以竞价量改从东财取；东财
+# 在竞价时段返回指示性撮合量。注意 ulist.np/get 的字段号与 stock/get
+# 不同：这里成交量是 f5（手），代码是 f12——stock/get 里 f47 才是量，
+# ulist 里 f47 是别的大数，千万别用错。东财 push2 从 GitHub Actions
+# 机房时好时坏，取不到就回落到腾讯（为 0 时按未取到处理，不拿 0 算量比）。
+EASTMONEY_QUOTE_URL = (
+    "https://push2.eastmoney.com/api/qt/ulist.np/get"
+    "?secids={secids}&fields=f5,f12&fltt=2"
+)
+EASTMONEY_KLINE_URL = (
+    "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+    "?secid={secid}&klt=101&fqt=1&beg={beg}&end={end}"
+    "&fields1=f1,f2,f3,f4,f5&fields2=f51,f52,f53,f54,f55,f56,f57"
+)
+EM_QUOTE_TIMEOUT = 8
+EM_KLINE_TIMEOUT = 15
 QUOTE_TIMEOUT = 30
 QUOTE_RETRIES = 1
 KLINE_TIMEOUT = 15
@@ -93,6 +116,66 @@ def _tencent_symbol(code: str) -> str:
 def _sina_symbol(code: str) -> str:
     """A 股代码转新浪日 K 前缀（小写）。"""
     return ("sh" if code.startswith("6") else "sz") + code
+
+
+def _eastmoney_secid(code: str) -> str:
+    """A 股代码转东财 secid：6 开头沪市 1.，其余深市 0.。"""
+    return ("1." if code.startswith("6") else "0.") + code
+
+
+def fetch_eastmoney_volumes(codes: list[str]) -> dict[str, int]:
+    """东财批量行情取竞价量（ulist.np/get 的 f5，手）。集合竞价时段东财
+    返回指示性撮合量，腾讯同字段在竞价时恒为 0，所以优先用东财。
+    只收 >0 的；取不到或为 0 时返回空 dict，调用方再用腾讯的量。
+    失败不抛异常、不重试（快失败，不拖慢复核）。"""
+    secids = ",".join(_eastmoney_secid(c) for c in codes)
+    try:
+        req = urllib.request.Request(
+            EASTMONEY_QUOTE_URL.format(secids=secids),
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=EM_QUOTE_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+        log.warning("拉取东财竞价量失败：%s", exc)
+        return {}
+    out: dict[str, int] = {}
+    for item in (payload.get("data") or {}).get("diff") or []:
+        code = str(item.get("f12") or "")
+        vol = item.get("f5")
+        if code and isinstance(vol, (int, float)) and vol > 0:
+            out[code] = int(vol)
+    return out
+
+
+def _eastmoney_avg5_volume(code: str) -> float | None:
+    """东财历史 K 线取最近 5 个完整交易日的均量（手）。失败返回 None。
+    东财 K 线 f56 成交量单位已是手（与新浪的股不同），不用除 100。"""
+    today = today_cst()
+    beg = (date_cls.fromisoformat(today) - timedelta(days=21)).strftime("%Y%m%d")
+    end = today.replace("-", "")
+    try:
+        req = urllib.request.Request(
+            EASTMONEY_KLINE_URL.format(
+                secid=_eastmoney_secid(code), beg=beg, end=end
+            ),
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=EM_KLINE_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+        log.warning("拉取 %s 东财 K 线失败：%s", code, exc)
+        return None
+    klines = (payload.get("data") or {}).get("klines") or []
+    vols = []
+    for line in klines[-5:]:
+        try:
+            vols.append(float(line.split(",")[5]))
+        except (IndexError, TypeError, ValueError):
+            continue
+    if not vols:
+        return None
+    return sum(vols) / len(vols)
 
 
 def _parse_quote_line(line: str) -> dict | None:
@@ -191,28 +274,34 @@ def fetch_quotes(codes: list[str]) -> dict[str, dict]:
 
 
 def fetch_avg5_volume_hands(code: str) -> float | None:
-    """新浪日 K 取最近 5 个完整交易日的均量（手）。失败返回 None。"""
-    try:
-        req = urllib.request.Request(
-            SINA_KLINE_URL.format(symbol=_sina_symbol(code)),
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=KLINE_TIMEOUT) as resp:
-            bars = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        if not isinstance(bars, list) or not bars:
-            return None
-        vols = []
-        for bar in bars[-5:]:
-            try:
-                vols.append(float(bar["volume"]))
-            except (KeyError, TypeError, ValueError):
-                continue
-        if not vols:
-            return None
-        return sum(vols) / len(vols) / 100.0  # 股 → 手
-    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
-        log.warning("拉取 %s 日 K 失败：%s", code, exc)
-        return None
+    """新浪日 K 取最近 5 个完整交易日的均量（手）。失败返回 None。
+    新浪先重试一次（SSL 握手超时多为瞬时网络抖动）；仍失败则用东财
+    历史 K 线兜底（f56 已是手），都失败才返回 None。"""
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(
+                SINA_KLINE_URL.format(symbol=_sina_symbol(code)),
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=KLINE_TIMEOUT) as resp:
+                bars = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            if isinstance(bars, list) and bars:
+                vols = []
+                for bar in bars[-5:]:
+                    try:
+                        vols.append(float(bar["volume"]))
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                if vols:
+                    return sum(vols) / len(vols) / 100.0  # 股 → 手
+            break
+        except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+            log.warning("拉取 %s 日 K 失败（第 %d 次）：%s", code, attempt + 1, exc)
+            if attempt == 0:
+                import time
+
+                time.sleep(2)
+    return _eastmoney_avg5_volume(code)
 
 
 def fetch_avg5_volumes(codes: list[str]) -> dict[str, float | None]:
@@ -313,7 +402,12 @@ def build_reason(
         # 补跑：量是盘中累计量，不是竞价量，不显示；量比也不算
         reason += "；量比未取到（开盘后补跑）。"
     else:
-        reason += f"；竞价量 {volume} 手"
+        # 竞价量为 0 说明行情没给数（腾讯竞价时段恒为 0），不是真没量：
+        # 明说未取到，不拿 0 去算量比（0.00 会误标“量能不足”）。
+        if volume > 0:
+            reason += f"；竞价量 {volume} 手"
+        else:
+            reason += "；竞价量未取到（行情返回 0 手）"
         if volume_ratio is None:
             reason += "，量比未取到。"
         else:
@@ -448,6 +542,9 @@ def check(data_dir: Path, date: str) -> dict:
             )
             break
     avg5 = fetch_avg5_volumes([p["code"] for p in picks])
+    # 竞价量：东财 f5 在集合竞价时返回指示性撮合量，腾讯同字段竞价时恒为 0。
+    # 优先用东财（>0 才算），否则用腾讯；都拿不到就按未取到处理。
+    em_vols = fetch_eastmoney_volumes([p["code"] for p in picks])
     rows = []
     for p in picks:
         quote = quotes.get(p["code"], {"error": "行情无返回"})
@@ -482,12 +579,25 @@ def check(data_dir: Path, date: str) -> dict:
             quote["change_pct"] = open_pct
             price_label = "开盘"
         avg5_hands = avg5.get(p["code"])
+        # 竞价量：优先东财（指示性撮合量），其次腾讯；为 0 时不算量比
+        #（0.00 会误标“量能不足”，应显示“量比未取到”）。
+        auction_vol = em_vols.get(p["code"])
+        if not isinstance(auction_vol, (int, float)) or auction_vol <= 0:
+            auction_vol = quote["volume"]
+        if auction_vol > 0:
+            quote = dict(quote)
+            quote["volume"] = auction_vol
         volume_ratio = None
-        if not late_run and isinstance(avg5_hands, (int, float)) and avg5_hands > 0:
+        if (
+            not late_run
+            and isinstance(avg5_hands, (int, float))
+            and avg5_hands > 0
+            and auction_vol > 0
+        ):
             # 竞价 10 分钟 vs 全天 240 分钟：分母取 5 日均量 / 24，
             # 再按已过的竞价分钟数折算（09:21 时 ×6/10）
             volume_ratio = round(
-                quote["volume"] / (avg5_hands / 24.0 * (elapsed_min / 10.0)), 2
+                auction_vol / (avg5_hands / 24.0 * (elapsed_min / 10.0)), 2
             )
         verdict, reason = build_reason(quote, volume_ratio, price_label)
         rows.append(
