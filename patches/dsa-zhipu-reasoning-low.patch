@@ -1,0 +1,12 @@
+diff --git a/src/agent/llm_adapter.py b/src/agent/llm_adapter.py
+--- a/src/agent/llm_adapter.py
++++ b/src/agent/llm_adapter.py
+@@ -114,6 +114,8 @@
+ # Reasoning models whose hidden reasoning can exhaust the whole completion
+ # budget and return HTTP 200 with empty ``content``. Capping the effort keeps
+ # the final answer inside ``max_tokens``.
+ _REASONING_EFFORT_LOW_MODELS: Dict[str, dict] = {
+     "minimax-m3.1-flash": {"reasoning_effort": "low"},
++    # [quant-platform 补丁] 智谱 glm-5.3-flash 始终思考，推理占 97% token 导致 DSA 流式判空、JSON 校验失败；降档到 low（探针 v3：3.5s/4 token，JSON 成功）。
++    "glm-5.3-flash": {"reasoning_effort": "low"},
+ }
