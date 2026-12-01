@@ -85,7 +85,7 @@ jobs:
           ref: ${{ env.DSA_SHA }}
           path: vendor/dsa
 
-      - name: 打上游补丁（成交量单位 + 市场宽度文件）
+      - name: 打上游补丁（成交量单位 + 市场宽度文件 + 智谱推理降档）
         run: |
           # 补丁 1 成交量单位：DSA 的 _enhance_context 把实时行情量（腾讯，已归一为股）
           # 除以昨日日线量（efinance/akshare，单位手），量比被放大约 100 倍
@@ -95,11 +95,16 @@ jobs:
           # 补丁 2 市场宽度：DSA 的 get_market_stats 走付费源/东财/新浪，在机房 IP 上
           # 拿不到涨跌家数；改为优先读爬虫预抓的 market_breadth.json（当日且完整才用，
           # 否则继续走正常数据源链）。
+          # 补丁 3 智谱推理降档：glm-5.3-flash 始终思考且关不掉（400/1210），推理占
+          # 97% token 导致 DSA 流式判空、JSON 校验失败；把 reasoning_effort 降到 low
+          # （探针 v3：3.5s/4 token，JSON 成功）。升级 DSA_SHA 后若此步失败，需按新版代码重做补丁。
           cd vendor/dsa
           git apply ../../patches/dsa-volume-unit.patch
           grep -q "quant-platform 补丁" src/core/pipeline.py
           git apply ../../patches/dsa-market-stats.patch
           grep -q "quant-platform 补丁" data_provider/base.py
+          git apply ../../patches/dsa-zhipu-reasoning-low.patch
+          grep -q "quant-platform 补丁" src/agent/llm_adapter.py
 
       - name: 设置 Python 3.11
         uses: actions/setup-python@v5
@@ -174,8 +179,8 @@ jobs:
           LLM_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_DEEPSEEK_MODELS: 'deepseek-v4-flash'
           LLM_CHANNELS: 'gemini,zhipu,deepseek'
-          LITELLM_MODEL: 'gemini/gemini-3.6-flash'
-          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash,deepseek/deepseek-v4-flash'
+          LITELLM_MODEL: 'openai/glm-5.3-flash'
+          LITELLM_FALLBACK_MODELS: 'deepseek/deepseek-v4-flash'
           REPORT_TYPE: ${{ vars.REPORT_TYPE || 'simple' }}
           MARKET_REVIEW_ENABLED: 'true'
           MARKET_REVIEW_REGION: 'cn'
