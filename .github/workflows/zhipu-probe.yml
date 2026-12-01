@@ -1,6 +1,6 @@
 name: zhipu-probe
 
-# 临时诊断 v2：用接近真实研报的长提示词，直连智谱验证关思考 + 强制 JSON 是否生效
+# 临时诊断 v3：智谱不让关思考（400/1210），改测 low 档思考 + json_object
 # 诊断完删除。只读 secret、不写任何数据、不碰 daily-analysis 工作流。
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: 真实提示词验证
+      - name: low 档思考验证
         env:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
         run: |
@@ -43,7 +43,7 @@ jobs:
                       print("HTTP", r.status, "耗时 %.1fs" % (time.time() - t0), flush=True)
                       d = json.loads(body)
                       ch = d["choices"][0]["message"]
-                      print("content:", json.dumps(ch.get("content"), ensure_ascii=False)[:2000], flush=True)
+                      print("content:", json.dumps(ch.get("content"), ensure_ascii=False)[:1500], flush=True)
                       print("reasoning_content 长度:", len(ch.get("reasoning_content") or ""), flush=True)
                       print("usage:", json.dumps(d.get("usage"), ensure_ascii=False), flush=True)
                       try:
@@ -53,11 +53,11 @@ jobs:
                           print("JSON 解析失败:", repr(e), flush=True)
               except urllib.error.HTTPError as e:
                   print("HTTP", e.code, flush=True)
-                  print("BODY:", e.read().decode("utf-8", "replace")[:2000], flush=True)
+                  print("BODY:", e.read().decode("utf-8", "replace")[:1500], flush=True)
               except Exception as e:
                   print("ERROR:", repr(e), flush=True)
           msgs = [{"role": "user", "content": prompt}]
-          call({"model": "glm-5.3-flash", "messages": msgs}, "A 真实提示词（默认思考）")
-          call({"model": "glm-5.3-flash", "messages": msgs, "thinking": {"type": "disabled"}}, "B 真实提示词 + 关思考")
-          call({"model": "glm-5.3-flash", "messages": msgs, "thinking": {"type": "disabled"}, "response_format": {"type": "json_object"}}, "C 真实提示词 + 关思考 + json_object")
+          call({"model": "glm-5.3-flash", "messages": msgs, "response_format": {"type": "json_object"}}, "A 真实提示词 + json_object（默认思考）")
+          call({"model": "glm-5.3-flash", "messages": msgs, "thinking": {"type": "enabled", "effort": "low"}, "response_format": {"type": "json_object"}}, "B 真实提示词 + thinking low + json_object")
+          call({"model": "glm-5.3-flash", "messages": msgs, "reasoning_effort": "low", "response_format": {"type": "json_object"}}, "C 真实提示词 + reasoning_effort low + json_object")
           PY
