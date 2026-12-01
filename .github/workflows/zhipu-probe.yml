@@ -1,0 +1,45 @@
+name: zhipu-probe
+
+# 临时诊断：直连智谱 OpenAI 兼容接口，抓 glm-5.3-flash 的原始返回
+# 诊断完删除。只读 secret、不写任何数据、不碰 daily-analysis。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 直连智谱抓原始返回
+        env:
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ["ZHIPU_API_KEY"]
+          url = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+          def call(payload, label):
+              print(f"\n===== {label} =====", flush=True)
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      body = r.read().decode("utf-8", "replace")
+                      print("HTTP", r.status, flush=True)
+                      print("BODY:", body[:4000], flush=True)
+              except urllib.error.HTTPError as e:
+                  print("HTTP", e.code, flush=True)
+                  print("BODY:", e.read().decode("utf-8", "replace")[:4000], flush=True)
+              except Exception as e:
+                  print("ERROR:", repr(e), flush=True)
+          msgs = [{"role": "user", "content": "只返回一个 JSON 对象，不要任何其他文字：{\"score\": 55, \"action\": \"观望\"}"}]
+          call({"model": "glm-5.3-flash", "messages": msgs}, "A 非流式基础")
+          call({"model": "glm-5.3-flash", "messages": msgs, "stream": True}, "B 流式")
+          call({"model": "glm-5.3-flash", "messages": msgs, "response_format": {"type": "json_object"}}, "C 非流式 + json_object")
+          PY
