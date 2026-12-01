@@ -7,12 +7,15 @@
 #   - 不发布 AlphaSift 自己的看板；前端是本仓库 docs/ 里统一的页面。
 #
 # 需要的 Secret：GEMINI_API_KEY（可选；有就加 AI 复核，没有就纯规则模式）、
-# DEEPSEEK_API_KEY（可选；Gemini 不可用时的兜底）。
-# 2026-12-01 改回 Gemini 优先、DeepSeek 兜底（W-Tao 要求：能用 Gemini 免费层
-# 先用 Gemini，Gemini 不可用时再走 DeepSeek）。主模型 gemini/gemini-3.6-flash，
-# 回退链 deepseek-v4-flash → deepseek-v4-pro（LiteLLM 按顺序试）。
+# ZHIPU_API_KEY（可选；Gemini 不可用时的第二级兜底）、
+# DEEPSEEK_API_KEY（可选；最后兜底）。
+# 2026-12-01 三级兜底（W-Tao 定：免费的先用，付费的放最后）——Gemini 优先、
+# 智谱次之、DeepSeek 最后。主模型 gemini/gemini-3.6-flash，回退链
+# zhipu/glm-5.3-flash → deepseek-v4-flash → deepseek-v4-pro（LiteLLM 按顺序试）。
+# 智谱 glm-5.3-flash 是实名赠送的 500 万 tokens 资源包抵扣；DeepSeek 是
+# W-Tao 花钱买的 Key，放最后省着用。
 # 历史：2026-11-27 从 Gemini 切到 DeepSeek，是因为 Gemini 当天 503/超时连失败；
-# 现在用回退链兜底，Gemini 失败会自动切 DeepSeek，不会丢 AI 复核。
+# 2026-12-01 改回 Gemini 优先并用回退链兜底，同日又加了智谱做第二级兜底。
 # 绝不要加 NOTIFY_URLS / EMAIL_* / SERVERCHAN_* 等推送类 Secret。
 name: 每日选股（AlphaSift）
 
@@ -110,9 +113,10 @@ jobs:
         working-directory: vendor/alphasift
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
-          LITELLM_FALLBACK_MODELS: 'deepseek/deepseek-v4-flash,deepseek/deepseek-v4-pro'
+          LITELLM_FALLBACK_MODELS: 'zhipu/glm-5.3-flash,deepseek/deepseek-v4-flash,deepseek/deepseek-v4-pro'
           LLM_CANDIDATE_CONTEXT_ENABLED: 'true'
           ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
         run: |
@@ -138,9 +142,10 @@ jobs:
         working-directory: vendor/alphasift
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
-          LITELLM_FALLBACK_MODELS: 'deepseek/deepseek-v4-flash,deepseek/deepseek-v4-pro'
+          LITELLM_FALLBACK_MODELS: 'zhipu/glm-5.3-flash,deepseek/deepseek-v4-flash,deepseek/deepseek-v4-pro'
         run: |
           # 注意：这里故意不加 --push，也没有 NOTIFY_URLS / EMAIL_* 等变量。
           # 本平台没有推送，报告只写进仓库，前端页面上看。
