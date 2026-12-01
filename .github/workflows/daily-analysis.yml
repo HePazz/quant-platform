@@ -179,8 +179,8 @@ jobs:
           LLM_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           LLM_DEEPSEEK_MODELS: 'deepseek-v4-flash'
           LLM_CHANNELS: 'gemini,zhipu,deepseek'
-          LITELLM_MODEL: 'openai/glm-5.3-flash'
-          LITELLM_FALLBACK_MODELS: 'deepseek/deepseek-v4-flash'
+          LITELLM_MODEL: 'gemini/gemini-3.6-flash'
+          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash,deepseek/deepseek-v4-flash'
           REPORT_TYPE: ${{ vars.REPORT_TYPE || 'simple' }}
           MARKET_REVIEW_ENABLED: 'true'
           MARKET_REVIEW_REGION: 'cn'
