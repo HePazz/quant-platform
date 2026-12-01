@@ -21,42 +21,40 @@ import argparse
 import json
 from pathlib import Path
 
-from common import load_json, repo_root, save_json, setup_logging, today_cst
+from common import (
+    load_json,
+    load_strategy_config,
+    repo_root,
+    save_json,
+    setup_logging,
+    strategy_number,
+    strategy_section,
+    today_cst,
+)
 
 log = setup_logging("position")
 
-# 读不到 yaml 库也不依赖：strategy.yaml 是手写的简单键值，用 tiny 解析
-try:
-    import yaml  # type: ignore
-except ImportError:  # Actions 镜像里不一定有，缺了就用内置默认值
-    yaml = None
-
 
 def _load_strategy_config(root: Path) -> dict:
-    defaults = {
+    """读策略配置（P0-1：文件缺失/语法错/值不是数字时直接抛异常中断，
+    不再记 warning 用默认值）。单个 key 缺失时用代码默认值（文件本身
+    读成功了，只是不覆盖该 key）。"""
+    cfg = load_strategy_config(root)
+    kelly = strategy_section(cfg, "kelly")
+    risk = strategy_section(cfg, "risk")
+    return {
         "kelly": {
-            "default_win_rate": 0.45,
-            "default_payoff_ratio": 1.0,
-            "half_kelly": 0.5,
-            "max_single_stock_pct": 5.0,
-            "max_single_trade_pct": 2.0,
+            "default_win_rate": strategy_number(kelly, "default_win_rate", 0.45, "kelly.default_win_rate"),
+            "default_payoff_ratio": strategy_number(kelly, "default_payoff_ratio", 1.0, "kelly.default_payoff_ratio"),
+            "half_kelly": strategy_number(kelly, "half_kelly", 0.5, "kelly.half_kelly"),
+            "max_single_stock_pct": strategy_number(kelly, "max_single_stock_pct", 5.0, "kelly.max_single_stock_pct"),
+            "max_single_trade_pct": strategy_number(kelly, "max_single_trade_pct", 2.0, "kelly.max_single_trade_pct"),
         },
         "risk": {
-            "stop_loss_pct": 8.0,
-            "trailing_take_profit_pct": 5.0,
+            "stop_loss_pct": strategy_number(risk, "stop_loss_pct", 8.0, "risk.stop_loss_pct"),
+            "trailing_take_profit_pct": strategy_number(risk, "trailing_take_profit_pct", 5.0, "risk.trailing_take_profit_pct"),
         },
     }
-    path = root / "config" / "strategy.yaml"
-    if yaml is not None and path.is_file():
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                loaded = yaml.safe_load(f) or {}
-            for section, values in defaults.items():
-                if isinstance(loaded.get(section), dict):
-                    values.update(loaded[section])
-        except Exception as exc:  # 配置坏了也别让整个 job 炸掉
-            log.warning("读 strategy.yaml 失败，用默认值：%s", exc)
-    return defaults
 
 
 def half_kelly(win_rate: float, payoff: float, half: float = 0.5) -> float:

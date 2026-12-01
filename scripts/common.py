@@ -68,3 +68,124 @@ def fail(message: str, code: int = 1):
     """打印错误并退出（Actions 里会把这一步标红）。"""
     print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(code)
+
+
+def load_strategy_config(root: Path) -> dict:
+    """严格读取 config/strategy.yaml（纯标准库迷你解析器，不依赖 PyYAML）。
+
+    背景：build 任务（build-site-data.yml）明确“只用标准库”，而
+    setup-python 装的 Python 不带 PyYAML；旧代码在库缺失、文件缺失、
+    解析失败时都只记一条 warning 然后用默认值静默跑下去，等于配置
+    文件实际上没被读过也没人知道。strategy.yaml 只是两层键值结构，
+    迷你解析器足够，不需要 yaml 库。
+
+    文件缺失、语法错误、值类型不对时直接抛异常中断，不用默认值兜底。
+    单个 key 缺失时由调用方用代码默认值（文件本身读成功了，只是
+    不覆盖该 key——这是有文档的默认值，不是静默失败）。
+    """
+    path = root / "config" / "strategy.yaml"
+    if not path.is_file():
+        raise FileNotFoundError(f"缺少策略配置文件：{path}（config/strategy.yaml 必须存在）")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise OSError(f"读策略配置文件失败：{path}：{exc}") from exc
+    data = _parse_simple_yaml(text, path)
+    if not isinstance(data, dict):
+        raise ValueError(f"策略配置文件顶层不是映射：{path}")
+    return data
+
+
+def _parse_scalar(value: str, path: Path, lineno: int):
+    """解析一个 YAML 标量值：bool / int / float / 带引号字符串 / 裸字符串。"""
+    if value in ("true", "True"):
+        return True
+    if value in ("false", "False"):
+        return False
+    if value in ("null", "Null", "~"):
+        return None
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        return value[1:-1]
+    try:
+        return int(value)
+    except ValueError:
+        pass
+    try:
+        return float(value)
+    except ValueError:
+        pass
+    return value
+
+
+def _parse_simple_yaml(text: str, path: Path) -> dict:
+    """解析 strategy.yaml 用的极简 YAML 子集：两层映射 + 标量值。
+
+    支持：# 注释（行首或“ #”后）、顶层 key、两空格缩进的嵌套 key、
+    int / float / true / false / null / 带引号或裸字符串。
+    不支持：列表、锚点、多行值、制表符缩进、两层以上的嵌套——遇到
+    直接抛错，不要静默误读。升级成完整 YAML 时再换回 PyYAML。
+    """
+    root: dict = {}
+    current: dict | None = None  # 最近一个 `key:` 打开的嵌套映射
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        if "\t" in raw:
+            raise ValueError(f"{path}:{lineno}：YAML 不允许用制表符缩进")
+        # 去注释：行首 # 或空白后的 # 开始注释（值里本身不含 #，够用了）
+        line = raw
+        for i, ch in enumerate(line):
+            if ch == "#" and (i == 0 or line[i - 1] in " \t"):
+                line = line[:i]
+                break
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if indent not in (0, 2):
+            raise ValueError(f"{path}:{lineno}：只支持 0 或 2 空格缩进，实际 {indent} 空格")
+        content = line.strip()
+        if ":" not in content:
+            raise ValueError(f"{path}:{lineno}：无法解析的行（缺少冒号）：{content!r}")
+        key, _, value = content.partition(":")
+        key = key.strip()
+        value = value.strip()
+        if not key:
+            raise ValueError(f"{path}:{lineno}：空 key")
+        if indent == 0:
+            parent = root
+            current = None
+        else:
+            if current is None:
+                raise ValueError(f"{path}:{lineno}：缩进的 key 没有对应的父 key：{content!r}")
+            parent = current
+        if key in parent:
+            raise ValueError(f"{path}:{lineno}：重复的 key：{key!r}")
+        if value == "":
+            if indent != 0:
+                raise ValueError(f"{path}:{lineno}：只支持两层结构，不支持更深嵌套：{content!r}")
+            child: dict = {}
+            parent[key] = child
+            current = child
+        else:
+            parent[key] = _parse_scalar(value, path, lineno)
+    return root
+
+
+def strategy_number(container: dict, key: str, default: float, where: str) -> float:
+    """从已解析的策略配置里取一个数值。
+
+    key 缺失时用代码默认值；key 存在但不是数字（字符串、bool 等）
+    时抛错——不要静默用默认值把配错的值盖过去。
+    """
+    if not isinstance(container, dict):
+        raise ValueError(f"策略配置 [{where}] 不是映射")
+    value = container.get(key, default)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"策略配置 [{where}] 不是数字：{value!r}")
+    return float(value)
+
+
+def strategy_section(cfg: dict, name: str) -> dict:
+    """取策略配置里的一个小节；缺失返回 {}，存在但不是映射时抛错。"""
+    section = cfg.get(name, {})
+    if not isinstance(section, dict):
+        raise ValueError(f"策略配置 [{name}] 不是映射")
+    return section

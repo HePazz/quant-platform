@@ -692,13 +692,40 @@
   }
 
   function renderBacktest(backtest, factors) {
-    $('backtest-box').innerHTML = backtest
-      ? '<p><b>回测：</b>' + (backtest.cumulative_net_pct == null
-          ? '暂无结果。' + esc(backtest.note || '')
-          : '累计净收益 ' + esc(backtest.cumulative_net_pct) + '%，最大回撤 ' +
-            esc(backtest.max_drawdown_pct) + '%，夏普 ' + esc(backtest.sharpe) + '。' +
-            esc(backtest.note || '')) + '</p>'
-      : '<p class="muted">暂无回测。</p>';
+    var box = $('backtest-box');
+    if (!backtest) {
+      box.innerHTML = '<p class="muted">暂无回测。</p>';
+    } else if (backtest.cumulative_net_pct == null && !backtest.horizons) {
+      box.innerHTML = '<p><b>回测：</b>暂无结果。' + esc(backtest.note || '') + '</p>';
+    } else {
+      var html = '<p><b>回测：</b>';
+      if (backtest.cumulative_net_pct != null) {
+        html += '累计净收益 ' + esc(backtest.cumulative_net_pct) + '%，最大回撤 ' +
+          esc(backtest.max_drawdown_pct) + '%，夏普 ' + esc(backtest.sharpe) + '。';
+      }
+      html += esc(backtest.note || '') + '</p>';
+      if (backtest.horizons) {
+        html += '<table><tr><th>持有期</th><th>样本</th><th>平均净收益</th><th>胜率</th><th>累计净收益</th><th>最大回撤</th><th>夏普</th></tr>';
+        [['t5', 'T+5'], ['t10', 'T+10'], ['t20', 'T+20']].forEach(function (pair) {
+          var h = backtest.horizons[pair[0]];
+          if (!h) return;
+          html += '<tr><td>' + pair[1] + '</td><td>' + esc(h.n) + ' 只</td><td>' +
+            (h.mean_net_pct == null ? '—' : esc(h.mean_net_pct) + '%') + '</td><td>' +
+            (h.win_rate_pct == null ? '—' : esc(h.win_rate_pct) + '%') + '</td><td>' +
+            (h.cumulative_net_pct == null ? '—' : esc(h.cumulative_net_pct) + '%') + '</td><td>' +
+            (h.max_drawdown_pct == null ? '—' : esc(h.max_drawdown_pct) + '%') + '</td><td>' +
+            (h.sharpe == null ? '—' : esc(h.sharpe)) + '</td></tr>';
+        });
+        html += '</table>';
+        if (backtest.realized) {
+          html += '<p class="muted small">已实现（提前卖出等不定持有期）：' +
+            esc(backtest.realized.n) + ' 只，平均净收益 ' +
+            esc(backtest.realized.mean_net_pct) + '%，胜率 ' +
+            esc(backtest.realized.win_rate_pct) + '%。</p>';
+        }
+      }
+      box.innerHTML = html;
+    }
     $('factors-box').innerHTML = factors
       ? '<p><b>因子检验：</b>' + (factors.ic == null
           ? '样本不足（' + esc(factors.observations) + ' 条）。' + esc(factors.note || '')
