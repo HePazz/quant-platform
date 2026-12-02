@@ -14,7 +14,8 @@
   docs/data/days/<YYYY-MM-DD>.json  当日快照归档
 
 合并是幂等的：哪个 job 先跑、哪个后跑，结果一样；没跑的 job 对应段落
-就是 null，前端会显示"暂无数据"，不会报错。
+就是 null，前端会显示"暂无数据"，不会报错。只有内容真变了才刷新
+generated_at / trade_date 并归档快照——失败运行、误跑、空跑不再刷新鲜。
 
 latest.json 的 schema（schema_version=1）：
   {
@@ -94,8 +95,34 @@ def _market_data_missing(review: str, breadth: dict | None = None) -> bool:
         return True
     return bool(_BREADTH_MISSING_RE.search(text))
 
-# 前端读 latest.json 时，先看这个字段就知道数据新不新鲜
-STALE_AFTER_HOURS = 26
+def _has_new_content(latest: dict, baseline: dict) -> bool:
+    """本次 merge 是否真有新内容：任一段落有了非空的新值（和基线不一样），
+    就算有。段落被清空（变成 null，比如新的一天还没跑出竞价/尾盘记录）
+    不算新内容——那只是“今天还没数据”，不是“今天有了新数据”。"""
+    for k, v in latest.items():
+        if k in ("generated_at", "trade_date", "schema_version", "sample"):
+            continue
+        if v is None:
+            continue
+        if v != baseline.get(k):
+            return True
+    return False
+
+
+def _last_snapshot(data_dir: Path, trade_date: str) -> dict:
+    """最近一次归档的当日快照：今天的优先，没有就取最近的更早日期。
+    没有任何快照时返回 {}（当天第一次 merge，一定算有新内容）。
+    注意不能拿磁盘上的 latest.json 当基线——19:22 重建那趟，
+    evaluate_track / position / backtest 在 merge 之前就已经把新段落
+    直接写进 latest.json 了，拿文件当基线会漏掉它们。"""
+    days_dir = data_dir / "days"
+    if not days_dir.is_dir():
+        return {}
+    names = sorted(p.name for p in days_dir.glob("*.json"))
+    earlier = [n for n in names if n <= f"{trade_date}.json"]
+    if not earlier:
+        return {}
+    return load_json(days_dir / earlier[-1]) or {}
 
 
 def _pick_fields(pick: dict) -> dict:
@@ -377,10 +404,14 @@ def _summarise_summary(summary: dict | None, trade_date_fallback: str) -> dict |
     }
 
 
-def merge(data_dir: Path, trade_date: str) -> dict:
-    """合并当日产物，返回 latest.json 的内容（不含 track/position 等段落，
-    那些段落由各自的脚本原地更新——merge 只负责 picks/reports/market/watchlist，
-    绝不覆盖别的脚本已经写好的段落）。"""
+def merge(data_dir: Path, trade_date: str) -> tuple[dict, bool]:
+    """合并当日产物，返回 (latest.json 的内容, 本次是否有新内容)。
+
+    不含 track/position 等段落，那些段落由各自的脚本原地更新——merge 只负责
+    picks/reports/market/watchlist，绝不覆盖别的脚本已经写好的段落。
+    是否有新内容是拿合并结果和上一次归档快照比出来的：内容没变就不刷新
+    trade_date / generated_at，main() 也不归档快照——失败运行、误跑、空跑
+    不再让 latest.json 看起来新鲜。"""
     picks_dir = data_dir / "picks" / trade_date
     reports_dir = data_dir / "reports" / trade_date
 
@@ -388,6 +419,10 @@ def merge(data_dir: Path, trade_date: str) -> dict:
     latest = load_json(latest_path, {}) or {}
     if not isinstance(latest, dict):
         latest = {}
+
+    # 基线：上一次归档的快照（今天的优先，否则最近的更早日期）。
+    # 本次 merge 的结果和它比：内容变了才算有新产物。
+    baseline = _last_snapshot(data_dir, trade_date)
 
     # --- AlphaSift 选股 ---
     # 优先 report.json（daily-report 的 DailyReport，带 AI 复核）；
@@ -473,10 +508,22 @@ def merge(data_dir: Path, trade_date: str) -> dict:
         log.info("已配自选股中文名：%d 只", len(latest["watchlist_names"]))
 
     latest["schema_version"] = 1
-    latest["trade_date"] = trade_date
-    latest["generated_at"] = now_cst_iso()
     latest["sample"] = False
-    return latest
+    # 只有内容真变了才刷新 trade_date / generated_at：失败运行、
+    # 误跑、空跑不再让 latest.json 看起来新鲜（2026-12-01 中午两次
+    # 失败选股运行只改了一行 generated_at，就是这个毛病）。
+    changed = _has_new_content(latest, baseline)
+    if changed:
+        latest["trade_date"] = trade_date
+        latest["generated_at"] = now_cst_iso()
+        log.info("本次有新内容，刷新 trade_date/generated_at")
+    else:
+        # 首次运行（文件里还没有这两个字段）才补一个，避免写出缺字段的文件；
+        # 已有旧值时保持不动——失败运行不再刷新鲜。
+        latest.setdefault("trade_date", trade_date)
+        latest.setdefault("generated_at", now_cst_iso())
+        log.info("本次无新内容，trade_date/generated_at 保持旧值")
+    return latest, changed
 
 
 def update_history(data_dir: Path, latest: dict) -> None:
@@ -504,10 +551,13 @@ def main() -> None:
     data_dir = Path(args.data_dir) if args.data_dir else root / "docs" / "data"
     trade_date = args.date or today_cst()
 
-    latest = merge(data_dir, trade_date)
+    latest, changed = merge(data_dir, trade_date)
     save_json(data_dir / "latest.json", latest)
-    update_history(data_dir, latest)
-    log.info("已写 %s（trade_date=%s）", data_dir / "latest.json", trade_date)
+    if changed:
+        update_history(data_dir, latest)
+    else:
+        log.info("本次无新内容，不归档快照")
+    log.info("已写 %s（trade_date=%s）", data_dir / "latest.json", latest["trade_date"])
 
 
 if __name__ == "__main__":

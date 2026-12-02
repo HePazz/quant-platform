@@ -17,6 +17,8 @@
   - 没有上次研报 → 只写盘面，并注明「暂无研报建议」；
   - 行情取不到 → 该只记一条 error，不影响其他只；
   - 休市日（行情拿到了，但时间戳不是今天）→ 写空结果，退出 0，不让 workflow 变红；
+  - 早于 14:00 的运行（尾盘还没到）→ 不写文件直接退出，避免误判休市；
+    收盘后（15:00 后）已有 market_open=true 的好记录时不覆盖；
   - 整批行情拉不到（网络问题）→ 写带 error 的结果，market_open 为 null，
     不报「休市」，退出 0。
 
@@ -32,7 +34,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from common import load_json, now_cst_iso, repo_root, save_json, setup_logging, today_cst
+from common import load_json, now_cst_hhmm, now_cst_iso, repo_root, save_json, setup_logging, today_cst
 
 log = setup_logging("intraday_check")
 
@@ -334,6 +336,24 @@ def main() -> None:
             flush=True,
         )
         raise SystemExit(1)
+
+    # 尾盘检查 14:00 才有意义：早于 14:00 的运行拿不到今天的盘中行情时间戳，
+    # 会误判成休市并写一条空记录（2026-12-02 凌晨 01:27 竞价事故同款）。
+    # 未到时间直接退出，不写文件，等 14:30 的正常运行。
+    # 只拦当天的检查，--date 指定过去日期的补跑不受影响。
+    if date == today_cst() and now_cst_hhmm() < "14:00":
+        log.info("未到 14:00 尾盘时间，不写尾盘检查，等正常运行")
+        return
+
+    # 收盘后（15:00 后）的运行如果当日已有 market_open=true 的好记录，
+    # 不要覆盖——晚到的运行会用收盘价重算一份“尾盘”记录，把 14:30 那份
+    # 好的盖掉，小结里的“收盘前可减仓”在收盘后也是错的。
+    # 当日还没有好记录时（14:30 那趟失败了），允许写（手动补跑场景）。
+    if date == today_cst() and now_cst_hhmm() >= "15:00":
+        existing = load_json(data_dir / "intraday" / f"{date}.json")
+        if isinstance(existing, dict) and existing.get("market_open") is True:
+            log.info("当日已有尾盘好记录，不覆盖")
+            return
 
     result = check(data_dir, date, watchlist)
     out_path = data_dir / "intraday" / f"{date}.json"
