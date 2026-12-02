@@ -37,6 +37,11 @@ def now_cst_iso() -> str:
     return datetime.now(BEIJING).isoformat(timespec="seconds")
 
 
+def now_cst_hhmm() -> str:
+    """现在（北京时间），HH:MM。"""
+    return datetime.now(BEIJING).strftime("%H:%M")
+
+
 def repo_root() -> Path:
     """仓库根目录（脚本在 scripts/ 下，根是上一级）。"""
     return Path(__file__).resolve().parent.parent
