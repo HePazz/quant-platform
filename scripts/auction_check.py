@@ -42,6 +42,7 @@
   - 同一只股被多个策略选中时只留一条，取最高分，记下所有选中它的策略；
   - 行情取不到 → 该只记一条 error，不影响其他只；
   - 休市日（行情拿到了，但时间戳不是今天）→ 写空结果，退出 0；
+  - 早于 09:15 的运行（集合竞价还没开始）→ 不写文件直接退出，避免误判休市；
   - 整批行情拉不到（网络问题）→ 写带 error 的结果，market_open 为 null，
     不报「休市」，退出 0；
   - 选股的交易日一定写进输出（picks_trade_date），不拿过期数据冒充当天的；
@@ -62,7 +63,7 @@ from datetime import date as date_cls
 from datetime import timedelta
 from pathlib import Path
 
-from common import load_json, now_cst_iso, repo_root, save_json, setup_logging, today_cst
+from common import load_json, now_cst_hhmm, now_cst_iso, repo_root, save_json, setup_logging, today_cst
 
 log = setup_logging("auction_check")
 
@@ -772,6 +773,14 @@ def main() -> None:
 
     date = args.date or today_cst()
     data_dir = Path(args.data_dir) if args.data_dir else repo_root() / "docs" / "data"
+
+    # 集合竞价 09:15 才开始：早于 09:15 的运行拿不到今天的行情时间戳，
+    # 会误判成休市并写一条空记录（2026-12-02 凌晨 01:27 GitHub 定时晚到
+    # 16 小时就是这么干的）。未到时间直接退出，不写文件，等 09:21 的正常运行。
+    # 只拦当天的复核，--date 指定过去日期的补跑不受影响。
+    if date == today_cst() and now_cst_hhmm() < "09:15":
+        log.info("未到 09:15 集合竞价时间，不写竞价复核，等正常运行")
+        return
 
     result = check(data_dir, date)
     out_path = data_dir / "auction" / f"{date}.json"
