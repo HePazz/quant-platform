@@ -8,7 +8,7 @@
   "stale_reason": null,
   "detail_url": "",
   "market": "cn",
-  "generated_at": "2026-12-02T08:32:11.650247+00:00",
+  "generated_at": "2026-12-02T10:46:10.931007+00:00",
   "usage_policy": "cn_only_regime_slice_only",
   "strategy_display_names": {
     "balanced_alpha": "均衡多因子",
@@ -172,6 +172,120 @@
           "risk_level": "low",
           "risk_flags": [],
           "ranking_reason": "活跃度+低波稳健因子靠前",
+          "announcement_risk_flags": []
+        }
+      ]
+    },
+    {
+      "run_id": "ce3e62620dd4-ai",
+      "strategy": "balanced_alpha",
+      "display_name": "均衡多因子",
+      "market": "cn",
+      "track": "ai",
+      "llm_ranked": true,
+      "llm_market_view": "候选池80%上涨、量比≥2占比为0，属温和普涨无过热的轮动环境，适合按质地与事件做相对排序而非追热点。",
+      "created_at": "2026-12-02T10:41:07.481188+00:00",
+      "pick_count": 5,
+      "degradation": [
+        "Candidate context collected rows=12",
+        "Candidate context row errors: 300910 fund_flow: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 | fund_flow: provider cooldown active (skipped 11 candidates)",
+        "LLM context truncated: trimmed=candidate_collected_context",
+        "LLM ranking prompt truncated: trimmed=candidate_details"
+      ],
+      "picks": [
+        {
+          "rank": 1,
+          "code": "002738",
+          "name": "中矿资源",
+          "industry": "稀有金属",
+          "price": 33.19,
+          "pe_ratio": 12.9,
+          "pb_ratio": 1.8,
+          "market_cap_yi": 242.1,
+          "final_score": 76.93,
+          "screen_score": 73.56,
+          "change_pct": 0.12,
+          "risk_level": "low",
+          "risk_flags": [
+            "机构减仓"
+          ],
+          "ranking_reason": "候选池综合分第一，回购增持类公告明确无负面，价值与稳定性双高。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 2,
+          "code": "688388",
+          "name": "嘉元科技",
+          "industry": "金属非金属新材料",
+          "price": 19.95,
+          "pe_ratio": 22.8,
+          "pb_ratio": 1.52,
+          "market_cap_yi": 131.7,
+          "final_score": 72.25,
+          "screen_score": 71.09,
+          "change_pct": 1.58,
+          "risk_level": "low",
+          "risk_flags": [
+            "盈利薄弱"
+          ],
+          "ranking_reason": "估值与活跃度兼具，今日+1.58%温和，反转分35.8说明尚未大幅反弹。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 3,
+          "code": "002011",
+          "name": "盾安环境",
+          "industry": "通用设备",
+          "price": 12.13,
+          "pe_ratio": 12.6,
+          "pb_ratio": 1.79,
+          "market_cap_yi": 130.3,
+          "final_score": 67.61,
+          "screen_score": 66.84,
+          "change_pct": 5.02,
+          "risk_level": "low",
+          "risk_flags": [
+            "短期过热"
+          ],
+          "ranking_reason": "估值与动量双强，但反转分仅5.0说明短线严重透支，不宜追高。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 4,
+          "code": "688169",
+          "name": "石头科技",
+          "industry": "机器人",
+          "price": 143.88,
+          "pe_ratio": 20.9,
+          "pb_ratio": 2.48,
+          "market_cap_yi": 373.5,
+          "final_score": 66.68,
+          "screen_score": 65.96,
+          "change_pct": 4.96,
+          "risk_level": "low",
+          "risk_flags": [
+            "高位过热"
+          ],
+          "ranking_reason": "资金与动量强，但今日+4.96%、反转分5.0，短线情绪偏热。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 5,
+          "code": "600699",
+          "name": "均胜电子",
+          "industry": "汽车",
+          "price": 19.93,
+          "pe_ratio": 26.3,
+          "pb_ratio": 1.83,
+          "market_cap_yi": 309.1,
+          "final_score": 64.3,
+          "screen_score": 65.01,
+          "change_pct": 2.0,
+          "risk_level": "low",
+          "risk_flags": [
+            "海外风险"
+          ],
+          "ranking_reason": "规模与流动性扎实，但PE26.3、价值68.2，估值不占优。",
           "announcement_risk_flags": []
         }
       ]
@@ -488,6 +602,120 @@
             "high_pb"
           ],
           "ranking_reason": "市值规模+流动性因子靠前",
+          "announcement_risk_flags": []
+        }
+      ]
+    },
+    {
+      "run_id": "231f4026c59d-ai",
+      "strategy": "capital_heat",
+      "display_name": "资金热度",
+      "market": "cn",
+      "track": "ai",
+      "llm_ranked": true,
+      "llm_market_view": "候选池30只全部上涨、中位涨5.11%、量比≥2占比26.7%，热度偏高但非极端，适合在AI算力与资源线做相对精选。",
+      "created_at": "2026-12-02T10:42:48.581656+00:00",
+      "pick_count": 5,
+      "degradation": [
+        "Candidate context collected rows=12",
+        "Candidate context row errors: fund_flow: provider cooldown active (skipped 12 candidates)",
+        "LLM context truncated: trimmed=candidate_collected_context",
+        "LLM ranking prompt truncated: trimmed=candidate_details"
+      ],
+      "picks": [
+        {
+          "rank": 1,
+          "code": "000938",
+          "name": "紫光股份",
+          "industry": "计算机软件",
+          "price": 26.67,
+          "pe_ratio": 25.0,
+          "pb_ratio": 4.13,
+          "market_cap_yi": 762.8,
+          "final_score": 76.36,
+          "screen_score": 72.93,
+          "change_pct": 5.83,
+          "risk_level": "low",
+          "risk_flags": [
+            "委托理财"
+          ],
+          "ranking_reason": "流动性96.8居首、量比1.51未过热，公告仅共建研究中心与委托理财，干净。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 2,
+          "code": "300454",
+          "name": "深信服",
+          "industry": "计算机软件",
+          "price": 135.08,
+          "pe_ratio": 55.6,
+          "pb_ratio": 5.02,
+          "market_cap_yi": 582.9,
+          "final_score": 74.43,
+          "screen_score": 70.54,
+          "change_pct": 7.34,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "涨幅7.34%、换手6.97、量比1.56均在可持续区间，流动性88.4支撑。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 3,
+          "code": "600392",
+          "name": "盛和资源",
+          "industry": "稀有金属",
+          "price": 16.33,
+          "pe_ratio": 24.3,
+          "pb_ratio": 2.23,
+          "market_cap_yi": 286.2,
+          "final_score": 71.97,
+          "screen_score": 69.61,
+          "change_pct": 5.29,
+          "risk_level": "low",
+          "risk_flags": [
+            "换手偏高"
+          ],
+          "ranking_reason": "价值77.8+量比3.19放量，涨幅5.29%尚未透支。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 4,
+          "code": "300821",
+          "name": "东岳硅材",
+          "industry": "化学制品",
+          "price": 13.21,
+          "pe_ratio": 29.6,
+          "pb_ratio": 2.9,
+          "market_cap_yi": 158.5,
+          "final_score": 63.21,
+          "screen_score": 66.52,
+          "change_pct": 4.76,
+          "risk_level": "low",
+          "risk_flags": [
+            "题材偏冷"
+          ],
+          "ranking_reason": "涨幅4.76%、量比1.5，节奏平稳。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 5,
+          "code": "600118",
+          "name": "中国卫星",
+          "industry": "航空航天装备",
+          "price": 53.8,
+          "pe_ratio": 602.0,
+          "pb_ratio": 9.87,
+          "market_cap_yi": 636.2,
+          "final_score": 62.46,
+          "screen_score": 71.94,
+          "change_pct": 5.55,
+          "risk_level": "medium",
+          "risk_flags": [
+            "high_pb",
+            "估值极高",
+            "涨停异动"
+          ],
+          "ranking_reason": "动量74.5但PE602、PB9.87，集体涨停属情绪透支。",
           "announcement_risk_flags": []
         }
       ]
@@ -1676,6 +1904,50 @@
   ],
   "ai_highlights": [
     {
+      "strategy": "balanced_alpha",
+      "run_id": "ce3e62620dd4-ai",
+      "rules_pick_count": 5,
+      "ai_pick_count": 5,
+      "overlap_pct": 25.0,
+      "added_by_ai": [
+        {
+          "code": "002011",
+          "name": "盾安环境",
+          "final_score": 67.61,
+          "ranking_reason": "估值与动量双强，但反转分仅5.0说明短线严重透支，不宜追高。"
+        },
+        {
+          "code": "688169",
+          "name": "石头科技",
+          "final_score": 66.68,
+          "ranking_reason": "资金与动量强，但今日+4.96%、反转分5.0，短线情绪偏热。"
+        },
+        {
+          "code": "600699",
+          "name": "均胜电子",
+          "final_score": 64.3,
+          "ranking_reason": "规模与流动性扎实，但PE26.3、价值68.2，估值不占优。"
+        }
+      ],
+      "dropped_by_ai": [
+        {
+          "code": "002249",
+          "name": "大洋电机"
+        },
+        {
+          "code": "002245",
+          "name": "蔚蓝锂芯"
+        },
+        {
+          "code": "300910",
+          "name": "瑞丰新材"
+        }
+      ],
+      "llm_market_view": "候选池80%上涨、量比≥2占比为0，属温和普涨无过热的轮动环境，适合按质地与事件做相对排序而非追热点。",
+      "llm_selection_logic": "一看情报红旗（大洋电机冻结一票降权）；二看价值+流动性+稳定性多维均衡（中矿、恩捷、锡业）；三看事件催化与短期涨幅是否透支（中矿增持、盾安/石头当日大涨）。",
+      "llm_portfolio_risk": "名单集中在新能源材料/有色（中矿、恩捷、嘉元、德方、龙蟠、锡业、兴业银锡）与汽车链，若锂电材料与金属价格同步回落将同向回撤；且多数标的量比<1，缺乏增量资金确认。"
+    },
+    {
       "strategy": "blue_chip_income",
       "run_id": "b581c3ecba76-ai",
       "rules_pick_count": 5,
@@ -1698,6 +1970,40 @@
       "llm_market_view": "全市场普涨而候选池多数下跌、量比无一超2，蓝筹红利属低波休整而非放量突破，适合稳健防守型排序。",
       "llm_selection_logic": "一看估值与分红防守性（PB/PE、市值容量）；二看成交换手稳定不靠单日脉冲；三看情报公告是否干净、有无回购增持或信披改善等正向催化。",
       "llm_portfolio_risk": "候选池高度集中于银行与非银（13/30），最终名单存在金融板块贝塔与利率、资产质量共性风险；周期资源股则受商品价格波动共同影响。"
+    },
+    {
+      "strategy": "capital_heat",
+      "run_id": "231f4026c59d-ai",
+      "rules_pick_count": 5,
+      "ai_pick_count": 5,
+      "overlap_pct": 42.9,
+      "added_by_ai": [
+        {
+          "code": "300454",
+          "name": "深信服",
+          "final_score": 74.43,
+          "ranking_reason": "涨幅7.34%、换手6.97、量比1.56均在可持续区间，流动性88.4支撑。"
+        },
+        {
+          "code": "300821",
+          "name": "东岳硅材",
+          "final_score": 63.21,
+          "ranking_reason": "涨幅4.76%、量比1.5，节奏平稳。"
+        }
+      ],
+      "dropped_by_ai": [
+        {
+          "code": "300017",
+          "name": "网宿科技"
+        },
+        {
+          "code": "603256",
+          "name": "宏和科技"
+        }
+      ],
+      "llm_market_view": "候选池30只全部上涨、中位涨5.11%、量比≥2占比26.7%，热度偏高但非极端，适合在AI算力与资源线做相对精选。",
+      "llm_selection_logic": "一是情报排雷优先，剔除高PE亏损或概念异动过热标的；二是资金与价格同步（流动性、动量、换手、量比适中）；三是板块扩散（计算机软件5只、电子元件5只、稀有金属3只）共振。",
+      "llm_portfolio_risk": "名单集中于计算机软件与AI算力链条，若板块单日退潮则同步回撤；稀土与电子元件存在高估值共性。"
     },
     {
       "strategy": "dual_low",
@@ -8571,6 +8877,46 @@
         "recency": "old",
         "consensus_count": 2
       },
+      "002011": {
+        "code": "002011",
+        "name": "盾安环境",
+        "negative_event_flags": [],
+        "announcement_categories": [
+          "回购增持"
+        ],
+        "announcement_summary": "2026-11-10 关于完成工商变更登记并换发营业执照的公告 | 2026-11-02 关于变更办公地址的公告 | 2026-10-29 关于2023年限制性股票与股票期权激励计划部分限制性股票回购注销完成的公告",
+        "matched_announcement": "关于完成工商变更登记并换发营业执照的公告",
+        "announcement_date": "2026-11-10",
+        "days_ago": 22,
+        "recency": "old",
+        "consensus_count": 1
+      },
+      "688169": {
+        "code": "688169",
+        "name": "石头科技",
+        "negative_event_flags": [],
+        "announcement_categories": [],
+        "announcement_summary": "2026-12-01 北京石头世纪科技股份有限公司关于变更注册资本、修订《公司章程》并办理工商变更登记的公告 | 2026-12-01 北京石头世纪科技股份有限公司第三届董事会第二十四次会议决议公告 | 2026-12-01 北京石头世纪科技股份有限公司章程",
+        "matched_announcement": "北京石头世纪科技股份有限公司关于变更注册资本、修订《公司章程》并办理工商变更登记的公告",
+        "announcement_date": "2026-12-01",
+        "days_ago": 1,
+        "recency": "recent",
+        "consensus_count": 1
+      },
+      "600699": {
+        "code": "600699",
+        "name": "均胜电子",
+        "negative_event_flags": [],
+        "announcement_categories": [
+          "回购增持"
+        ],
+        "announcement_summary": "2026-12-02 H股公告（截至2026年11月30日止之股份发行人的证券变动月报表） | 2026-12-02 均胜电子关于以集中竞价交易方式回购股份的进展公告 | 2026-11-28 均胜电子关于以集中竞价交易方式首次回购公司股份的公告",
+        "matched_announcement": "H股公告（截至2026年11月30日止之股份发行人的证券变动月报表）",
+        "announcement_date": "2026-12-02",
+        "days_ago": 0,
+        "recency": "recent",
+        "consensus_count": 1
+      },
       "600941": {
         "code": "600941",
         "name": "中国移动",
@@ -8581,6 +8927,30 @@
         "announcement_date": "2026-11-21",
         "days_ago": 11,
         "recency": "mid",
+        "consensus_count": 1
+      },
+      "300454": {
+        "code": "300454",
+        "name": "深信服",
+        "negative_event_flags": [],
+        "announcement_categories": [],
+        "announcement_summary": "2026-11-23 15:44:10 深信服科技股份有限公司关于参与设立的投资基金完成变更有限合伙人及工商变更登记的进展公告 | 2026-10-29 00:00:00 深信服科技股份有限公司关于向银行申请综合授信额度的公告 | 2026-10-29 00:00:00 中信建投证券股份有限公司关于深信服科技股份有限公司使用节余募集资金永久补充流动资金并注销部分募集资金专户的核查意见",
+        "matched_announcement": "深信服科技股份有限公司关于参与设立的投资基金完成变更有限合伙人及工商变更登记的进展公告",
+        "announcement_date": "2026-11-23",
+        "days_ago": 9,
+        "recency": "mid",
+        "consensus_count": 1
+      },
+      "300821": {
+        "code": "300821",
+        "name": "东岳硅材",
+        "negative_event_flags": [],
+        "announcement_categories": [],
+        "announcement_summary": "2026-10-24 第三届董事会第二十一次会议决议公告 | 2026-10-24 2026年三季度报告 | 2026-10-24 关于公司董事会秘书变更的公告",
+        "matched_announcement": "第三届董事会第二十一次会议决议公告",
+        "announcement_date": "2026-10-24",
+        "days_ago": 39,
+        "recency": "old",
         "consensus_count": 1
       },
       "601128": {
@@ -8707,68 +9077,6 @@
         "days_ago": 14,
         "recency": "mid",
         "consensus_count": 1
-      },
-      "000938": {
-        "code": "000938",
-        "name": "紫光股份",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-02 关于与清华大学联合建立清华大学—紫光交叉智能联合研究中心的公告 | 2026-12-02 第九届董事会第三十八次会议决议公告 | 2026-12-02 关于使用部分闲置自有资金进行委托理财的公告",
-        "matched_announcement": "关于与清华大学联合建立清华大学—紫光交叉智能联合研究中心的公告",
-        "announcement_date": "2026-12-02",
-        "days_ago": 0,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "600741": {
-        "code": "600741",
-        "name": "华域汽车",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "业绩"
-        ],
-        "announcement_summary": "2026-11-25 华域汽车关于全资子公司以公开摘牌方式收购相关股权事项的进展公告 | 2026-11-10 华域汽车关于公司股权收购相关事项监管工作函的回复公告 | 2026-11-05 华域汽车关于召开2026年第三季度业绩说明会的公告",
-        "matched_announcement": "华域汽车关于全资子公司以公开摘牌方式收购相关股权事项的进展公告",
-        "announcement_date": "2026-11-25",
-        "days_ago": 7,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "688018": {
-        "code": "688018",
-        "name": "乐鑫科技",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-11-20 乐鑫科技2022年、2024年、2025年限制性股票激励计划部分归属结果公告 | 2026-11-12 乐鑫科技关于股东回馈活动的自愿性信息披露公告 | 2026-11-06 上海市锦天城律师事务所关于乐鑫信息科技（上海）股份有限公司2026年第三次临时股东会之法律意见书",
-        "matched_announcement": "乐鑫科技2022年、2024年、2025年限制性股票激励计划部分归属结果公告",
-        "announcement_date": "2026-11-20",
-        "days_ago": 12,
-        "recency": "mid",
-        "consensus_count": 1
-      },
-      "600428": {
-        "code": "600428",
-        "name": "中远海特",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-10-29 中远海运特种运输股份有限公司2026年第三次临时股东会决议公告 | 2026-10-29 中远海运特种运输股份有限公司第九届董事会第十四次会议决议公告 | 2026-10-29 关于中远海运特种运输股份有限公司2026年第三次临时股东会的法律意见书-签字页",
-        "matched_announcement": "中远海运特种运输股份有限公司2026年第三次临时股东会决议公告",
-        "announcement_date": "2026-10-29",
-        "days_ago": 34,
-        "recency": "old",
-        "consensus_count": 1
-      },
-      "601939": {
-        "code": "601939",
-        "name": "建设银行",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-01 建设银行董事会会议决议公告 | 2026-12-01 建设银行关于变更会计师事务所的公告 | 2026-11-28 北京市通商律师事务所关于中国建设银行股份有限公司2026年第二次临时股东会会议的法律意见书",
-        "matched_announcement": "建设银行董事会会议决议公告",
-        "announcement_date": "2026-12-01",
-        "days_ago": 1,
-        "recency": "recent",
-        "consensus_count": 1
       }
     },
     "flagged_items": [
@@ -8795,44 +9103,44 @@
   "market_news": {
     "items": [
       {
-        "title": "国科军工：全资子公司签订5.86亿元销售合同",
-        "summary": "【国科军工：全资子公司签订5.86亿元销售合同】国科军工(688543.SH)公告称，公司全资子公司经纬公司于2026年12月2日与某军工单位签署某型军贸产品发动机装药年度订货合同，合同金额为5.86亿元(含税)。",
-        "published_at": "12-02 16:27",
-        "source": "东方财富7x24",
-        "category": "板块产业"
-      },
-      {
-        "title": "能辉科技旗下芯辉词元正式成为火山引擎国内、海外AI合作伙伴",
-        "summary": "【能辉科技旗下芯辉词元正式成为火山引擎国内、海外AI合作伙伴】能辉科技作为主要股东的芯辉词元及关联公司已完成与火山引擎签约，成为同时覆盖国内、海外市场的模型即服务（MaaS）的AI生态合作伙伴。",
-        "published_at": "12-02 16:27",
-        "source": "东方财富7x24",
-        "category": "板块产业"
-      },
-      {
-        "title": "思特威：拟5亿元至10亿元回购公司股份",
-        "summary": "【思特威：拟5亿元至10亿元回购公司股份】思特威(688213.SH)公告称，公司董事会审议通过回购方案，拟使用自有资金以集中竞价方式回购公司股份，回购资金总额不低于5亿元且不超过10亿元，回购股份将依法注销并减少注册资本。",
-        "published_at": "12-02 16:24",
-        "source": "东方财富7x24",
-        "category": "公司动态"
-      },
-      {
-        "title": "江瀚新材：取得2.7亿元股票回购专项贷款承诺函",
-        "summary": "【江瀚新材：取得2.7亿元股票回购专项贷款承诺函】江瀚新材(603281.SH)公告称，公司近日取得中国工商银行湖北省分行出具的《贷款承诺函》，承诺贷款额度不超过2.7亿元，期限三年，用于公司股票回购。此前公司拟以1.5亿元至3亿元回购股份，回购价格不超过25元/股。",
-        "published_at": "12-02 16:19",
-        "source": "东方财富7x24",
-        "category": "板块产业"
-      },
-      {
-        "title": "联环药业：控股子公司盐酸苯海拉明注射液新增规格获批",
-        "summary": "【联环药业：控股子公司盐酸苯海拉明注射液新增规格获批】联环药业(600513.SH)公告称，公司控股子公司常乐制药近日收到国家药监局核准签发的盐酸苯海拉明注射液《药品补充申请批准通知书》，新增0.4ml:20mg、1ml:50mg两种规格并通过仿制药质量和疗效一致性评价，1ml…",
-        "published_at": "12-02 16:16",
+        "title": "锡装股份：拟现金收购上海板换不低于89.4%股权",
+        "summary": "【锡装股份：拟现金收购上海板换不低于89.4%股权】锡装股份(001332.SZ)公告称，公司筹划以现金方式收购上海板换机械设备有限公司不低于89.4012%股权，以获得其控制权。标的公司100%股权预估值1.86亿元，最终价格将参照审计评估结果确定。",
+        "published_at": "12-02 18:40",
         "source": "东方财富7x24",
         "category": "市场要闻"
       },
       {
-        "title": "石药创新：控股子公司SYS6069获药物临床试验批准",
-        "summary": "【石药创新：控股子公司SYS6069获药物临床试验批准】石药创新(300765.SZ)公告称，公司控股子公司巨石生物收到国家药监局核准签发的SYS6069《药物临床试验批准通知书》，将于近期开展临床试验。该药为治疗用生物制品1类注射剂，本次获批适应症为恶性实体瘤，临床前研究显示…",
-        "published_at": "12-02 16:15",
+        "title": "4天3板智明达：向华为的采购额占原材料采购总额的比例不足5%",
+        "summary": "【4天3板智明达：向华为的采购额占原材料采购总额的比例不足5%】智明达(688636.SH)发布风险提示公告，截至2026年前三季度，公司民品业务中AI产品相关收入为48万元，占总收入比为0.11%，具身智能相关产品无收入，公司向华为技术有限公司的采购额占原材料采购总额的比例较…",
+        "published_at": "12-02 18:40",
+        "source": "东方财富7x24",
+        "category": "板块产业"
+      },
+      {
+        "title": "港交所：调整抵押品扣减率",
+        "summary": "【港交所：调整抵押品扣减率】12月2日，据港交所消息，香港期货结算有限公司（期货结算所）决定自2026年12月7日营业时间结束后，调整现金抵押品、美国政府债券、外汇基金票据及债券，以及中国国债的扣减率。新扣减率将适用于日常结算参与者选择以期货结算所接纳不同种类的抵押品履行缴付按…",
+        "published_at": "12-02 18:40",
+        "source": "东方财富7x24",
+        "category": "市场要闻"
+      },
+      {
+        "title": "4天3板华胜天成：前三季度向华为采购智算服务器金额不足1000万元、向华为供货金额不足100万元",
+        "summary": "【4天3板华胜天成：前三季度向华为采购智算服务器金额不足1000万元、向华为供货金额不足100万元】华胜天成(600410.SH)发布异动公告，公司所获华为资质认证在全国范围内同类型数量较多，公司是华为众多合作伙伴之一。公司主要根据项目需求采购华为软硬件产品，其中前三季度向华为…",
+        "published_at": "12-02 18:38",
+        "source": "东方财富7x24",
+        "category": "市场要闻"
+      },
+      {
+        "title": "腾讯云：网络管理内网连接服务计费调整",
+        "summary": "【腾讯云：网络管理内网连接服务计费调整】12月2日，腾讯云发布关于网络管理内网连接服务计费调整的通知：大模型服务平台TokenHub的内网连接功能基于私有连接（PrivateLink）实现，可为您提供用户VPC到TokenHub的内网访问通道。该功能上线以来，由此产生的Priv…",
+        "published_at": "12-02 18:38",
+        "source": "东方财富7x24",
+        "category": "市场要闻"
+      },
+      {
+        "title": "福特将停止在德国生产汽车",
+        "summary": "【福特将停止在德国生产汽车】据新华社，美国福特汽车公司12月1日宣布，将于2028年6月停止在德国生产汽车，终结该公司在德国近百年的整车生产史。",
+        "published_at": "12-02 18:37",
         "source": "东方财富7x24",
         "category": "市场要闻"
       }
@@ -9057,49 +9365,49 @@
         "industry": "银行",
         "pick_count": 4,
         "unique_codes": 4,
-        "share_pct": 7.3
+        "share_pct": 6.7
       },
       {
         "industry": "专用设备",
         "pick_count": 3,
         "unique_codes": 3,
-        "share_pct": 5.5
+        "share_pct": 5.0
+      },
+      {
+        "industry": "汽车",
+        "pick_count": 3,
+        "unique_codes": 3,
+        "share_pct": 5.0
+      },
+      {
+        "industry": "通用设备",
+        "pick_count": 3,
+        "unique_codes": 3,
+        "share_pct": 5.0
       },
       {
         "industry": "合成纤维及树脂",
         "pick_count": 3,
         "unique_codes": 2,
-        "share_pct": 5.5
+        "share_pct": 5.0
       },
       {
         "industry": "输变电设备",
         "pick_count": 3,
         "unique_codes": 2,
-        "share_pct": 5.5
+        "share_pct": 5.0
+      },
+      {
+        "industry": "化学制品",
+        "pick_count": 2,
+        "unique_codes": 2,
+        "share_pct": 3.3
       },
       {
         "industry": "建筑施工",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
-      },
-      {
-        "industry": "汽车",
-        "pick_count": 2,
-        "unique_codes": 2,
-        "share_pct": 3.6
-      },
-      {
-        "industry": "港口航运",
-        "pick_count": 2,
-        "unique_codes": 2,
-        "share_pct": 3.6
-      },
-      {
-        "industry": "电力",
-        "pick_count": 2,
-        "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       }
     ],
     "strategy_pattern_resonance": [
@@ -9152,6 +9460,18 @@
         "announcement_risk_flags": []
       },
       {
+        "code": "300454",
+        "name": "深信服",
+        "strategies": [
+          "capital_heat"
+        ],
+        "active_patterns": [],
+        "experimental_patterns": [
+          "箱体突破"
+        ],
+        "announcement_risk_flags": []
+      },
+      {
         "code": "600941",
         "name": "中国移动",
         "strategies": [
@@ -9174,6 +9494,18 @@
         ],
         "summary": "2026-12-01 18:50:11 关于控股股东部分股份解除质押及质押的公告 | 2026-11-25 18:20:27 关于子公司完成工商变更登记的公告 | 2026-11-21 00:00:00 关于第五期股权激励计划部分股票期权注销完成的公告",
         "source": "announcement"
+      },
+      {
+        "code": "600118",
+        "name": "中国卫星",
+        "severity": "medium",
+        "flags": [
+          "high_pb",
+          "估值极高",
+          "涨停异动"
+        ],
+        "summary": "",
+        "source": "pick_risk"
       },
       {
         "code": "600428",
@@ -9250,21 +9582,11 @@
         "source": "pick_risk"
       },
       {
-        "code": "002432",
-        "name": "九安医疗",
+        "code": "000938",
+        "name": "紫光股份",
         "severity": "medium",
         "flags": [
-          "业绩不可持续"
-        ],
-        "summary": "",
-        "source": "pick_risk"
-      },
-      {
-        "code": "300007",
-        "name": "汉威科技",
-        "severity": "medium",
-        "flags": [
-          "llm_omitted"
+          "委托理财"
         ],
         "summary": "",
         "source": "pick_risk"
@@ -9273,21 +9595,25 @@
   },
   "ai_brief": {
     "mode": "llm",
-    "model": "gemini-3.6-flash",
-    "headline": "市场处于启动阶段，成交额1.83万亿，逾六成个股上涨，蓝筹与缩量回踩策略表现稳健",
-    "regime_interpretation": "2026年12月02日整体市场处于启动阶段，涨跌比68.22%，中位数涨幅0.90%，全天成交额1.83万亿元。非ST涨停83只、封板率69.17%，最高连板6股，赚钱效应较好。个股涨幅集中在0%-3%区间（2804只）。消息面上，思特威拟5-10亿元回购、国科军工签5.86亿元订单等公司动态形成局部催化。资金呈现从高位向低波、缩量洗盘及优质防守板块轮动的特征。",
-    "consensus_and_ai_edge": "跨策略共识聚焦于桐昆股份、TCL科技、平高电气、海澜之家和安井食品。低波质量与缩量回踩策略在TCL科技、平高电气上形成共振。行业集中度方面，银行（7.3%）、专用设备（5.5%）、输变电设备（5.5%）占比居前。AI在蓝筹收益质量策略中增配中国移动以加强防守，在超跌反转策略中增配招商南油与亿纬锂能，体现出在温和趋势下对信披质量、分红防守性及流动性承载力的优先考量。",
+    "model": "deepseek-v4-flash",
+    "headline": "启动阶段普涨：上涨占比68.22%、83只涨停无跌停、封板率69.17%，但中位涨幅仅0.9%、量能1.83万亿；策略共识集中于低波质量与缩量回踩，AI与规则在低估值金融方向分歧明显。",
+    "regime_interpretation": "全市场上涨家数占比68.22%、中位涨幅0.9%，涨幅集中于0-3%区间（2804只），3%以上仅999只，属普涨但不亢奋的宽度结构；83只非ST涨停、零跌停、封板率69.17%、最高连板6板，昨日涨停股今日平均再涨2.46%，短线赚钱效应尚可，但未见极端拥挤。成交1.83万亿，显示资金在场内轮动，而非单向涌入。盘后快讯以题材澄清为主：智明达、华胜天成分别说明对华为采购与供货占比有限，锡装股份披露现金收购意向，港交所调整抵押品扣减率、腾讯云调整计费，整体指向题材降温与事件驱动定价。",
+    "consensus_and_ai_edge": "跨策略共识票均为双策略重合，方向落在低波质量、缩量回踩与稳健价值，行业分布分散，集中度最高为银行6.7%，专用设备、汽车、通用设备各5%。AI与规则重合度差异明显：蓝筹收益质量66.7%、资金热度与双低选股均42.9%、均衡多因子仅25%。AI新增深信服、东岳硅材、常熟银行、中国移动等，剔除桐昆股份、网宿科技、贵阳银行；其中桐昆股份虽为双低选股与超跌反转共识，当日仍下跌4.31%，安井食品为共识票中少数具备业绩增长描述且涨幅温和者。",
     "risk_warnings": [
-      "亿纬锂能存在控股股东质押冻结事项，需关注股权结构风险",
-      "青岛啤酒（超买风险）、中远海特（资金流出）及乐鑫科技（高估值风险）需注意回调压力"
+      "亿纬锂能出现控股股东股份质押相关公告，被标记为高风险事件，需关注股权结构与情绪扰动。",
+      "中国卫星被标记估值极高与涨停异动，中远海特涨幅透支且资金流出，青岛啤酒处超买状态，华域汽车存在价格战与单日破位特征，追高类标的存在回撤风险。",
+      "AI组合提示：新能源材料与有色链条、计算机软件与AI算力链条存在同向回撤的板块共性风险，且部分标的量比低于1、缺乏增量资金确认。",
+      "双低选股候选池中银行占多数，实质是同一利率与资产质量逻辑的高度集中；普涨环境下低估值方向参与度偏低，修复节奏可能滞后。"
     ],
     "watch_points": [
-      "观察全市场成交额能否维持在1.83万亿元以上及封板率变动",
-      "关注银行与专用设备等高集中度板块的资金延续性及主力缩量洗盘个股的复牌/续涨表现"
+      "次日涨跌家数比与中位涨幅能否维持在正值区间，验证普涨是否延续或转向分化。",
+      "涨停家数与封板率变化、最高连板高度及昨日涨停股平均收益，观察短线情绪是否退潮。",
+      "全市场成交额能否守稳1.83万亿附近，量比≥2个股占比是否回升以判断增量资金。",
+      "共识票中低波质量与缩量回踩标的的量能收缩状态与均线位置是否保持，以及公告风险标的后续披露。"
     ],
     "disclaimer": "仅供量化研究与复盘观察，不构成投资建议。",
     "fallback_reason": null
   },
-  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-02)**\n> 盘面 **启动**｜上涨 68.2% · 中位 +0.90%｜涨跌停 83/0（封板 69.2%）｜最高 6板 · 昨涨停 +2.46% · 成交 18,349亿\n**⚠️ 公告排雷预警（20检/1中）**\n- 300014 亿纬锂能 [12-01·质押冻结]: 关于控股股东部分股份解除质押及质押的公告\n**策略与 [AI]**：规则 10 组(45只) / [AI] 6 组(30只)，AI调仓 +10/-10（全市场普涨而候选池多数下跌、量比无一超2，蓝筹红利属低波休整而非放量突破，适合稳健防）\n**多策略共识(5)**：601233 桐昆股份(2策略)、000100 TCL科技(2策略)、600312 平高电气(2策略)、600398 海澜之家(2策略)\n**[AI] 简评**：市场处于启动阶段，成交额1.83万亿，逾六成个股上涨，蓝筹与缩量回踩策略表现稳健\n**形态雷达**：单阳不破(218只·观察期：华胜天成、胜宏科技)；20日线低波缩量回踩(26只·观察期：长江电力、农业银行)；箱体突破(20只·观察期：紫光股份、烽火通信)\n**盘后要闻**：国科军工：全资子公司签订5.86亿元销售合同\n注：量化形态观测与回测基准，非投资建议。",
-  "im_card_chars": 563
+  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-02)**\n> 盘面 **启动**｜上涨 68.2% · 中位 +0.90%｜涨跌停 83/0（封板 69.2%）｜最高 6板 · 昨涨停 +2.46% · 成交 18,349亿\n**⚠️ 公告排雷预警（20检/1中）**\n- 300014 亿纬锂能 [12-01·质押冻结]: 关于控股股东部分股份解除质押及质押的公告\n**策略与 [AI]**：规则 10 组(45只) / [AI] 8 组(40只)，AI调仓 +15/-15（候选池80%上涨、量比≥2占比为0，属温和普涨无过热的轮动环境，适合按质地与事件做相）\n**多策略共识(5)**：601233 桐昆股份(2策略)、000100 TCL科技(2策略)、600312 平高电气(2策略)、600398 海澜之家(2策略)\n**[AI] 简评**：启动阶段普涨：上涨占比68.22%、83只涨停无跌停、封板率69.17%，但中位涨幅仅0.9%、量能1.83万亿；策略共识集中于低波质量与缩量回\n**形态雷达**：单阳不破(218只·观察期：华胜天成、胜宏科技)；20日线低波缩量回踩(26只·观察期：长江电力、农业银行)；箱体突破(20只·观察期：紫光股份、烽火通信)\n**盘后要闻**：锡装股份：拟现金收购上海板换不低于89.4%股权\n注：量化形态观测与回测基准，非投资建议。",
+  "im_card_chars": 597
 }

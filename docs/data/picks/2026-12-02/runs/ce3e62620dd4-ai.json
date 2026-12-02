@@ -1,0 +1,802 @@
+{
+  "strategy": "balanced_alpha",
+  "market": "cn",
+  "strategy_version": "1.3",
+  "strategy_category": "framework",
+  "snapshot_count": 5578,
+  "after_filter_count": 416,
+  "picks": [
+    {
+      "rank": 1,
+      "code": "002738",
+      "name": "中矿资源",
+      "final_score": 76.9334,
+      "screen_score": 73.55572115384615,
+      "llm_score": 79.0,
+      "ranking_reason": "候选池综合分第一，回购增持类公告明确无负面，价值与稳定性双高。",
+      "risk_summary": "前十大机构持股比例下降1.91个百分点，机构筹码有松动迹象。",
+      "price": 33.19,
+      "change_pct": 0.12,
+      "amount": 656840639.01,
+      "total_mv": 24208284068.0,
+      "turnover_rate": 2.78,
+      "volume_ratio": 0.79,
+      "pe_ratio": 12.88672154,
+      "pb_ratio": 1.79967032,
+      "industry": "稀有金属",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 84.2566,
+        "liquidity": 82.6923,
+        "momentum": 56.89,
+        "reversal": 59.44,
+        "activity": 77.7426,
+        "stability": 77.64,
+        "size": 80.5288,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.72,
+      "llm_sector": "稀有金属",
+      "llm_theme": "锂铯资源+增持落地",
+      "llm_tags": [
+        "价值",
+        "事件",
+        "稳定性",
+        "sector:稀有金属",
+        "theme:锂铯资源+增持落地",
+        "style_fit:低估值+事件驱动，契合均衡偏好"
+      ],
+      "llm_catalysts": [
+        "增持完成",
+        "MSCI生效"
+      ],
+      "llm_risks": [
+        "机构减仓"
+      ],
+      "llm_thesis": "副总裁增持5000万完成、MSCI纳入生效，事件面干净且价值84.3、PE12.9偏低。",
+      "llm_style_fit": "低估值+事件驱动，契合均衡偏好",
+      "llm_watch_items": [
+        "锂盐价格",
+        "机构持仓变化"
+      ],
+      "llm_invalidators": [
+        "锂价再度下行",
+        "增持后出现减持公告"
+      ],
+      "risk_score": 10.0,
+      "risk_level": "low",
+      "risk_penalty": 1.2,
+      "risk_flags": [
+        "机构减仓"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality；风险: 机构减仓"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 2.4
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "机构减仓"
+          ],
+          "tags": [
+            "value_quality"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 2,
+      "code": "688388",
+      "name": "嘉元科技",
+      "final_score": 72.2532,
+      "screen_score": 71.08860576923077,
+      "llm_score": 71.0,
+      "ranking_reason": "估值与活跃度兼具，今日+1.58%温和，反转分35.8说明尚未大幅反弹。",
+      "risk_summary": "铜箔加工费仍处底部，盈利弹性待验证。",
+      "price": 19.95,
+      "change_pct": 1.58,
+      "amount": 514692175.0,
+      "total_mv": 13165150775.0,
+      "turnover_rate": 3.9,
+      "volume_ratio": 0.91,
+      "pe_ratio": 22.76605145,
+      "pb_ratio": 1.52413656,
+      "industry": "金属非金属新材料",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 78.6845,
+        "liquidity": 74.0385,
+        "momentum": 61.635,
+        "reversal": 35.82,
+        "activity": 82.3191,
+        "stability": 73.26,
+        "size": 57.9327,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.62,
+      "llm_sector": "锂电材料",
+      "llm_theme": "铜箔加工费触底",
+      "llm_tags": [
+        "价值",
+        "反转",
+        "sector:锂电材料",
+        "theme:铜箔加工费触底",
+        "style_fit:低位价值型，匹配均衡筛选"
+      ],
+      "llm_catalysts": [
+        "加工费提价",
+        "复合铜箔进展"
+      ],
+      "llm_risks": [
+        "盈利薄弱"
+      ],
+      "llm_thesis": "价值78.7、活跃度82.3、动量61.6，PB1.52处历史低位。",
+      "llm_style_fit": "低位价值型，匹配均衡筛选",
+      "llm_watch_items": [
+        "铜箔加工费",
+        "产能利用率"
+      ],
+      "llm_invalidators": [
+        "加工费再创新低"
+      ],
+      "risk_score": 10.0,
+      "risk_level": "low",
+      "risk_penalty": 1.2,
+      "risk_flags": [
+        "盈利薄弱"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality；风险: 盈利薄弱"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 2.4
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "盈利薄弱"
+          ],
+          "tags": [
+            "value_quality"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 3,
+      "code": "002011",
+      "name": "盾安环境",
+      "final_score": 67.605,
+      "screen_score": 66.84173076923076,
+      "llm_score": 68.0,
+      "ranking_reason": "估值与动量双强，但反转分仅5.0说明短线严重透支，不宜追高。",
+      "risk_summary": "单日大涨5%后回踩风险，反转因子垫底。",
+      "price": 12.13,
+      "change_pct": 5.02,
+      "amount": 470842542.3,
+      "total_mv": 13027436352.0,
+      "turnover_rate": 3.7,
+      "volume_ratio": 1.21,
+      "pe_ratio": 12.55864903,
+      "pb_ratio": 1.78733177,
+      "industry": "通用设备",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 84.6671,
+        "liquidity": 70.9135,
+        "momentum": 72.815,
+        "reversal": 5.0,
+        "activity": 82.9604,
+        "stability": 62.94,
+        "size": 57.4519,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.6,
+      "llm_sector": "通用设备",
+      "llm_theme": "热管理+低估值",
+      "llm_tags": [
+        "价值",
+        "动量",
+        "sector:通用设备",
+        "theme:热管理+低估值",
+        "style_fit:质地尚可但过热，宜等回踩"
+      ],
+      "llm_catalysts": [
+        "热管理订单"
+      ],
+      "llm_risks": [
+        "短期过热"
+      ],
+      "llm_thesis": "价值84.7、动量72.8、PE12.6，今日+5.02%领涨池内。",
+      "llm_style_fit": "质地尚可但过热，宜等回踩",
+      "llm_watch_items": [
+        "次日量能",
+        "热管理客户"
+      ],
+      "llm_invalidators": [
+        "放量滞涨"
+      ],
+      "risk_score": 10.0,
+      "risk_level": "low",
+      "risk_penalty": 1.2,
+      "risk_flags": [
+        "短期过热"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed；风险: 短期过热"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 1.5
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "短期过热"
+          ],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 4,
+      "code": "688169",
+      "name": "石头科技",
+      "final_score": 66.6753,
+      "screen_score": 65.95879807692307,
+      "llm_score": 67.0,
+      "ranking_reason": "资金与动量强，但今日+4.96%、反转分5.0，短线情绪偏热。",
+      "risk_summary": "高位放量上涨，题材透支风险大。",
+      "price": 143.88,
+      "change_pct": 4.96,
+      "amount": 1359329132.0,
+      "total_mv": 37349521584.0,
+      "turnover_rate": 3.71,
+      "volume_ratio": 1.3,
+      "pe_ratio": 20.8518537,
+      "pb_ratio": 2.48304291,
+      "industry": "机器人",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 63.4201,
+        "liquidity": 95.6731,
+        "momentum": 72.62,
+        "reversal": 5.0,
+        "activity": 83.4048,
+        "stability": 63.12,
+        "size": 92.5481,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.58,
+      "llm_sector": "机器人",
+      "llm_theme": "扫地机+机器人概念",
+      "llm_tags": [
+        "流动性",
+        "动量",
+        "sector:机器人",
+        "theme:扫地机+机器人概念",
+        "style_fit:趋势型，短线不宜追"
+      ],
+      "llm_catalysts": [
+        "新品发布"
+      ],
+      "llm_risks": [
+        "高位过热"
+      ],
+      "llm_thesis": "流动性95.7、动量72.6、市值92.5，PE20.9。",
+      "llm_style_fit": "趋势型，短线不宜追",
+      "llm_watch_items": [
+        "海外销量",
+        "量比变化"
+      ],
+      "llm_invalidators": [
+        "冲高回落破5日线"
+      ],
+      "risk_score": 10.0,
+      "risk_level": "low",
+      "risk_penalty": 1.2,
+      "risk_flags": [
+        "高位过热"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed；风险: 高位过热"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 1.5
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "高位过热"
+          ],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 5,
+      "code": "600699",
+      "name": "均胜电子",
+      "final_score": 64.3044,
+      "screen_score": 65.00735576923077,
+      "llm_score": 67.0,
+      "ranking_reason": "规模与流动性扎实，但PE26.3、价值68.2，估值不占优。",
+      "risk_summary": "高估值叠加海外业务汇率与关税扰动。",
+      "price": 19.93,
+      "change_pct": 2.0,
+      "amount": 868175710.0,
+      "total_mv": 30906857321.0,
+      "turnover_rate": 3.14,
+      "volume_ratio": 0.79,
+      "pe_ratio": 26.34160406,
+      "pb_ratio": 1.82942662,
+      "industry": "汽车",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 68.2248,
+        "liquidity": 89.1827,
+        "momentum": 63.0,
+        "reversal": 27.0,
+        "activity": 79.0386,
+        "stability": 72.0,
+        "size": 88.2212,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.58,
+      "llm_sector": "汽车零部件",
+      "llm_theme": "汽车安全+智能驾驶",
+      "llm_tags": [
+        "流动性",
+        "成长",
+        "sector:汽车零部件",
+        "theme:汽车安全+智能驾驶",
+        "style_fit:中庸配置，靠流动性补位"
+      ],
+      "llm_catalysts": [
+        "智能驾驶订单"
+      ],
+      "llm_risks": [
+        "海外风险"
+      ],
+      "llm_thesis": "流动性89.2、市值88.2、动量63.0，今日+2.0%。",
+      "llm_style_fit": "中庸配置，靠流动性补位",
+      "llm_watch_items": [
+        "海外收入占比"
+      ],
+      "llm_invalidators": [
+        "海外订单下滑"
+      ],
+      "risk_score": 10.0,
+      "risk_level": "low",
+      "risk_penalty": 1.2,
+      "risk_flags": [
+        "海外风险"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: 未发现额外加分项；风险: 海外风险"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": -0.3
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "海外风险"
+          ],
+          "tags": []
+        }
+      },
+      "post_analysis_tags": [],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    }
+  ],
+  "run_id": "ce3e62620dd4-ai",
+  "track": "ai",
+  "llm_ranked": true,
+  "llm_market_view": "候选池80%上涨、量比≥2占比为0，属温和普涨无过热的轮动环境，适合按质地与事件做相对排序而非追热点。",
+  "llm_selection_logic": "一看情报红旗（大洋电机冻结一票降权）；二看价值+流动性+稳定性多维均衡（中矿、恩捷、锡业）；三看事件催化与短期涨幅是否透支（中矿增持、盾安/石头当日大涨）。",
+  "llm_portfolio_risk": "名单集中在新能源材料/有色（中矿、恩捷、嘉元、德方、龙蟠、锡业、兴业银锡）与汽车链，若锂电材料与金属价格同步回落将同向回撤；且多数标的量比<1，缺乏增量资金确认。",
+  "llm_coverage": 1.0,
+  "llm_parse_errors": [],
+  "degradation": [
+    "Candidate context collected rows=12",
+    "Candidate context row errors: 300910 fund_flow: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 | fund_flow: provider cooldown active (skipped 11 candidates)",
+    "LLM context truncated: trimmed=candidate_collected_context",
+    "LLM ranking prompt truncated: trimmed=candidate_details"
+  ],
+  "snapshot_source": "em_datacenter",
+  "source_errors": [],
+  "deep_analysis_requested": false,
+  "post_analyzers": [
+    "scorecard"
+  ],
+  "daily_enriched": false,
+  "daily_enrich_count": 0,
+  "risk_enabled": true,
+  "portfolio_diversity_enabled": true,
+  "portfolio_concentration_notes": [
+    "Portfolio concentration bucket=周期资源: penalized=7, codes=000426:基本金属(-4.5),000960:基本金属(-9.0),300910:化工(-13.5),605589:化工新材料(-13.5),002407:化学新材料(-13.5),+2 more",
+    "Portfolio concentration bucket=新能源: penalized=7, codes=002245:新能源(-4.5),300450:通用设备(-9.0),603906:新能源(-13.5),688390:电源设备(-13.5),002249:电机(-13.5),+2 more",
+    "Portfolio concentration bucket=汽车零部件: penalized=2, codes=002472:汽车零部件(-4.5),603305:汽车零部件(-9.0)",
+    "Portfolio concentration bucket=医药: penalized=2, codes=603127:医药(-4.5),300497:医药(-9.0)",
+    "Portfolio hard cap bucket=周期资源: max=1, deferred=000426,000960,300910,605589,002407,002226,300483",
+    "Portfolio hard cap bucket=新能源: max=1, deferred=002245,300450,603906,688390,002249,002812,300769",
+    "Portfolio hard cap bucket=汽车零部件: max=1, deferred=002472,603305",
+    "Portfolio hard cap bucket=医药: max=1, deferred=603127,300497"
+  ],
+  "saved_path": "/home/runner/work/quant-platform/quant-platform/track/data/runs/ce3e62620dd4-ai.json",
+  "created_at": "2026-12-02T10:41:07.481188+00:00",
+  "portfolio_topic_exposure": {
+    "周期资源": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "002738"
+      ],
+      "overconcentrated": false
+    },
+    "新能源": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "688388"
+      ],
+      "overconcentrated": false
+    },
+    "机器人": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "688169"
+      ],
+      "overconcentrated": false
+    },
+    "汽车零部件": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600699"
+      ],
+      "overconcentrated": false
+    },
+    "通用设备": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "002011"
+      ],
+      "overconcentrated": false
+    }
+  },
+  "overconcentrated_topics": [],
+  "replacement_candidates": [
+    {
+      "code": "688257",
+      "name": "新锐股份",
+      "bucket": "金属制品",
+      "sector": "金属制品",
+      "final_score": 64.5241
+    },
+    {
+      "code": "002130",
+      "name": "沃尔核材",
+      "bucket": "电子器件",
+      "sector": "电子器件",
+      "final_score": 63.4724
+    },
+    {
+      "code": "300244",
+      "name": "迪安诊断",
+      "bucket": "医药",
+      "sector": "医药",
+      "final_score": 63.1719
+    },
+    {
+      "code": "603989",
+      "name": "艾华集团",
+      "bucket": "科技电子",
+      "sector": "电子元件",
+      "final_score": 63.056
+    },
+    {
+      "code": "000848",
+      "name": "承德露露",
+      "bucket": "消费",
+      "sector": "食品饮料",
+      "final_score": 62.484
+    }
+  ],
+  "daily_source_counts": {},
+  "daily_quality_flag_counts": {}
+}
