@@ -289,7 +289,15 @@
       return;
     }
     if (auction.market_open === false) {
-      box.innerHTML = '<p class="muted">今日休市，无竞价复核。</p>';
+      // market_open=false 有两种可能：真休市，或开盘前误跑写出的空记录
+      // （2026-12-02 凌晨 01:27 那条）。生成时间早于当天 09:21 的不算休市。
+      var genAt = auction.generated_at ? new Date(auction.generated_at) : null;
+      var openAt = auction.date ? new Date(auction.date + 'T09:21:00+08:00') : null;
+      if (genAt && openAt && genAt < openAt) {
+        box.innerHTML = '<p class="muted">暂无竞价复核（今日 09:21 才跑）。</p>';
+      } else {
+        box.innerHTML = '<p class="muted">今日休市，无竞价复核。</p>';
+      }
       return;
     }
     var html = '';
@@ -322,7 +330,14 @@
       return;
     }
     if (intraday.market_open === false) {
-      box.innerHTML = '<p class="muted">今日休市，无尾盘检查。</p>';
+      // 同竞价区：生成时间早于当天 14:30 的不算休市，是开盘前误跑的空记录。
+      var genAt = intraday.generated_at ? new Date(intraday.generated_at) : null;
+      var openAt = intraday.date ? new Date(intraday.date + 'T14:30:00+08:00') : null;
+      if (genAt && openAt && genAt < openAt) {
+        box.innerHTML = '<p class="muted">暂无尾盘提醒（今日 14:30 才跑）。</p>';
+      } else {
+        box.innerHTML = '<p class="muted">今日休市，无尾盘检查。</p>';
+      }
       return;
     }
     var html = '';
@@ -343,6 +358,17 @@
 
   function renderReports(reports, tradeDate) {
     $('reports-date').textContent = tradeDate ? '· ' + tradeDate : '';
+    // 研报日期比当天旧时说明一句（比如分析失败的晚上，看到的是旧研报）。
+    var dateNote = $('reports-date-note');
+    if (dateNote) {
+      if (tradeDate && state.data && state.data.trade_date
+          && tradeDate !== state.data.trade_date) {
+        dateNote.textContent = '研报为 ' + tradeDate + '（最近交易日）。';
+        dateNote.hidden = false;
+      } else {
+        dateNote.hidden = true;
+      }
+    }
     var box = $('reports-list');
     var codes = Object.keys(reports || {});
     // 卡片按自选股顺序排，别按数据字典的顺序乱排；不在自选股里的排最后。
