@@ -246,6 +246,15 @@ def main():
     ap.add_argument("--date", default=None)
     args = ap.parse_args()
     date = args.date or time.strftime("%Y-%m-%d", time.localtime(time.time() + 8 * 3600))
+    # 开盘前（09:30 之前）跑，两个源返回的都是昨天收盘的行，涨跌家数看着是
+    # 真数却不是今天的。行数据里没有交易日期字段（东财只要了 f12/f14/f2/f3/f20，
+    # 新浪只有 ticktime 没有 date），没法按日期校验，只能按运行时间拦：
+    # 09:30 之前直接 complete=false，下游（DSA 补丁、merge）就不会把它当成
+    # 今天的宽度用。18:07 的正常运行不受影响。--date 指定过去日期的补跑
+    # 不受影响（date 不是今天）。
+    now_hhmm = time.strftime("%H:%M", time.localtime(time.time() + 8 * 3600))
+    today = time.strftime("%Y-%m-%d", time.localtime(time.time() + 8 * 3600))
+    pre_open = (date == today and now_hhmm < "09:30")
 
     result = {"date": date, "complete": False, "source": None}
     errors = {}
@@ -275,6 +284,10 @@ def main():
         result["complete"] = not chosen_stale
         result["stocks"] = len(results[chosen])
         result["cross_check"] = cross
+        if pre_open:
+            # 开盘前跑的数是昨天的收盘数，不能标成今天的完整宽度
+            result["complete"] = False
+            result["cross_check"]["decision"] += " (pre-open run, not today's breadth)"
         if chosen_stale:
             result["cross_check"]["decision"] += " (all sources pre-open/stale, not complete)"
         print(f"[breadth] chosen={chosen} complete={result['complete']} decision: {cross['decision']}")

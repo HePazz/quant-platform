@@ -36,7 +36,7 @@ on:
         required: false
         default: 'cn'
       force_run:
-        description: '强制运行（跳过交易日检查，节假日调试用）'
+        description: '强制运行（跳过交易日检查和收盘时间检查，节假日调试用）'
         required: false
         default: false
         type: boolean
@@ -59,6 +59,18 @@ jobs:
     steps:
       - name: 检出本仓库
         uses: actions/checkout@v4
+
+      - name: 收盘前不跑筛选（防误跑）
+        # 北京时间 15:00 收盘前跑筛选会拿到不完整/过期的数据包（2026-12-01
+        # 中午两次运行全失败还照常提交了只改时间戳的提交）。收盘前直接失败
+        # 退出，不跑筛选、不合并、不提交，红灯上的信息会写明是跳过不是故障。
+        # 手动 dispatch 勾 force_run 可绕过。
+        run: |
+          HOUR=$(TZ=Asia/Shanghai date +%H)
+          if [ "$HOUR" -lt 15 ] && [ "${{ inputs.force_run }}" != "true" ]; then
+            echo "::error::未到 15:00 收盘，跳过本次选股（手动跑请勾 force_run）"
+            exit 1
+          fi
 
       - name: 检出上游 AlphaSift（pin 的 SHA，不 Fork）
         uses: actions/checkout@v4

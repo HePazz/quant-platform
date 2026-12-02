@@ -55,7 +55,7 @@ on:
           - market-only
           - stocks-only
       force_run:
-        description: '强制运行（跳过交易日检查）'
+        description: '强制运行（跳过交易日检查和收盘时间检查）'
         required: false
         default: false
         type: boolean
@@ -77,6 +77,18 @@ jobs:
     steps:
       - name: 检出本仓库
         uses: actions/checkout@v4
+
+      - name: 收盘前不跑分析（防误跑）
+        # 北京时间 15:00 收盘前跑分析会拿昨天或不完整的数据出“今天的”研报
+        # （上游只查日历不查几点）。收盘前直接失败退出，不爬宽度、不跑分析、
+        # 不合并、不提交，红灯上的信息会写明是跳过不是故障。
+        # 手动 dispatch 勾 force_run 可绕过（周末手动跑本来就要勾它，不受影响）。
+        run: |
+          HOUR=$(TZ=Asia/Shanghai date +%H)
+          if [ "$HOUR" -lt 15 ] && [ "${{ inputs.force_run }}" != "true" ]; then
+            echo "::error::未到 15:00 收盘，跳过本次分析（手动跑请勾 force_run）"
+            exit 1
+          fi
 
       - name: 检出上游 DSA（pin 的 SHA，不 Fork）
         uses: actions/checkout@v4
