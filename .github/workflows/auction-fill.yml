@@ -1,0 +1,83 @@
+# 09:26 撮合后补量（竞价量比）：给今早 09:21 竞价复核记录补上量比。
+#
+# 背景（2026-12-03 探针证实）：09:15–09:25 集合竞价期间，东财/同花顺/
+# 新浪/腾讯四家的成交量字段全为 0——都是当日累计已成交量，09:25 撮合
+# 前没有成交，根本没有“指示性撮合量”这个字段。09:21 的复核只能按价格
+# 给结论，量比一律未取到。09:25 撮合瞬间量就出来了，09:26 各家量已齐全，
+# 所以本趟 09:26 跑：读今早的 auction/<日期>.json，给量比为空的行补上
+# 撮合量与量比，再调 merge_data.py 并进 latest.json，页面和监控面板
+# 09:30 刷新时就能看到带量比的复核。
+#
+# 量比口径与 09:21 一致，只是窗口是完整的 10 分钟：量比 = 撮合量 /
+# （5 日均量 / 24），不再按分钟折算。结论是价格算的，补量不动结论，
+# 只重拼理由里的量比数字与资金强/量能不足。
+#
+# 只做规则计算，不跑 LLM。脚本 scripts/auction_fill_volume.py 只用标准库，
+# 复用 auction_check.py 的取数函数与 build_reason。
+# 为了快：不用 setup-python，直接用 runner 自带的 python3；步骤只有
+# 检出、跑脚本、合并、提交四步。
+#
+# 不用任何 Secret。跑完脚本后调 merge_data.py 把 auction 并进 latest.json，
+# 前端直接读。
+name: 09:26 撮合后补量（竞价量比）
+
+on:
+  schedule:
+    # 周一到周五 09:26 北京时间（撮合刚结束，量已齐全）。
+    # 注意：GitHub 自带定时对这个仓库会晚到十几个小时才触发，
+    # 实际靠外部触发（09:25 调接口）跑，定时只留作备份。
+    - cron: '26 1 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 每日 job 都往 main 分支提交数据，串行跑，避免 push 冲突
+concurrency:
+  group: quant-platform-data
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+
+      - name: 今天（北京时间）
+        id: date
+        run: echo "date=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: 撮合后补量（09:21 复核记录补量比）
+        # 脚本只用标准库，直接用 runner 自带的 python3，不装 setup-python，省时间
+        run: python3 scripts/auction_fill_volume.py --date "${{ steps.date.outputs.date }}"
+
+      - name: 合并前端数据
+        run: python3 scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
+
+      - name: 提交数据更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "没有数据变化"; exit 0; fi
+          git commit -m "data(auction-fill): ${{ steps.date.outputs.date }} 09:26 补量"
+          # 推送；远程若已领先（另一趟先提交了），变基后重试。冲突的只会
+          # 是 merge 生成的三个文件（days/<日期>.json、history.json、
+          # latest.json），它们由 merge_data.py 从源数据全量生成——取远程
+          # 版、变基完成后再重跑一次 merge，重新生成一份正确的，amend
+          # 进提交后推送。（2026-11-27 DSA #8 教训：add 之后的
+          # pull --rebase 永远是空操作，兜底 rebase 会在三个 JSON
+          # 上冲突停住，导致结果丢了。）
+          if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git checkout --theirs docs/data/days docs/data/history.json docs/data/latest.json 2>/dev/null || true
+            git add docs/data/days docs/data/history.json docs/data/latest.json 2>/dev/null || true
+            GIT_EDITOR=true git rebase --continue 2>/dev/null || true
+            git rebase --abort 2>/dev/null || true
+            python3 scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
+            git add docs/data
+            git commit --amend --no-edit
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
