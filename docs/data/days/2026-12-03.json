@@ -1,6 +1,6 @@
 {
   "backtest": {
-    "trade_date": "2026-12-02",
+    "trade_date": "2026-12-03",
     "observations": 0,
     "cost_round_trip_pct": 0.96,
     "cumulative_net_pct": null,
@@ -17,7 +17,7 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "mean_daily_pct": null,
-        "trading_days": 5,
+        "trading_days": 6,
         "nav_curve": []
       },
       "t10": {
@@ -28,7 +28,7 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "mean_daily_pct": null,
-        "trading_days": 5,
+        "trading_days": 6,
         "nav_curve": []
       },
       "t20": {
@@ -39,7 +39,7 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "mean_daily_pct": null,
-        "trading_days": 5,
+        "trading_days": 6,
         "nav_curve": []
       }
     },
@@ -47,14 +47,14 @@
     "note": "没有任何已实现收益数据，回测暂无结果。等历史战绩积累后再看。"
   },
   "factors": {
-    "trade_date": "2026-12-02",
+    "trade_date": "2026-12-03",
     "observations": 0,
     "ic": null,
     "icir": null,
     "verdict": "样本不足",
     "note": "只有 0 条带未来收益的样本，少于 20 条，不下结论。等历史战绩积累几周后再看。"
   },
-  "generated_at": "2026-12-03T18:51:54+08:00",
+  "generated_at": "2026-12-03T19:22:42+08:00",
   "market": {
     "review": "🎯 大盘复盘\n2026-12-03 大盘复盘\n指数微跌但个股普涨、赚钱效应回暖，核心矛盾是“指数弱、个股强”的分化结构，明日优先观察成交额能否维持1.6万亿以上及领涨主线是否延续。\n一、盘面总览\n今日沪指微跌0.10%报3664.02，但上涨3533家对下跌1866家，涨停94家对跌停仅17家，市场宽度明显偏暖。成交16440亿元维持高位，情绪温度高于指数表现，属于典型的“权重压盘、题材活跃”震荡分化格局。\n- 盘面信号：61/100（偏暖，可进攻）\n- 信号依据：上涨家数占比 65%，赚钱效应扩散；主要指数平均涨跌幅 -0.47%；涨跌停差 +77\n- 操作建议：风险偏好尚可，关注主线延续与仓位纪律。\n指标 数值 观察\n上涨/下跌/平盘 3533 / 1866 / 183 上涨占比(不含平盘) 65.4%\n涨停/跌停 94 / 17 涨跌停差 +77\n两市成交额 16440 亿 高活跃度\n二、指数结构\n四大指数全线收跌但跌幅温和：科创50（-1.04%）与创业板指（-0.80%）拖累最明显，成长与科技方向承压；上证50（-0.23%）与沪深300（-0.40%）相对抗跌，权重有护盘迹象但并未主动拉升。沪指3664附近缩量阴跌，下方关注3650附近支撑，上方3680-3700为短期压力区，指数尚未破坏震荡框架。\n指数 最新 涨跌幅 开盘 最高 最低 振幅 成交额(亿)\n上证指数 3664.02 🔴 -0.10% 3657.99 3673.76 3649.47 0.66% 7287\n深证成指 11035.20 🔴 -0.25% 11010.16 11145.64 10996.98 1.34% 8996\n创业板指 2464.51 🔴 -0.80% 2464.46 2503.83 2455.05 1.96% 4217\n科创50 1383.20 🔴 -1.04% 1382.10 1399.98 1373.10 1.92% 872\n上证50 2832.44 🔴 -0.23% 2828.91 2836.15 2817.26 0.67% 992\n沪深300 4059.93 🔴 -0.40% 4058.42 4075.64 4045.48 0.74% 3751\n三、板块主线\n领涨方向集中在机动车/电子产品修理业（+10.40%）、食品制造（+3.19%）、非金属矿采选（+2.73%），偏消费防御与小市值题材，缺乏明确的事件催化叙事，更多是资金高低切换的结果，主线地位尚待确认。领跌的房屋建筑业（-8.80%）跌幅剧烈，需警惕地产链负面情绪是否扩散；科技推广服务业（-2.14%）与科创弱势相互印证，科技成长短期被资金减仓。当日主线尚不清晰，属于轮动过渡期。\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 机动车、电子产品和日用产品修理业 +10.40%\n2 食品制造业 +3.19%\n3 非金属矿采选业 +2.73%\n4 皮革、毛皮、羽毛及其制品和制鞋业 +2.39%\n5 教育 +2.23%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 房屋建筑业 -8.80%\n2 新闻和出版业 -2.51%\n3 科技推广和应用服务业 -2.14%\n4 广播、电视、电影和影视录音制作业 -2.08%\n5 研究和试验发展 -1.53%\n四、资金与情绪\n1.64万亿成交额维持活跃水位，说明存量资金并未离场，只是在板块间腾挪。涨跌停结构（94:17）显示短线风险偏好仍在，打板情绪健康。宽度与指数背离是今日最大特征：中小票普涨、指数权重拖累，风格上呈现“成长→消费/防御+小盘题材”的切换迹象，持续性需1-2日验证。\n五、消息催化\n今日无注入的新闻数据，无法验证领涨领跌板块背后是否存在事件催化。修理业暴涨10%缺乏可查证的基本面依据，需防范消息面驱动的脉冲式炒作。建议盘后自行核实是否有政策或行业事件落地，避免在无催化支撑的高涨幅板块追高。\n六、明日交易计划\n结论：均衡偏进攻（控制仓位参与轮动）。\n- 仓位建议：4-5成，不重仓追单一板块。\n- 关注方向：①成交额能否稳住1.5万亿以上；②消费/食品方向能否形成连续性龙头；③地产链跌幅是否收敛。\n- 回避方向：高位无催化的暴涨修复板块（如修理业短线追高）、跌幅扩散的房屋建筑链。\n- 失效条件：若明日成交额跌破1.4万亿且涨停家数降至50家以下，说明情绪退潮，转入防守降仓。\n七、风险提示\n1. 领涨板块缺乏可验证催化，脉冲行情随时可能退潮；\n2. 科技成长连续走弱若扩散，将压制市场整体风偏；\n3. 房屋建筑业大跌8.8%若带动地产链联动下行，需防情绪传染；\n4. 指数与宽度背离，权重补跌可能引发指数层面的补跌风险。\n建议仅供参考，不构成投资建议。",
     "data_missing": false
@@ -1558,19 +1558,9 @@
     ]
   },
   "position": {
-    "trade_date": "2026-12-02",
+    "trade_date": "2026-12-03",
     "positions": {
-      "002738": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "002249": {
+      "000960": {
         "strategy": "balanced_alpha",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1590,7 +1580,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "002245": {
+      "300041": {
         "strategy": "balanced_alpha",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1600,7 +1590,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300910": {
+      "300438": {
         "strategy": "balanced_alpha",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1610,27 +1600,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "002011": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "688169": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "600699": {
+      "002008": {
         "strategy": "balanced_alpha",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1650,7 +1620,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "601668": {
+      "601919": {
         "strategy": "blue_chip_income",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1670,7 +1640,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600938": {
+      "600309": {
         "strategy": "blue_chip_income",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1680,8 +1650,8 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600150": {
-        "strategy": "blue_chip_income",
+      "000338": {
+        "strategy": "oversold_reversal",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
         "payoff_ratio": 1.0,
@@ -1690,17 +1660,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600941": {
-        "strategy": "blue_chip_income",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "000938": {
+      "600895": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1710,7 +1670,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600118": {
+      "601360": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1720,7 +1680,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600392": {
+      "300773": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1730,7 +1690,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300017": {
+      "002709": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1740,7 +1700,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603256": {
+      "688548": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1750,17 +1710,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300454": {
-        "strategy": "capital_heat",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "300821": {
+      "600160": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1811,16 +1761,6 @@
         "note": "半凯利为 0：期望为负，建议不下注"
       },
       "601233": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "601128": {
         "strategy": "dual_low",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1830,28 +1770,8 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600595": {
+      "601577": {
         "strategy": "dual_low",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "000100": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "600642": {
-        "strategy": "low_volatility_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
         "payoff_ratio": 1.0,
@@ -1870,7 +1790,37 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600312": {
+      "600089": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600930": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600809": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "000100": {
         "strategy": "shrink_pullback",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1880,7 +1830,27 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600398": {
+      "600233": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600323": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "688169": {
         "strategy": "quality_value",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1890,17 +1860,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "688018": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "000700": {
+      "920015": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1920,7 +1880,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300953": {
+      "600826": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1930,7 +1890,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603236": {
+      "600619": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1940,7 +1900,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "301101": {
+      "600312": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1950,7 +1910,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300007": {
+      "300893": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1960,7 +1920,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "000157": {
+      "600366": {
         "strategy": "oversold_reversal",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1970,7 +1930,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "002001": {
+      "600549": {
         "strategy": "oversold_reversal",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1980,7 +1940,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600188": {
+      "601939": {
         "strategy": "oversold_reversal",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -1990,7 +1950,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600585": {
+      "603667": {
         "strategy": "oversold_reversal",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -2000,8 +1960,8 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "601975": {
-        "strategy": "oversold_reversal",
+      "002011": {
+        "strategy": "quality_value",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
         "payoff_ratio": 1.0,
@@ -2010,8 +1970,8 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300014": {
-        "strategy": "oversold_reversal",
+      "600398": {
+        "strategy": "quality_value",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
         "payoff_ratio": 1.0,
@@ -2020,7 +1980,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600428": {
+      "601156": {
         "strategy": "quality_value",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -2040,46 +2000,6 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603345": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "603338": {
-        "strategy": "quality_value",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "600600": {
-        "strategy": "quality_value",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "601939": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 0.0,
-        "win_rate": 0.45,
-        "payoff_ratio": 1.0,
-        "source": "先验默认值（无历史）",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
       "000690": {
         "strategy": "shrink_pullback",
         "suggested_pct": 0.0,
@@ -2090,7 +2010,17 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300059": {
+      "002179": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "002422": {
         "strategy": "shrink_pullback",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -2101,6 +2031,16 @@
         "note": "半凯利为 0：期望为负，建议不下注"
       },
       "000400": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 0.0,
+        "win_rate": 0.45,
+        "payoff_ratio": 1.0,
+        "source": "先验默认值（无历史）",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "300012": {
         "strategy": "shrink_pullback",
         "suggested_pct": 0.0,
         "win_rate": 0.45,
@@ -2147,16 +2087,9 @@
     }
   },
   "risk": {
-    "trade_date": "2026-12-02",
+    "trade_date": "2026-12-03",
     "per_stock": {
-      "002738": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002249": {
+      "000960": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2170,35 +2103,21 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002245": {
+      "300041": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300910": {
+      "300438": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002011": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "688169": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600699": {
+      "002008": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2212,7 +2131,7 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601668": {
+      "601919": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2226,70 +2145,56 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600938": {
+      "600309": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600150": {
+      "000338": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600941": {
+      "600895": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000938": {
+      "601360": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600118": {
+      "300773": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600392": {
+      "002709": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300017": {
+      "688548": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603256": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300454": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300821": {
+      "600160": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2331,28 +2236,7 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601128": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600595": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000100": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600642": {
+      "601577": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2366,28 +2250,56 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600312": {
+      "600089": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600398": {
+      "600930": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "688018": {
+      "600809": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000700": {
+      "000100": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600233": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600323": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "688169": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "920015": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2401,105 +2313,42 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300953": {
+      "600826": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603236": {
+      "600619": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "301101": {
+      "600312": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300007": {
+      "300893": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000157": {
+      "600366": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002001": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600188": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600585": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "601975": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300014": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600428": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600754": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "603345": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "603338": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600600": {
+      "600549": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2513,6 +2362,41 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
+      "603667": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002011": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600398": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601156": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600754": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
       "000690": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
@@ -2520,7 +2404,14 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300059": {
+      "002179": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002422": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2528,6 +2419,13 @@
         "take_profit_trigger_price": null
       },
       "000400": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300012": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2557,8 +2455,8 @@
   "sample": false,
   "schema_version": 1,
   "track_record": {
-    "trade_date": "2026-12-02",
-    "days": 6,
+    "trade_date": "2026-12-03",
+    "days": 7,
     "history": [
       {
         "date": "2026-11-27",
@@ -6933,6 +6831,876 @@
             "path": "site/daily_report.html",
             "trade_date": "2026-12-02",
             "expected_trade_date": "2026-12-02",
+            "pack_is_stale": false,
+            "reason": null
+          }
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "track_comparison": [
+          {
+            "market": "cn",
+            "strategy": "balanced_alpha",
+            "rules_runs": 6,
+            "ai_runs": 4,
+            "common_days": 4,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 1,
+            "ai_missing_rate_pct": 20.0,
+            "avg_pick_overlap_pct": 33.9,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "blue_chip_income",
+            "rules_runs": 6,
+            "ai_runs": 5,
+            "common_days": 5,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 86.7,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "capital_heat",
+            "rules_runs": 6,
+            "ai_runs": 5,
+            "common_days": 5,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 52.4,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "dual_low",
+            "rules_runs": 6,
+            "ai_runs": 5,
+            "common_days": 5,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 52.4,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "low_volatility_quality",
+            "rules_runs": 6,
+            "ai_runs": 3,
+            "common_days": 3,
+            "first_ai_date": "2026-11-30",
+            "ai_missing_days": 1,
+            "ai_missing_rate_pct": 25.0,
+            "avg_pick_overlap_pct": 50.8,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "momentum_quality",
+            "rules_runs": 6,
+            "ai_runs": 5,
+            "common_days": 5,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 63.8,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "oversold_reversal",
+            "rules_runs": 6,
+            "ai_runs": 4,
+            "common_days": 4,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 1,
+            "ai_missing_rate_pct": 20.0,
+            "avg_pick_overlap_pct": 48.8,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "quality_value",
+            "rules_runs": 6,
+            "ai_runs": 4,
+            "common_days": 4,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 1,
+            "ai_missing_rate_pct": 20.0,
+            "avg_pick_overlap_pct": 58.6,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "shrink_pullback",
+            "rules_runs": 6,
+            "ai_runs": 5,
+            "common_days": 5,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 52.7,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "volume_breakout",
+            "rules_runs": 6,
+            "ai_runs": 2,
+            "common_days": 2,
+            "first_ai_date": "2026-11-30",
+            "ai_missing_days": 2,
+            "ai_missing_rate_pct": 50.0,
+            "avg_pick_overlap_pct": 100.0,
+            "windows": {
+              "5": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "runs_count": 102,
+          "runs_sha256": "448d8c3c5f4bed8ba2f235f5d34d0aa617132a41897c66725f4dc51efa0d31fc",
+          "files": {
+            "evaluation.json": "f4af6e71618dd160989e5dcb26d414d28b36b6df882f5f4179a34497844b50f7",
+            "patterns.json": "b19174dde893c2d7661f333e39b9f725080a98854bfa94029353f20bc13372ce",
+            "report.json": "ac3e1eac309cbdb8844154e4f4d4a927bc47f8339578485e6c653966a3d764ce",
+            "daily_report.html": "22d7f7a9381f31895254231ae9ad297368cae22a761c419ad0ce179fa9c0e3e4",
+            "days/2026-11-26.json": "e438b3878567a83bdb32b2e17babf10f28e67bc1f5dffd6dca761cabaf5c00d6",
+            "days/2026-11-27.json": "9173b0f4b8316526a78175696710cfdf2ec47cac51bc3053eec1cc81eab38ced",
+            "days/2026-11-30.json": "d32eba7736506c79ca2a7b0bbc615c7b0c66cec59a23dff106c04d8fb20abad1",
+            "days/2026-12-01.json": "52eec939d8b52dc732b63b3f42d69fb47c03be456ea916baacaab86602020650",
+            "days/2026-12-02.json": "c7cf7c3fb00085afd7e1e1f60d3f927b6739b28258104cf0e97cce61bde4da4d",
+            "days/2026-12-03.json": "04e72ec31d22816d6c195e17b480a780225c50ac8d87dfdc10d7f75198fa02da"
+          },
+          "manifest_path": "site/manifest.sha256"
+        },
+        "artifacts": {
+          "patterns": {
+            "exists": true,
+            "path": "site/patterns.json",
+            "trade_date": "2026-12-03",
+            "expected_trade_date": "2026-12-03",
+            "pack_is_stale": false,
+            "has_replay": false,
+            "reason": null
+          },
+          "report": {
+            "exists": true,
+            "path": "site/report.json",
+            "trade_date": "2026-12-03",
+            "expected_trade_date": "2026-12-03",
+            "pack_is_stale": false,
+            "reason": null
+          },
+          "daily_report_html": {
+            "exists": true,
+            "path": "site/daily_report.html",
+            "trade_date": "2026-12-03",
+            "expected_trade_date": "2026-12-03",
             "pack_is_stale": false,
             "reason": null
           }
