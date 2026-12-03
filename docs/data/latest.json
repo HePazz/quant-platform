@@ -54,7 +54,7 @@
     "verdict": "样本不足",
     "note": "只有 0 条带未来收益的样本，少于 20 条，不下结论。等历史战绩积累几周后再看。"
   },
-  "generated_at": "2026-12-03T20:55:44+08:00",
+  "generated_at": "2026-12-03T21:34:00+08:00",
   "market": {
     "review": "🎯 大盘复盘\n2026-12-03 大盘复盘\n全线指数小幅回调但个股涨多跌少，市场呈现“重个股、轻指数”的震荡分化格局，明日重点观察创业板与科创50止跌信号及量能续航力。\n📊 一、盘面总览\n今日大盘整体呈现“指数窄幅震荡、个股局部活跃”的偏暖震荡格局。虽然主要指数全线收跌，但两市超3500只个股上涨，涨停家数达94家，市场交投依然维持在1.64万亿元的高位。情绪温度整体维持在震荡偏暖区间，短线资金并未因指数回调而发生恐慌性踩踏。\n📈 二、指数结构\n主要指数走势出现分化：上证指数微跌0.10%领跑大盘，上证50与沪深300等大盘权重指数同样跌幅较小，发挥了较好的托底支撑作用；然而科技成长风格承压严重，科创50大跌1.04%，创业板指下跌0.80%，成为今日拉低大盘的主要力量。上证指数目前仍运行于3660点上方的震荡区间，防守支撑有效，但科创50已逼近下方均线，若无法快速止跌将对市场风险偏好构成压制。\n🧩 三、板块主线\n行业板块呈现快速轮动与分化：\n- 领涨方向：机动车及电子产品修理业以超10%的涨幅实现领涨，非金属矿采选业、金属制品及设备修理业紧随其后。整体看，大资金在防守与细分后市场服务板块中寻找避险或超跌反弹机会，尚未形成统领全局的全新绝对主线。\n- 领跌方向：房屋建筑业大跌8.80%，领跌两市并对建筑产业链造成短期冲击；新闻出版、科技推广等前期活跃板块也出现明显的阶段性兑现回调。\n💰 四、资金与情绪\n两市全天成交额保持在1.644万亿元，充裕的资金面为个股行情提供了流动性保障。从涨跌结构来看，上涨3533家对下跌1866家，涨停94家而跌停仅17家，表明盘面赚钱效应依然集中在中小盘及细分题材中。但需要注意的是，跌停板仍有17家，且房屋建筑业等板块跌幅较大，说明高位兑现与特定行业破位的风险仍需提防。\n📰 五、消息催化\n今日暂无重大宏观或行业新闻注入，市场整体由自身技术面修整与内部筹码博弈主导。在缺乏强力外部催化的背景下，盘面更易受资金短期动向驱动，需防范无主线状态下的频繁轮动消耗市场资金耐久度。\n🎯 六、明日交易计划\n策略定调：【均衡】\n- 仓位建议：维持在 5-6 成左右，采取逢低布局与动态择时结合的策略。\n- 关注方向：\n1. 创业板指与科创50能否在关键支撑位止跌企稳；\n2. 成交额能否持续稳定在1.5万亿元以上；\n3. 低位有业绩或政策预期修复的细分行业。\n- 回避方向：房屋建筑业等趋势走坏、高位大跌的破位板块；追高无成交量支撑的突发轮动题材。\n- 触发失效条件：上证指数有效跌破3630点支撑位，或两市成交额大幅萎缩至1.2万亿元以下，策略需即刻转为【防守】并减仓。\n⚠️ 七、风险提示\n1. 科技成长板块（科创50/创业板指）持续下探对短线市场情绪形成二次打击；\n2. 房屋建筑等大幅领跌板块的风险向上下游链条传导扩散；\n3. 市场轮动节奏过快导致追高止损成本增加。\n建议仅供参考，不构成投资建议。\n三、板块主线\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 机动车、电子产品和日用产品修理业 +10.40%\n2 非金属矿采选业 +2.73%\n3 金属制品、机械和设备修理业 +2.73%\n4 皮革、毛皮、羽毛及其制品和制鞋业 +2.39%\n5 其他制造业 +2.36%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 房屋建筑业 -8.80%\n2 新闻和出版业 -2.51%\n3 科技推广和应用服务业 -2.14%\n4 广播、电视、电影和影视录音制作业 -2.08%\n5 研究和试验发展 -1.53%",
     "data_missing": false
@@ -7175,12 +7175,12 @@
             "market": "cn",
             "strategy": "balanced_alpha",
             "rules_runs": 6,
-            "ai_runs": 4,
-            "common_days": 4,
+            "ai_runs": 5,
+            "common_days": 5,
             "first_ai_date": "2026-11-27",
-            "ai_missing_days": 1,
-            "ai_missing_rate_pct": 20.0,
-            "avg_pick_overlap_pct": 33.9,
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 32.1,
             "windows": {
               "5": {
                 "paired_days": 0,
@@ -7667,12 +7667,12 @@
             "market": "cn",
             "strategy": "oversold_reversal",
             "rules_runs": 6,
-            "ai_runs": 4,
-            "common_days": 4,
+            "ai_runs": 5,
+            "common_days": 5,
             "first_ai_date": "2026-11-27",
-            "ai_missing_days": 1,
-            "ai_missing_rate_pct": 20.0,
-            "avg_pick_overlap_pct": 48.8,
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 47.6,
             "windows": {
               "5": {
                 "paired_days": 0,
@@ -7749,12 +7749,12 @@
             "market": "cn",
             "strategy": "quality_value",
             "rules_runs": 6,
-            "ai_runs": 4,
-            "common_days": 4,
+            "ai_runs": 5,
+            "common_days": 5,
             "first_ai_date": "2026-11-27",
-            "ai_missing_days": 1,
-            "ai_missing_rate_pct": 20.0,
-            "avg_pick_overlap_pct": 58.6,
+            "ai_missing_days": 0,
+            "ai_missing_rate_pct": 0.0,
+            "avg_pick_overlap_pct": 60.2,
             "windows": {
               "5": {
                 "paired_days": 0,
@@ -7994,19 +7994,19 @@
         ],
         "integrity": {
           "algorithm": "sha256",
-          "runs_count": 102,
-          "runs_sha256": "448d8c3c5f4bed8ba2f235f5d34d0aa617132a41897c66725f4dc51efa0d31fc",
+          "runs_count": 105,
+          "runs_sha256": "031d0284fc4eaa09b628be3e8f314c6bc040928e516a9b7a6a336092cc159b96",
           "files": {
-            "evaluation.json": "f4af6e71618dd160989e5dcb26d414d28b36b6df882f5f4179a34497844b50f7",
+            "evaluation.json": "c0f8cbad7c347eab30c1242c703e3785d07f6fd179997449909e2a1aa5f953bb",
             "patterns.json": "b19174dde893c2d7661f333e39b9f725080a98854bfa94029353f20bc13372ce",
-            "report.json": "ac3e1eac309cbdb8844154e4f4d4a927bc47f8339578485e6c653966a3d764ce",
-            "daily_report.html": "22d7f7a9381f31895254231ae9ad297368cae22a761c419ad0ce179fa9c0e3e4",
+            "report.json": "f7429fecdbf520ceeb67c5e3dc6c8dd4e4f012cd7807b0de0b850983a79f72e9",
+            "daily_report.html": "0cfa5b2a97ee612236defef726ab9ea9e2de7e0018b3739d30ea20982e3c5b6c",
             "days/2026-11-26.json": "e438b3878567a83bdb32b2e17babf10f28e67bc1f5dffd6dca761cabaf5c00d6",
             "days/2026-11-27.json": "9173b0f4b8316526a78175696710cfdf2ec47cac51bc3053eec1cc81eab38ced",
             "days/2026-11-30.json": "d32eba7736506c79ca2a7b0bbc615c7b0c66cec59a23dff106c04d8fb20abad1",
             "days/2026-12-01.json": "52eec939d8b52dc732b63b3f42d69fb47c03be456ea916baacaab86602020650",
             "days/2026-12-02.json": "c7cf7c3fb00085afd7e1e1f60d3f927b6739b28258104cf0e97cce61bde4da4d",
-            "days/2026-12-03.json": "04e72ec31d22816d6c195e17b480a780225c50ac8d87dfdc10d7f75198fa02da"
+            "days/2026-12-03.json": "d491b5808cf812faec57090e721c181d166e215aa7b114894124db754a7eec1b"
           },
           "manifest_path": "site/manifest.sha256"
         },
