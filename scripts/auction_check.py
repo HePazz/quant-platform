@@ -73,8 +73,10 @@ SINA_KLINE_URL = (
     "CN_MarketDataService.getKLineData?symbol={symbol}&scale=240&ma=no&datalen=6"
 )
 # 东财：竞价量 + 5 日均量兜底。腾讯 qt 的成交量字段在集合竞价时段恒为 0
-#（当日累计量，09:25 撮合前没有成交），所以竞价量改从东财取；东财
-# 在竞价时段返回指示性撮合量。注意 ulist.np/get 的字段号与 stock/get
+#（当日累计量，09:25 撮合前没有成交），所以竞价量改从东财取；但注意
+# 东财在 09:25 前也返回 0（2026-12-03 探针证实：四家在 09:25 前全为 0，
+# 没有“指示性撮合量”这个字段），09:25 撮合后才有量——09:21 复核的量比
+# 由 09:26 补量一趟填。注意 ulist.np/get 的字段号与 stock/get 不同：
 # 不同：这里成交量是 f5（手），代码是 f12——stock/get 里 f47 才是量，
 # ulist 里 f47 是别的大数，千万别用错。东财 push2 从 GitHub Actions
 # 机房时好时坏，取不到就回落到腾讯（为 0 时按未取到处理，不拿 0 算量比）。
@@ -138,7 +140,8 @@ def _eastmoney_secid(code: str) -> str:
 
 def fetch_eastmoney_volumes(codes: list[str]) -> dict[str, int]:
     """东财批量行情取竞价量（ulist.np/get 的 f5，手）。集合竞价时段东财
-    返回指示性撮合量，腾讯同字段在竞价时恒为 0，所以优先用东财。
+    也返回 0（2026-12-03 探针证实：四家在 09:25 前全为 0），09:25 撮合
+    后才有量；所以 09:21 复核时量比算不出，缺的量由 09:26 补量一趟填。
     只收 >0 的；取不到或为 0 时返回空 dict，调用方再用腾讯的量。
     失败不抛异常、不重试（快失败，不拖慢复核）。"""
     secids = ",".join(_eastmoney_secid(c) for c in codes)
