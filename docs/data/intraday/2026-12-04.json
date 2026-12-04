@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T14:26:01+08:00",
+  "market_open": true,
+  "report_date": "2026-12-03",
+  "stocks": [
+    {
+      "code": "002242",
+      "name": "九阳股份",
+      "price": 36.55,
+      "change_pct": -1.19,
+      "quote_time": "14:25",
+      "last_advice": "观望/震荡",
+      "last_score": 45,
+      "last_summary": "巨量跌停破位MA10，负乖离放大，坚决不追高，建议观望等待止跌。",
+      "reminder": "昨晚研报：观望/震荡（45 分）；今日下跌-1.19%，现价 36.55 元。",
+      "flags": [],
+      "error": ""
+    },
+    {
+      "code": "000625",
+      "name": "长安汽车",
+      "price": 6.27,
+      "change_pct": -1.88,
+      "quote_time": "14:25",
+      "last_advice": "减仓/看空",
+      "last_score": 35,
+      "last_summary": "空头排列未扭转，反弹减仓为主，不抄底",
+      "reminder": "昨晚研报：减仓/看空（35 分）；今日下跌-1.88%，现价 6.27 元。下跌中，减仓等反抽。",
+      "flags": [],
+      "error": ""
+    },
+    {
+      "code": "600176",
+      "name": "中国巨石",
+      "price": 28.86,
+      "change_pct": -7.32,
+      "quote_time": "14:25",
+      "last_advice": "持有/看多",
+      "last_score": 59,
+      "last_summary": "持有观察：资金流数据缺失，买入结论缺少资金面确认，先按观察处理。",
+      "reminder": "昨晚研报：持有/看多（59 分）；今日下跌-7.32%，现价 28.86 元。今日下跌超 3%，注意波动。",
+      "flags": [
+        "今日下跌超 3%"
+      ],
+      "error": ""
+    },
+    {
+      "code": "601727",
+      "name": "上海电气",
+      "price": 6.07,
+      "change_pct": -1.78,
+      "quote_time": "14:25",
+      "last_advice": "持有/看多",
+      "last_score": 59,
+      "last_summary": "持有观察：资金流数据缺失，买入结论缺少资金面确认，先按观察处理。",
+      "reminder": "昨晚研报：持有/看多（59 分）；今日下跌-1.78%，现价 6.07 元。",
+      "flags": [],
+      "error": ""
+    }
+  ],
+  "summary": "今日 4 只自选股；1 只波动超 3%。"
+}
