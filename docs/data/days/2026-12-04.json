@@ -54,7 +54,7 @@
     "verdict": "样本不足",
     "note": "只有 0 条带未来收益的样本，少于 20 条，不下结论。等历史战绩积累几周后再看。"
   },
-  "generated_at": "2026-12-04T09:59:33+08:00",
+  "generated_at": "2026-12-04T10:00:39+08:00",
   "market": {
     "review": "🎯 大盘复盘\n2026-12-03 大盘复盘\n全线指数小幅回调但个股涨多跌少，市场呈现“重个股、轻指数”的震荡分化格局，明日重点观察创业板与科创50止跌信号及量能续航力。\n📊 一、盘面总览\n今日大盘整体呈现“指数窄幅震荡、个股局部活跃”的偏暖震荡格局。虽然主要指数全线收跌，但两市超3500只个股上涨，涨停家数达94家，市场交投依然维持在1.64万亿元的高位。情绪温度整体维持在震荡偏暖区间，短线资金并未因指数回调而发生恐慌性踩踏。\n📈 二、指数结构\n主要指数走势出现分化：上证指数微跌0.10%领跑大盘，上证50与沪深300等大盘权重指数同样跌幅较小，发挥了较好的托底支撑作用；然而科技成长风格承压严重，科创50大跌1.04%，创业板指下跌0.80%，成为今日拉低大盘的主要力量。上证指数目前仍运行于3660点上方的震荡区间，防守支撑有效，但科创50已逼近下方均线，若无法快速止跌将对市场风险偏好构成压制。\n🧩 三、板块主线\n行业板块呈现快速轮动与分化：\n- 领涨方向：机动车及电子产品修理业以超10%的涨幅实现领涨，非金属矿采选业、金属制品及设备修理业紧随其后。整体看，大资金在防守与细分后市场服务板块中寻找避险或超跌反弹机会，尚未形成统领全局的全新绝对主线。\n- 领跌方向：房屋建筑业大跌8.80%，领跌两市并对建筑产业链造成短期冲击；新闻出版、科技推广等前期活跃板块也出现明显的阶段性兑现回调。\n💰 四、资金与情绪\n两市全天成交额保持在1.644万亿元，充裕的资金面为个股行情提供了流动性保障。从涨跌结构来看，上涨3533家对下跌1866家，涨停94家而跌停仅17家，表明盘面赚钱效应依然集中在中小盘及细分题材中。但需要注意的是，跌停板仍有17家，且房屋建筑业等板块跌幅较大，说明高位兑现与特定行业破位的风险仍需提防。\n📰 五、消息催化\n今日暂无重大宏观或行业新闻注入，市场整体由自身技术面修整与内部筹码博弈主导。在缺乏强力外部催化的背景下，盘面更易受资金短期动向驱动，需防范无主线状态下的频繁轮动消耗市场资金耐久度。\n🎯 六、明日交易计划\n策略定调：【均衡】\n- 仓位建议：维持在 5-6 成左右，采取逢低布局与动态择时结合的策略。\n- 关注方向：\n1. 创业板指与科创50能否在关键支撑位止跌企稳；\n2. 成交额能否持续稳定在1.5万亿元以上；\n3. 低位有业绩或政策预期修复的细分行业。\n- 回避方向：房屋建筑业等趋势走坏、高位大跌的破位板块；追高无成交量支撑的突发轮动题材。\n- 触发失效条件：上证指数有效跌破3630点支撑位，或两市成交额大幅萎缩至1.2万亿元以下，策略需即刻转为【防守】并减仓。\n⚠️ 七、风险提示\n1. 科技成长板块（科创50/创业板指）持续下探对短线市场情绪形成二次打击；\n2. 房屋建筑等大幅领跌板块的风险向上下游链条传导扩散；\n3. 市场轮动节奏过快导致追高止损成本增加。\n建议仅供参考，不构成投资建议。\n三、板块主线\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 机动车、电子产品和日用产品修理业 +10.40%\n2 非金属矿采选业 +2.73%\n3 金属制品、机械和设备修理业 +2.73%\n4 皮革、毛皮、羽毛及其制品和制鞋业 +2.39%\n5 其他制造业 +2.36%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 房屋建筑业 -8.80%\n2 新闻和出版业 -2.51%\n3 科技推广和应用服务业 -2.14%\n4 广播、电视、电影和影视录音制作业 -2.08%\n5 研究和试验发展 -1.53%",
     "data_missing": false
@@ -8052,7 +8052,7 @@
   "intraday": null,
   "auction": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T09:59:33+08:00",
+    "generated_at": "2026-12-04T10:00:39+08:00",
     "note": "结论按约 09:21 的集合竞价状态算出，不是 09:25 的最终开盘价；最后几分钟价格仍可能变动，下单前以实际开盘价为准，开盘价冲出阈值时仍按规则不追。若运行时间已过 09:30（开盘后补跑），则改用开盘价算涨幅、量比不显示，因为盘中累计量没法和 10 分钟竞价窗口比。",
     "picks_trade_date": "2026-12-03",
     "market_open": true,
@@ -8068,7 +8068,7 @@
         "prev_close": 19.42,
         "auction_price": 19.53,
         "change_pct": 0.57,
-        "auction_volume": 178600,
+        "auction_volume": 169968,
         "volume_ratio": null,
         "final_score": 87.6957,
         "strategies": [
@@ -8086,7 +8086,7 @@
         "prev_close": 9.77,
         "auction_price": 9.72,
         "change_pct": -0.51,
-        "auction_volume": 74634,
+        "auction_volume": 61283,
         "volume_ratio": null,
         "final_score": 85.8347,
         "strategies": [
@@ -8103,7 +8103,7 @@
         "prev_close": 149.29,
         "auction_price": 148.1,
         "change_pct": -0.8,
-        "auction_volume": 22214,
+        "auction_volume": 22688,
         "volume_ratio": null,
         "final_score": 84.5141,
         "strategies": [
@@ -8121,7 +8121,7 @@
         "prev_close": 35.23,
         "auction_price": 35.5,
         "change_pct": 0.77,
-        "auction_volume": 102382,
+        "auction_volume": 101505,
         "volume_ratio": null,
         "final_score": 83.6239,
         "strategies": [
@@ -8138,7 +8138,7 @@
         "prev_close": 12.11,
         "auction_price": 12.07,
         "change_pct": -0.33,
-        "auction_volume": 449969,
+        "auction_volume": 453893,
         "volume_ratio": null,
         "final_score": 83.5255,
         "strategies": [
@@ -8155,7 +8155,7 @@
         "prev_close": 12.1,
         "auction_price": 12.09,
         "change_pct": -0.08,
-        "auction_volume": 413082,
+        "auction_volume": 419983,
         "volume_ratio": null,
         "final_score": 83.4225,
         "strategies": [
@@ -8172,7 +8172,7 @@
         "prev_close": 15.03,
         "auction_price": 15.14,
         "change_pct": 0.73,
-        "auction_volume": 36853,
+        "auction_volume": 37200,
         "volume_ratio": null,
         "final_score": 82.8793,
         "strategies": [
@@ -8189,7 +8189,7 @@
         "prev_close": 4.87,
         "auction_price": 4.85,
         "change_pct": -0.41,
-        "auction_volume": 602879,
+        "auction_volume": 605550,
         "volume_ratio": null,
         "final_score": 82.6572,
         "strategies": [
@@ -8207,7 +8207,7 @@
         "prev_close": 53.22,
         "auction_price": 52.91,
         "change_pct": -0.58,
-        "auction_volume": 94638,
+        "auction_volume": 96483,
         "volume_ratio": null,
         "final_score": 82.324,
         "strategies": [
@@ -8241,7 +8241,7 @@
         "prev_close": 7.14,
         "auction_price": 7.18,
         "change_pct": 0.56,
-        "auction_volume": 106832,
+        "auction_volume": 141979,
         "volume_ratio": null,
         "final_score": 81.7483,
         "strategies": [
@@ -8275,7 +8275,7 @@
         "prev_close": 18.81,
         "auction_price": 18.94,
         "change_pct": 0.69,
-        "auction_volume": 144959,
+        "auction_volume": 147540,
         "volume_ratio": null,
         "final_score": 79.872,
         "strategies": [
@@ -8292,7 +8292,7 @@
         "prev_close": 49.19,
         "auction_price": 51.38,
         "change_pct": 4.45,
-        "auction_volume": 198539,
+        "auction_volume": 198904,
         "volume_ratio": null,
         "final_score": 79.8122,
         "strategies": [
@@ -8309,7 +8309,7 @@
         "prev_close": 12.3,
         "auction_price": 12.41,
         "change_pct": 0.89,
-        "auction_volume": 186665,
+        "auction_volume": 189057,
         "volume_ratio": null,
         "final_score": 79.6423,
         "strategies": [
@@ -8326,7 +8326,7 @@
         "prev_close": 42.6,
         "auction_price": 43.31,
         "change_pct": 1.67,
-        "auction_volume": 552399,
+        "auction_volume": 566127,
         "volume_ratio": null,
         "final_score": 78.8213,
         "strategies": [
@@ -8343,7 +8343,7 @@
         "prev_close": 22.31,
         "auction_price": 22.49,
         "change_pct": 0.81,
-        "auction_volume": 111833,
+        "auction_volume": 114073,
         "volume_ratio": null,
         "final_score": 78.5809,
         "strategies": [
@@ -8360,7 +8360,7 @@
         "prev_close": 5.68,
         "auction_price": 5.66,
         "change_pct": -0.35,
-        "auction_volume": 96318,
+        "auction_volume": 97230,
         "volume_ratio": null,
         "final_score": 77.9546,
         "strategies": [
@@ -8377,7 +8377,7 @@
         "prev_close": 35.88,
         "auction_price": 36.05,
         "change_pct": 0.47,
-        "auction_volume": 113816,
+        "auction_volume": 114288,
         "volume_ratio": null,
         "final_score": 77.1523,
         "strategies": [
@@ -8394,7 +8394,7 @@
         "prev_close": 18.88,
         "auction_price": 18.88,
         "change_pct": 0.0,
-        "auction_volume": 76268,
+        "auction_volume": 76897,
         "volume_ratio": null,
         "final_score": 76.1107,
         "strategies": [
@@ -8411,7 +8411,7 @@
         "prev_close": 44.46,
         "auction_price": 44.33,
         "change_pct": -0.29,
-        "auction_volume": 15481,
+        "auction_volume": 23155,
         "volume_ratio": null,
         "final_score": 75.158,
         "strategies": [
@@ -8428,7 +8428,7 @@
         "prev_close": 4.34,
         "auction_price": 4.34,
         "change_pct": 0.0,
-        "auction_volume": 58968,
+        "auction_volume": 59433,
         "volume_ratio": null,
         "final_score": 74.7963,
         "strategies": [
@@ -8445,7 +8445,7 @@
         "prev_close": 26.36,
         "auction_price": 26.25,
         "change_pct": -0.42,
-        "auction_volume": 37710,
+        "auction_volume": 38048,
         "volume_ratio": null,
         "final_score": 74.7795,
         "strategies": [
@@ -8463,7 +8463,7 @@
         "prev_close": 9.99,
         "auction_price": 10.04,
         "change_pct": 0.5,
-        "auction_volume": 63904,
+        "auction_volume": 64780,
         "volume_ratio": null,
         "final_score": 74.6312,
         "strategies": [
@@ -8480,7 +8480,7 @@
         "prev_close": 18.32,
         "auction_price": 18.46,
         "change_pct": 0.76,
-        "auction_volume": 70873,
+        "auction_volume": 68891,
         "volume_ratio": null,
         "final_score": 73.9271,
         "strategies": [
@@ -8497,7 +8497,7 @@
         "prev_close": 6.64,
         "auction_price": 6.63,
         "change_pct": -0.15,
-        "auction_volume": 82654,
+        "auction_volume": 84861,
         "volume_ratio": null,
         "final_score": 73.7096,
         "strategies": [
@@ -8531,7 +8531,7 @@
         "prev_close": 21.46,
         "auction_price": 21.4,
         "change_pct": -0.28,
-        "auction_volume": 25967,
+        "auction_volume": 26608,
         "volume_ratio": null,
         "final_score": 73.0653,
         "strategies": [
@@ -8565,7 +8565,7 @@
         "prev_close": 28.56,
         "auction_price": 28.0,
         "change_pct": -1.96,
-        "auction_volume": 366715,
+        "auction_volume": 367270,
         "volume_ratio": null,
         "final_score": 72.73,
         "strategies": [
@@ -8582,7 +8582,7 @@
         "prev_close": 4.05,
         "auction_price": 4.06,
         "change_pct": 0.25,
-        "auction_volume": 152114,
+        "auction_volume": 192703,
         "volume_ratio": null,
         "final_score": 72.3218,
         "strategies": [
@@ -8633,7 +8633,7 @@
         "prev_close": 35.92,
         "auction_price": 35.8,
         "change_pct": -0.33,
-        "auction_volume": 71809,
+        "auction_volume": 76741,
         "volume_ratio": null,
         "final_score": 71.7594,
         "strategies": [
@@ -8650,7 +8650,7 @@
         "prev_close": 17.83,
         "auction_price": 17.94,
         "change_pct": 0.62,
-        "auction_volume": 135480,
+        "auction_volume": 137470,
         "volume_ratio": null,
         "final_score": 71.5761,
         "strategies": [
@@ -8667,7 +8667,7 @@
         "prev_close": 39.96,
         "auction_price": 40.09,
         "change_pct": 0.33,
-        "auction_volume": 59134,
+        "auction_volume": 60307,
         "volume_ratio": null,
         "final_score": 71.3075,
         "strategies": [
@@ -8684,7 +8684,7 @@
         "prev_close": 14.07,
         "auction_price": 13.8,
         "change_pct": -1.92,
-        "auction_volume": 241311,
+        "auction_volume": 243324,
         "volume_ratio": null,
         "final_score": 71.2214,
         "strategies": [
@@ -8701,7 +8701,7 @@
         "prev_close": 25.66,
         "auction_price": 25.4,
         "change_pct": -1.01,
-        "auction_volume": 200024,
+        "auction_volume": 203590,
         "volume_ratio": null,
         "final_score": 70.7256,
         "strategies": [
@@ -8718,7 +8718,7 @@
         "prev_close": 10.18,
         "auction_price": 10.1,
         "change_pct": -0.79,
-        "auction_volume": 51740,
+        "auction_volume": 51679,
         "volume_ratio": null,
         "final_score": 70.6591,
         "strategies": [
@@ -8735,7 +8735,7 @@
         "prev_close": 56.69,
         "auction_price": 57.05,
         "change_pct": 0.64,
-        "auction_volume": 130696,
+        "auction_volume": 132246,
         "volume_ratio": null,
         "final_score": 70.3744,
         "strategies": [
@@ -8752,7 +8752,7 @@
         "prev_close": 140.3,
         "auction_price": 140.55,
         "change_pct": 0.18,
-        "auction_volume": 16357,
+        "auction_volume": 17008,
         "volume_ratio": null,
         "final_score": 70.3356,
         "strategies": [
@@ -8769,7 +8769,7 @@
         "prev_close": 15.76,
         "auction_price": 15.75,
         "change_pct": -0.06,
-        "auction_volume": 20296,
+        "auction_volume": 42375,
         "volume_ratio": null,
         "final_score": 68.9223,
         "strategies": [
@@ -8786,7 +8786,7 @@
         "prev_close": 25.63,
         "auction_price": 25.59,
         "change_pct": -0.16,
-        "auction_volume": 139925,
+        "auction_volume": 144822,
         "volume_ratio": null,
         "final_score": 68.8259,
         "strategies": [
@@ -8837,7 +8837,7 @@
         "prev_close": 18.68,
         "auction_price": 19.0,
         "change_pct": 1.71,
-        "auction_volume": 30909,
+        "auction_volume": 31933,
         "volume_ratio": null,
         "final_score": 67.6452,
         "strategies": [
@@ -8854,7 +8854,7 @@
         "prev_close": 14.3,
         "auction_price": 14.28,
         "change_pct": -0.14,
-        "auction_volume": 74135,
+        "auction_volume": 57760,
         "volume_ratio": null,
         "final_score": 67.4349,
         "strategies": [
@@ -8888,7 +8888,7 @@
         "prev_close": 22.65,
         "auction_price": 22.69,
         "change_pct": 0.18,
-        "auction_volume": 43492,
+        "auction_volume": 33386,
         "volume_ratio": null,
         "final_score": 66.1522,
         "strategies": [
@@ -8905,7 +8905,7 @@
         "prev_close": 81.8,
         "auction_price": 81.6,
         "change_pct": -0.24,
-        "auction_volume": 13173,
+        "auction_volume": 11371,
         "volume_ratio": null,
         "final_score": 66.1447,
         "strategies": [
@@ -8922,7 +8922,7 @@
         "prev_close": 16.13,
         "auction_price": 16.04,
         "change_pct": -0.56,
-        "auction_volume": 24701,
+        "auction_volume": 25044,
         "volume_ratio": null,
         "final_score": 65.8604,
         "strategies": [
@@ -8939,7 +8939,7 @@
         "prev_close": 32.15,
         "auction_price": 32.17,
         "change_pct": 0.06,
-        "auction_volume": 7473,
+        "auction_volume": 7998,
         "volume_ratio": null,
         "final_score": 65.7378,
         "strategies": [
@@ -8956,7 +8956,7 @@
         "prev_close": 9.05,
         "auction_price": 8.98,
         "change_pct": -0.77,
-        "auction_volume": 39662,
+        "auction_volume": 42764,
         "volume_ratio": null,
         "final_score": 65.7201,
         "strategies": [
@@ -8973,7 +8973,7 @@
         "prev_close": 16.13,
         "auction_price": 15.96,
         "change_pct": -1.05,
-        "auction_volume": 296740,
+        "auction_volume": 296327,
         "volume_ratio": null,
         "final_score": 65.285,
         "strategies": [
@@ -8990,7 +8990,7 @@
         "prev_close": 36.58,
         "auction_price": 36.59,
         "change_pct": 0.03,
-        "auction_volume": 35156,
+        "auction_volume": 34592,
         "volume_ratio": null,
         "final_score": 64.5466,
         "strategies": [
@@ -9007,7 +9007,7 @@
         "prev_close": 1.93,
         "auction_price": 1.93,
         "change_pct": 0.0,
-        "auction_volume": 565382,
+        "auction_volume": 441448,
         "volume_ratio": null,
         "final_score": 64.2081,
         "strategies": [
@@ -9024,7 +9024,7 @@
         "prev_close": 3.1,
         "auction_price": 3.08,
         "change_pct": -0.65,
-        "auction_volume": 128743,
+        "auction_volume": 126960,
         "volume_ratio": null,
         "final_score": 63.6576,
         "strategies": [
@@ -9041,7 +9041,7 @@
         "prev_close": 16.9,
         "auction_price": 16.74,
         "change_pct": -0.95,
-        "auction_volume": 24562,
+        "auction_volume": 25317,
         "volume_ratio": null,
         "final_score": 62.3787,
         "strategies": [
