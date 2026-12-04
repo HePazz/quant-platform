@@ -1,0 +1,1004 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T09:59:33+08:00",
+  "note": "结论按约 09:21 的集合竞价状态算出，不是 09:25 的最终开盘价；最后几分钟价格仍可能变动，下单前以实际开盘价为准，开盘价冲出阈值时仍按规则不追。若运行时间已过 09:30（开盘后补跑），则改用开盘价算涨幅、量比不显示，因为盘中累计量没法和 10 分钟竞价窗口比。",
+  "picks_trade_date": "2026-12-03",
+  "market_open": true,
+  "market_regime": {
+    "index_change_pct": -0.08,
+    "note": "上证指数开盘-0.08%。"
+  },
+  "picks": [
+    {
+      "code": "000338",
+      "name": "潍柴动力",
+      "industry": "汽车",
+      "prev_close": 19.42,
+      "auction_price": 19.53,
+      "change_pct": 0.57,
+      "auction_volume": 178600,
+      "volume_ratio": null,
+      "final_score": 87.6957,
+      "strategies": [
+        "blue_chip_income",
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 19.53 元（昨收 19.42 元），+0.57%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600366",
+      "name": "宁波韵升",
+      "industry": "金属非金属新材料",
+      "prev_close": 9.77,
+      "auction_price": 9.72,
+      "change_pct": -0.51,
+      "auction_volume": 74634,
+      "volume_ratio": null,
+      "final_score": 85.8347,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 9.72 元（昨收 9.77 元），-0.51%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "688169",
+      "name": "石头科技",
+      "industry": "机器人",
+      "prev_close": 149.29,
+      "auction_price": 148.1,
+      "change_pct": -0.8,
+      "auction_volume": 22214,
+      "volume_ratio": null,
+      "final_score": 84.5141,
+      "strategies": [
+        "momentum_quality",
+        "quality_value"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 148.1 元（昨收 149.29 元），-0.80%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600549",
+      "name": "厦门钨业",
+      "industry": "稀有金属",
+      "prev_close": 35.23,
+      "auction_price": 35.5,
+      "change_pct": 0.77,
+      "auction_volume": 102382,
+      "volume_ratio": null,
+      "final_score": 83.6239,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 35.5 元（昨收 35.23 元），+0.77%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601939",
+      "name": "建设银行",
+      "industry": "银行",
+      "prev_close": 12.11,
+      "auction_price": 12.07,
+      "change_pct": -0.33,
+      "auction_volume": 449969,
+      "volume_ratio": null,
+      "final_score": 83.5255,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 12.07 元（昨收 12.11 元），-0.33%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000001",
+      "name": "平安银行",
+      "industry": "银行",
+      "prev_close": 12.1,
+      "auction_price": 12.09,
+      "change_pct": -0.08,
+      "auction_volume": 413082,
+      "volume_ratio": null,
+      "final_score": 83.4225,
+      "strategies": [
+        "blue_chip_income"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 12.09 元（昨收 12.1 元），-0.08%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600741",
+      "name": "华域汽车",
+      "industry": "汽车",
+      "prev_close": 15.03,
+      "auction_price": 15.14,
+      "change_pct": 0.73,
+      "auction_volume": 36853,
+      "volume_ratio": null,
+      "final_score": 82.8793,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 15.14 元（昨收 15.03 元），+0.73%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000100",
+      "name": "TCL科技",
+      "industry": "电子元件",
+      "prev_close": 4.87,
+      "auction_price": 4.85,
+      "change_pct": -0.41,
+      "auction_volume": 602879,
+      "volume_ratio": null,
+      "final_score": 82.6572,
+      "strategies": [
+        "low_volatility_quality",
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 4.85 元（昨收 4.87 元），-0.41%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "603667",
+      "name": "五洲新春",
+      "industry": "通用设备",
+      "prev_close": 53.22,
+      "auction_price": 52.91,
+      "change_pct": -0.58,
+      "auction_volume": 94638,
+      "volume_ratio": null,
+      "final_score": 82.324,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 52.91 元（昨收 53.22 元），-0.58%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601997",
+      "name": "贵阳银行",
+      "industry": "银行",
+      "prev_close": 5.85,
+      "auction_price": 5.85,
+      "change_pct": 0.0,
+      "auction_volume": 103297,
+      "volume_ratio": null,
+      "final_score": 81.8609,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 5.85 元（昨收 5.85 元），+0.00%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601117",
+      "name": "中国化学",
+      "industry": "建筑施工",
+      "prev_close": 7.14,
+      "auction_price": 7.18,
+      "change_pct": 0.56,
+      "auction_volume": 106832,
+      "volume_ratio": null,
+      "final_score": 81.7483,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 7.18 元（昨收 7.14 元），+0.56%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002738",
+      "name": "中矿资源",
+      "industry": "稀有金属",
+      "prev_close": 33.5,
+      "auction_price": 33.3,
+      "change_pct": -0.6,
+      "auction_volume": 48464,
+      "volume_ratio": null,
+      "final_score": 80.455,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 33.3 元（昨收 33.5 元），-0.60%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002048",
+      "name": "宁波华翔",
+      "industry": "汽车",
+      "prev_close": 18.81,
+      "auction_price": 18.94,
+      "change_pct": 0.69,
+      "auction_volume": 144959,
+      "volume_ratio": null,
+      "final_score": 79.872,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 18.94 元（昨收 18.81 元），+0.69%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002432",
+      "name": "九安医疗",
+      "industry": "医疗器械",
+      "prev_close": 49.19,
+      "auction_price": 51.38,
+      "change_pct": 4.45,
+      "auction_volume": 198539,
+      "volume_ratio": null,
+      "final_score": 79.8122,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "谨慎，减半",
+      "reason": "开盘 51.38 元（昨收 49.19 元），+4.45%；量比未取到（开盘后补跑）。高开较多，减半参与。",
+      "error": ""
+    },
+    {
+      "code": "002011",
+      "name": "盾安环境",
+      "industry": "通用设备",
+      "prev_close": 12.3,
+      "auction_price": 12.41,
+      "change_pct": 0.89,
+      "auction_volume": 186665,
+      "volume_ratio": null,
+      "final_score": 79.6423,
+      "strategies": [
+        "quality_value"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 12.41 元（昨收 12.3 元），+0.89%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600487",
+      "name": "亨通光电",
+      "industry": "通信设备",
+      "prev_close": 42.6,
+      "auction_price": 43.31,
+      "change_pct": 1.67,
+      "auction_volume": 552399,
+      "volume_ratio": null,
+      "final_score": 78.8213,
+      "strategies": [
+        "oversold_reversal"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 43.31 元（昨收 42.6 元），+1.67%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000960",
+      "name": "锡业股份",
+      "industry": "基本金属",
+      "prev_close": 22.31,
+      "auction_price": 22.49,
+      "change_pct": 0.81,
+      "auction_volume": 111833,
+      "volume_ratio": null,
+      "final_score": 78.5809,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 22.49 元（昨收 22.31 元），+0.81%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000690",
+      "name": "宝新能源",
+      "industry": "电力",
+      "prev_close": 5.68,
+      "auction_price": 5.66,
+      "change_pct": -0.35,
+      "auction_volume": 96318,
+      "volume_ratio": null,
+      "final_score": 77.9546,
+      "strategies": [
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 5.66 元（昨收 5.68 元），-0.35%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002179",
+      "name": "中航光电",
+      "industry": "电子设备制造",
+      "prev_close": 35.88,
+      "auction_price": 36.05,
+      "change_pct": 0.47,
+      "auction_volume": 113816,
+      "volume_ratio": null,
+      "final_score": 77.1523,
+      "strategies": [
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 36.05 元（昨收 35.88 元），+0.47%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "industry": "合成纤维及树脂",
+      "prev_close": 18.88,
+      "auction_price": 18.88,
+      "change_pct": 0.0,
+      "auction_volume": 76268,
+      "volume_ratio": null,
+      "final_score": 76.1107,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 18.88 元（昨收 18.88 元），+0.00%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002422",
+      "name": "科伦药业",
+      "industry": "化学制药",
+      "prev_close": 44.46,
+      "auction_price": 44.33,
+      "change_pct": -0.29,
+      "auction_volume": 15481,
+      "volume_ratio": null,
+      "final_score": 75.158,
+      "strategies": [
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 44.33 元（昨收 44.46 元），-0.29%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600968",
+      "name": "海油发展",
+      "industry": "石油天然气",
+      "prev_close": 4.34,
+      "auction_price": 4.34,
+      "change_pct": 0.0,
+      "auction_volume": 58968,
+      "volume_ratio": null,
+      "final_score": 74.7963,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 4.34 元（昨收 4.34 元），+0.00%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000400",
+      "name": "许继电气",
+      "industry": "输变电设备",
+      "prev_close": 26.36,
+      "auction_price": 26.25,
+      "change_pct": -0.42,
+      "auction_volume": 37710,
+      "volume_ratio": null,
+      "final_score": 74.7795,
+      "strategies": [
+        "quality_value",
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 26.25 元（昨收 26.36 元），-0.42%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601577",
+      "name": "长沙银行",
+      "industry": "银行",
+      "prev_close": 9.99,
+      "auction_price": 10.04,
+      "change_pct": 0.5,
+      "auction_volume": 63904,
+      "volume_ratio": null,
+      "final_score": 74.6312,
+      "strategies": [
+        "dual_low"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 10.04 元（昨收 9.99 元），+0.50%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600089",
+      "name": "特变电工",
+      "industry": "输变电设备",
+      "prev_close": 18.32,
+      "auction_price": 18.46,
+      "change_pct": 0.76,
+      "auction_volume": 70873,
+      "volume_ratio": null,
+      "final_score": 73.9271,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 18.46 元（昨收 18.32 元），+0.76%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600398",
+      "name": "海澜之家",
+      "industry": "服装家纺",
+      "prev_close": 6.64,
+      "auction_price": 6.63,
+      "change_pct": -0.15,
+      "auction_volume": 82654,
+      "volume_ratio": null,
+      "final_score": 73.7096,
+      "strategies": [
+        "quality_value"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 6.63 元（昨收 6.64 元），-0.15%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601156",
+      "name": "东航物流",
+      "industry": "航空机场",
+      "prev_close": 19.6,
+      "auction_price": 19.6,
+      "change_pct": 0.0,
+      "auction_volume": 4517,
+      "volume_ratio": null,
+      "final_score": 73.2302,
+      "strategies": [
+        "quality_value"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 19.6 元（昨收 19.6 元），+0.00%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600754",
+      "name": "锦江酒店",
+      "industry": "休闲服务",
+      "prev_close": 21.46,
+      "auction_price": 21.4,
+      "change_pct": -0.28,
+      "auction_volume": 25967,
+      "volume_ratio": null,
+      "final_score": 73.0653,
+      "strategies": [
+        "quality_value"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 21.4 元（昨收 21.46 元），-0.28%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "688388",
+      "name": "嘉元科技",
+      "industry": "金属非金属新材料",
+      "prev_close": 20.01,
+      "auction_price": 20.16,
+      "change_pct": 0.75,
+      "auction_volume": 33225,
+      "volume_ratio": null,
+      "final_score": 72.8084,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 20.16 元（昨收 20.01 元），+0.75%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600895",
+      "name": "张江高科",
+      "industry": "房地产开发",
+      "prev_close": 28.56,
+      "auction_price": 28.0,
+      "change_pct": -1.96,
+      "auction_volume": 366715,
+      "volume_ratio": null,
+      "final_score": 72.73,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 28.0 元（昨收 28.56 元），-1.96%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600930",
+      "name": "华电新能",
+      "industry": "电力",
+      "prev_close": 4.05,
+      "auction_price": 4.06,
+      "change_pct": 0.25,
+      "auction_volume": 152114,
+      "volume_ratio": null,
+      "final_score": 72.3218,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 4.06 元（昨收 4.05 元），+0.25%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "920015",
+      "name": "锦华新材",
+      "industry": "化学制品",
+      "prev_close": null,
+      "auction_price": null,
+      "change_pct": null,
+      "auction_volume": null,
+      "volume_ratio": null,
+      "final_score": 72.2357,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "",
+      "reason": "竞价行情未取到（行情无返回（可能停牌或代码有误）），无法复核。",
+      "error": "行情无返回（可能停牌或代码有误）"
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "industry": "计算机软件",
+      "prev_close": 8.6,
+      "auction_price": 8.98,
+      "change_pct": 4.42,
+      "auction_volume": 1233125,
+      "volume_ratio": null,
+      "final_score": 72.0404,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "谨慎，减半",
+      "reason": "开盘 8.98 元（昨收 8.6 元），+4.42%；量比未取到（开盘后补跑）。高开较多，减半参与。",
+      "error": ""
+    },
+    {
+      "code": "300438",
+      "name": "鹏辉能源",
+      "industry": "电源设备",
+      "prev_close": 35.92,
+      "auction_price": 35.8,
+      "change_pct": -0.33,
+      "auction_volume": 71809,
+      "volume_ratio": null,
+      "final_score": 71.7594,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 35.8 元（昨收 35.92 元），-0.33%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "601919",
+      "name": "中远海控",
+      "industry": "港口航运",
+      "prev_close": 17.83,
+      "auction_price": 17.94,
+      "change_pct": 0.62,
+      "auction_volume": 135480,
+      "volume_ratio": null,
+      "final_score": 71.5761,
+      "strategies": [
+        "blue_chip_income"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 17.94 元（昨收 17.83 元），+0.62%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000651",
+      "name": "格力电器",
+      "industry": "白色家电",
+      "prev_close": 39.96,
+      "auction_price": 40.09,
+      "change_pct": 0.33,
+      "auction_volume": 59134,
+      "volume_ratio": null,
+      "final_score": 71.3075,
+      "strategies": [
+        "blue_chip_income"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 40.09 元（昨收 39.96 元），+0.33%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "300773",
+      "name": "拉卡拉",
+      "industry": "互联网金融",
+      "prev_close": 14.07,
+      "auction_price": 13.8,
+      "change_pct": -1.92,
+      "auction_volume": 241311,
+      "volume_ratio": null,
+      "final_score": 71.2214,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 13.8 元（昨收 14.07 元），-1.92%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002709",
+      "name": "天赐材料",
+      "industry": "金属非金属新材料",
+      "prev_close": 25.66,
+      "auction_price": 25.4,
+      "change_pct": -1.01,
+      "auction_volume": 200024,
+      "volume_ratio": null,
+      "final_score": 70.7256,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 25.4 元（昨收 25.66 元），-1.01%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "300041",
+      "name": "回天新材",
+      "industry": "化学制品",
+      "prev_close": 10.18,
+      "auction_price": 10.1,
+      "change_pct": -0.79,
+      "auction_volume": 51740,
+      "volume_ratio": null,
+      "final_score": 70.6591,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 10.1 元（昨收 10.18 元），-0.79%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002008",
+      "name": "大族激光",
+      "industry": "电子设备制造",
+      "prev_close": 56.69,
+      "auction_price": 57.05,
+      "change_pct": 0.64,
+      "auction_volume": 130696,
+      "volume_ratio": null,
+      "final_score": 70.3744,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 57.05 元（昨收 56.69 元），+0.64%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600809",
+      "name": "山西汾酒",
+      "industry": "饮料",
+      "prev_close": 140.3,
+      "auction_price": 140.55,
+      "change_pct": 0.18,
+      "auction_volume": 16357,
+      "volume_ratio": null,
+      "final_score": 70.3356,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 140.55 元（昨收 140.3 元），+0.18%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "300012",
+      "name": "华测检测",
+      "industry": "专业服务",
+      "prev_close": 15.76,
+      "auction_price": 15.75,
+      "change_pct": -0.06,
+      "auction_volume": 20296,
+      "volume_ratio": null,
+      "final_score": 68.9223,
+      "strategies": [
+        "shrink_pullback"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 15.75 元（昨收 15.76 元），-0.06%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "688548",
+      "name": "广钢气体",
+      "industry": "化学制品",
+      "prev_close": 25.63,
+      "auction_price": 25.59,
+      "change_pct": -0.16,
+      "auction_volume": 139925,
+      "volume_ratio": null,
+      "final_score": 68.8259,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 25.59 元（昨收 25.63 元），-0.16%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600160",
+      "name": "巨化股份",
+      "industry": "化学原料",
+      "prev_close": 26.0,
+      "auction_price": 25.8,
+      "change_pct": -0.77,
+      "auction_volume": 176598,
+      "volume_ratio": null,
+      "final_score": 68.085,
+      "strategies": [
+        "capital_heat"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 25.8 元（昨收 26.0 元），-0.77%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "688308",
+      "name": "欧科亿",
+      "industry": "金属制品",
+      "prev_close": 49.39,
+      "auction_price": 50.0,
+      "change_pct": 1.24,
+      "auction_volume": 27017,
+      "volume_ratio": null,
+      "final_score": 67.692,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 50.0 元（昨收 49.39 元），+1.24%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600233",
+      "name": "圆通速递",
+      "industry": "物流",
+      "prev_close": 18.68,
+      "auction_price": 19.0,
+      "change_pct": 1.71,
+      "auction_volume": 30909,
+      "volume_ratio": null,
+      "final_score": 67.6452,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 19.0 元（昨收 18.68 元），+1.71%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "002130",
+      "name": "沃尔核材",
+      "industry": "电子器件",
+      "prev_close": 14.3,
+      "auction_price": 14.28,
+      "change_pct": -0.14,
+      "auction_volume": 74135,
+      "volume_ratio": null,
+      "final_score": 67.4349,
+      "strategies": [
+        "balanced_alpha"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 14.28 元（昨收 14.3 元），-0.14%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600309",
+      "name": "万华化学",
+      "industry": "化学原料",
+      "prev_close": 68.96,
+      "auction_price": 69.0,
+      "change_pct": 0.06,
+      "auction_volume": 88144,
+      "volume_ratio": null,
+      "final_score": 66.5608,
+      "strategies": [
+        "blue_chip_income"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 69.0 元（昨收 68.96 元），+0.06%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600312",
+      "name": "平高电气",
+      "industry": "输变电设备",
+      "prev_close": 22.65,
+      "auction_price": 22.69,
+      "change_pct": 0.18,
+      "auction_volume": 43492,
+      "volume_ratio": null,
+      "final_score": 66.1522,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 22.69 元（昨收 22.65 元），+0.18%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "301261",
+      "name": "恒工精密",
+      "industry": "通用设备",
+      "prev_close": 81.8,
+      "auction_price": 81.6,
+      "change_pct": -0.24,
+      "auction_volume": 13173,
+      "volume_ratio": null,
+      "final_score": 66.1447,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 81.6 元（昨收 81.8 元），-0.24%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "605507",
+      "name": "国邦医药",
+      "industry": "化学制药",
+      "prev_close": 16.13,
+      "auction_price": 16.04,
+      "change_pct": -0.56,
+      "auction_volume": 24701,
+      "volume_ratio": null,
+      "final_score": 65.8604,
+      "strategies": [
+        "volume_breakout"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 16.04 元（昨收 16.13 元），-0.56%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600323",
+      "name": "瀚蓝环境",
+      "industry": "环保",
+      "prev_close": 32.15,
+      "auction_price": 32.17,
+      "change_pct": 0.06,
+      "auction_volume": 7473,
+      "volume_ratio": null,
+      "final_score": 65.7378,
+      "strategies": [
+        "low_volatility_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 32.17 元（昨收 32.15 元），+0.06%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600826",
+      "name": "兰生股份",
+      "industry": "专业服务",
+      "prev_close": 9.05,
+      "auction_price": 8.98,
+      "change_pct": -0.77,
+      "auction_volume": 39662,
+      "volume_ratio": null,
+      "final_score": 65.7201,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 8.98 元（昨收 9.05 元），-0.77%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600619",
+      "name": "海立股份",
+      "industry": "白色家电",
+      "prev_close": 16.13,
+      "auction_price": 15.96,
+      "change_pct": -1.05,
+      "auction_volume": 296740,
+      "volume_ratio": null,
+      "final_score": 65.285,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 15.96 元（昨收 16.13 元），-1.05%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "000733",
+      "name": "振华科技",
+      "industry": "电子元件",
+      "prev_close": 36.58,
+      "auction_price": 36.59,
+      "change_pct": 0.03,
+      "auction_volume": 35156,
+      "volume_ratio": null,
+      "final_score": 64.5466,
+      "strategies": [
+        "volume_breakout"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 36.59 元（昨收 36.58 元），+0.03%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600010",
+      "name": "包钢股份",
+      "industry": "钢铁",
+      "prev_close": 1.93,
+      "auction_price": 1.93,
+      "change_pct": 0.0,
+      "auction_volume": 565382,
+      "volume_ratio": null,
+      "final_score": 64.2081,
+      "strategies": [
+        "volume_breakout"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 1.93 元（昨收 1.93 元），+0.00%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "600300",
+      "name": "维维股份",
+      "industry": "饮料",
+      "prev_close": 3.1,
+      "auction_price": 3.08,
+      "change_pct": -0.65,
+      "auction_volume": 128743,
+      "volume_ratio": null,
+      "final_score": 63.6576,
+      "strategies": [
+        "volume_breakout"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 3.08 元（昨收 3.1 元），-0.65%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    },
+    {
+      "code": "300893",
+      "name": "松原安全",
+      "industry": "汽车",
+      "prev_close": 16.9,
+      "auction_price": 16.74,
+      "change_pct": -0.95,
+      "auction_volume": 24562,
+      "volume_ratio": null,
+      "final_score": 62.3787,
+      "strategies": [
+        "momentum_quality"
+      ],
+      "verdict": "值得入",
+      "reason": "开盘 16.74 元（昨收 16.9 元），-0.95%；量比未取到（开盘后补跑）。在买入区间内。",
+      "error": ""
+    }
+  ],
+  "summary": "昨日 58 只选股（交易日 2026-12-03）；55 只值得入；2 只谨慎减半；1 只行情未取到。"
+}
