@@ -258,33 +258,6 @@ def fetch_auction_volumes(codes: list[str]) -> dict[str, int]:
         len(merged),
     )
     return merged
-    """东财历史 K 线取最近 5 个完整交易日的均量（手）。失败返回 None。
-    东财 K 线 f56 成交量单位已是手（与新浪的股不同），不用除 100。"""
-    today = today_cst()
-    beg = (date_cls.fromisoformat(today) - timedelta(days=21)).strftime("%Y%m%d")
-    end = today.replace("-", "")
-    try:
-        req = urllib.request.Request(
-            EASTMONEY_KLINE_URL.format(
-                secid=_eastmoney_secid(code), beg=beg, end=end
-            ),
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=EM_KLINE_TIMEOUT) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
-    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
-        log.warning("拉取 %s 东财 K 线失败：%s", code, exc)
-        return None
-    klines = (payload.get("data") or {}).get("klines") or []
-    vols = []
-    for line in klines[-5:]:
-        try:
-            vols.append(float(line.split(",")[5]))
-        except (IndexError, TypeError, ValueError):
-            continue
-    if not vols:
-        return None
-    return sum(vols) / len(vols)
 
 
 def _parse_quote_line(line: str) -> dict | None:
@@ -382,6 +355,40 @@ def fetch_quotes(codes: list[str]) -> dict[str, dict]:
     return quotes
 
 
+def _eastmoney_avg5_volume(code: str) -> float | None:
+    """东财历史 K 线取最近 5 根的均量（手）。失败返回 None，不抛异常。
+    东财 K 线 f56 成交量单位已是手（与新浪的股不同），不用除 100。
+    注意：2026-12-04 之前这个函数体曾以孤儿代码的形式落在
+    fetch_auction_volumes 的 return 之后、没有任何 def——调用处
+    fetch_avg5_volume_hands 走到兜底分支就报 NameError，整批崩掉。
+    2026-12-04 起恢复为正常函数定义。"""
+    today = today_cst()
+    beg = (date_cls.fromisoformat(today) - timedelta(days=21)).strftime("%Y%m%d")
+    end = today.replace("-", "")
+    try:
+        req = urllib.request.Request(
+            EASTMONEY_KLINE_URL.format(
+                secid=_eastmoney_secid(code), beg=beg, end=end
+            ),
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=EM_KLINE_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
+        log.warning("拉取 %s 东财 K 线失败：%s", code, exc)
+        return None
+    klines = (payload.get("data") or {}).get("klines") or []
+    vols = []
+    for line in klines[-5:]:
+        try:
+            vols.append(float(line.split(",")[5]))
+        except (IndexError, TypeError, ValueError):
+            continue
+    if not vols:
+        return None
+    return sum(vols) / len(vols)
+
+
 def fetch_avg5_volume_hands(code: str) -> float | None:
     """新浪日 K 取最近 5 个完整交易日的均量（手）。失败返回 None。
     新浪先重试一次（SSL 握手超时多为瞬时网络抖动）；仍失败则用东财
@@ -413,11 +420,22 @@ def fetch_avg5_volume_hands(code: str) -> float | None:
     return _eastmoney_avg5_volume(code)
 
 
+def _safe_avg5_volume_hands(code: str) -> tuple[str, float | None]:
+    """单只 5 日均量取数（带异常隔离）：任何异常只记这只为 None，
+    绝不能拖垮整批。2026-12-04 的教训：pool.map 会把第一个异常
+    抛出来杀掉全批，58 只全没出。"""
+    try:
+        return code, fetch_avg5_volume_hands(code)
+    except Exception as exc:  # noqa: BLE001 - 单只失败必须就地消化
+        log.warning("取 %s 5 日均量失败（已隔离，不影响其他只）：%s", code, exc)
+        return code, None
+
+
 def fetch_avg5_volumes(codes: list[str]) -> dict[str, float | None]:
-    """并行拉多只的 5 日均量。"""
+    """并行拉多只的 5 日均量。单只失败只记这只为 None，不拖垮整批。"""
     with ThreadPoolExecutor(max_workers=KLINE_WORKERS) as pool:
-        results = list(pool.map(fetch_avg5_volume_hands, codes))
-    return dict(zip(codes, results))
+        results = list(pool.map(_safe_avg5_volume_hands, codes))
+    return dict(results)
 
 
 def latest_picks_summary(data_dir: Path) -> tuple[str | None, dict | None]:
