@@ -26,6 +26,12 @@ auction/<日期>.json，给量比为空的行补上撮合量与量比，再由 w
 约定：
   - 早于 09:25 跑（当天）→ 直接退出，不写文件（量还没撮合出来）；
   - 当天没有复核文件 / 休市 / 全部已有量比 → 退出 0，不写文件；
+    其中没有复核文件时 main() 以退出码 1 结束，让工作流明确失败，
+    不再静默 success（2026-12-04：无文件空跑 success，还调 merge
+    把 latest.json 的 auction 写成 null）；
+  - 竞价记录 generated_at 已过 09:30（开盘后补跑的记录）→ 拒绝补量，
+    那个时间点的成交量字段已是盘中累计量，不是撮合量，算出的量比是错的；
+    只给 09:21–09:30 之间生成的记录补量；
   - 某只量取不到 → 该只保持未取到，不拿 0 算量比，不影响其他只；
   - generated_at 保持 09:21 原值不动（前端按它判断记录新鲜度）；
   - 量取数失败重试 2 次（间隔 20 秒），09:25 刚撮合完个别源可能慢一拍。
@@ -36,6 +42,7 @@ auction/<日期>.json，给量比为空的行补上撮合量与量比，再由 w
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import time
 from pathlib import Path
@@ -48,8 +55,16 @@ from common import load_json, now_cst_hhmm, now_cst_iso, repo_root, save_json, s
 log = setup_logging("auction_fill_volume")
 
 FILL_EARLIEST_HHMM = "09:25"  # 撮合时刻；早于它量还没出来
+FILL_LATEST_HHMM = "09:30"  # 最晚只给 09:30 前生成的记录补量；之后是开盘后补跑
 VOLUME_RETRIES = 3  # 取量总共试几次（含第一次）
 VOLUME_RETRY_SLEEP_S = 20
+
+
+def _record_generated_hhmm(record: dict) -> str | None:
+    """取竞价记录 generated_at 的 HH:MM（取不到返回 None，不拦）。"""
+    gen = str(record.get("generated_at") or "")
+    m = re.match(r"^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})", gen)
+    return f"{m.group(1)}:{m.group(2)}" if m else None
 
 
 def too_early(date: str, now_hhmm: str, today: str) -> bool:
@@ -84,6 +99,16 @@ def fill(
     if record.get("market_open") is not True:
         log.info("当日 market_open 不是 True（休市或行情失败），不补量")
         return {"filled": 0, "targets": 0, "wrote": False, "reason": "not-open"}
+    gen_hhmm = _record_generated_hhmm(record)
+    if gen_hhmm is not None and gen_hhmm > FILL_LATEST_HHMM:
+        # 开盘后补跑的记录：成交量字段已是盘中累计量，不是 09:25 的撮合量，
+        # 用它算量比是错的（2026-12-04 的教训：今天只补跑 09:21 出结论，
+        # 不重跑补量）。只允许给 09:21–09:30 之间生成的记录补量。
+        log.warning(
+            "竞价记录生成于 %s（已过 09:30，开盘后补跑），拒绝补量",
+            gen_hhmm,
+        )
+        return {"filled": 0, "targets": 0, "wrote": False, "reason": "record-too-late"}
     picks = record.get("picks") or []
     targets = [
         p
@@ -192,6 +217,12 @@ def main() -> None:
 
     result = fill(data_dir, date, dry_run=args.dry_run)
     log.info("补量结果：%s", result)
+    if result.get("reason") == "no-auction-file":
+        # 没有竞价复核文件就是上游出问题了（09:21 复核没跑出来），
+        # 必须让工作流明确失败，不能静默 success 再去调 merge——
+        # 2026-12-04 就是这样把 latest.json 的 auction 写成 null。
+        log.error("没有竞价复核文件，补量无法进行，工作流失败退出")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

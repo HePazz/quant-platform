@@ -51,6 +51,9 @@ jobs:
 
       - name: 撮合后补量（09:21 复核记录补量比）
         # 脚本只用标准库，直接用 runner 自带的 python3，不装 setup-python，省时间
+        # 注意：当天没有竞价复核文件时脚本以退出码 1 结束（2026-12-04 的教训），
+        # 这一步失败会让整个 job 失败、后面的合并与提交都不跑——就是要这样，
+        # 别在这里加 || true 兜底，也别改成 continue-on-error。
         run: python3 scripts/auction_fill_volume.py --date "${{ steps.date.outputs.date }}"
 
       - name: 合并前端数据

@@ -26,7 +26,7 @@ latest.json 的 schema（schema_version=1）：
     "watchlist": ["002242", ...],  # 当日分析用的自选股（由分析 job 写入）
     "watchlist_names": {"002242": "九阳股份", ...},  # 自选股中文名（研报/选股/行情配出来）
     "intraday": {...},             # 14:30 尾盘检查（没有就是 null）
-    "auction": {...},              # 09:21 竞价复核（没有就是 null）
+    "auction": {...},              # 09:21 竞价复核（当天没有文件时保留昨日值，不写 null）
     "picks": {                     # AlphaSift DailyReport 的精简版
       "trade_date": ..., "stale": bool, "ai_brief": "...",
       "market_regime": {...}, "announcement_risks": [...],
@@ -492,11 +492,18 @@ def merge(data_dir: Path, trade_date: str) -> tuple[dict, bool]:
                 latest["reports_date"] = _m.group(1)
                 break
 
-    # --- 尾盘检查 / 竞价复核（当日有才并入，没有就是 null）---
+    # --- 尾盘检查 / 竞价复核（当日有才并入）---
     intra = load_json(data_dir / "intraday" / f"{trade_date}.json")
     latest["intraday"] = intra if isinstance(intra, dict) else None
     auction = load_json(data_dir / "auction" / f"{trade_date}.json")
-    latest["auction"] = auction if isinstance(auction, dict) else None
+    if isinstance(auction, dict):
+        latest["auction"] = auction
+    else:
+        # 当天无竞价文件时保留昨日值，不要写 null——否则连昨天的展示
+        # 也一起清掉（2026-12-04：09:21 复核崩了没出文件，补量空跑
+        # 调 merge 后 latest.json 的 auction 被写成 null）。和上面选股/
+        # 研报缺失时保留旧值的做法一致。
+        log.info("当日无竞价复核文件（%s），保留旧值", data_dir / "auction" / f"{trade_date}.json")
 
     # --- 自选股中文名 ---
     # watchlist 是代码数组（上面由 dsa.watchlist 写入，或保留旧值）；
