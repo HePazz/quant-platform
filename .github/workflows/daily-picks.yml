@@ -53,24 +53,38 @@ env:
   ALPHASIFT_SHA: '6b779f23797773d28b6a960d853f81bf8451eecd' # 见 config/upstream.json
 
 jobs:
+  # 防误跑关卡单独成 job：跳过时只跳过 picks job，整趟 run 结论仍是成功，
+  # 不发失败邮件（2026-12-05 W-Tao 决定：关卡跳过改正常退出）。
+  # 注意：不能只把下面那步的 exit 1 改成 exit 0——同 job 的后续步骤会继续跑，
+  # 筛选就白跑了。job 级 if 才能整 job 跳过。
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - name: 收盘前不跑筛选（防误跑）
+        id: guard
+        # 北京时间 15:00 收盘前跑筛选会拿到不完整/过期的数据包（2026-12-01
+        # 中午两次运行全失败还照常提交了只改时间戳的提交）。收盘前正常跳过，
+        # 不跑筛选、不合并、不提交；日志里写明是跳过不是故障。
+        # 手动 dispatch 勾 force_run 可绕过。
+        run: |
+          HOUR=$(TZ=Asia/Shanghai date +%H)
+          if [ "$HOUR" -lt 15 ] && [ "${{ inputs.force_run }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::未到 15:00 收盘，跳过本次选股（手动跑请勾 force_run）"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   picks:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - name: 检出本仓库
         uses: actions/checkout@v4
-
-      - name: 收盘前不跑筛选（防误跑）
-        # 北京时间 15:00 收盘前跑筛选会拿到不完整/过期的数据包（2026-12-01
-        # 中午两次运行全失败还照常提交了只改时间戳的提交）。收盘前直接失败
-        # 退出，不跑筛选、不合并、不提交，红灯上的信息会写明是跳过不是故障。
-        # 手动 dispatch 勾 force_run 可绕过。
-        run: |
-          HOUR=$(TZ=Asia/Shanghai date +%H)
-          if [ "$HOUR" -lt 15 ] && [ "${{ inputs.force_run }}" != "true" ]; then
-            echo "::error::未到 15:00 收盘，跳过本次选股（手动跑请勾 force_run）"
-            exit 1
-          fi
 
       - name: 检出上游 AlphaSift（pin 的 SHA，不 Fork）
         uses: actions/checkout@v4
