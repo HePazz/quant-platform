@@ -43,13 +43,16 @@
   - 行情取不到 → 该只记一条 error，不影响其他只；
   - 休市日（行情拿到了，但时间戳不是今天）→ 写空结果，退出 0；
   - 早于 09:15 的运行（集合竞价还没开始）→ 不写文件直接退出，避免误判休市；
+  - 当天已有 market_open=True 的好记录 → 不覆盖直接退出（2026-12-07
+    17:52 GitHub 定时晚到重跑覆盖了 09:26 补好的 50/50 量比）；market_open
+    为 null 的记录可以被后面的重跑覆盖；--force 可绕过（手动恢复重跑用）；
   - 整批行情拉不到（网络问题）→ 写带 error 的结果，market_open 为 null，
     不报「休市」，退出 0；
   - 选股的交易日一定写进输出（picks_trade_date），不拿过期数据冒充当天的；
     如果选股比今天早 3 天以上，小结里会提醒一句。
 
 用法：
-  python3 scripts/auction_check.py [--date YYYY-MM-DD] [--data-dir docs/data]
+  python3 scripts/auction_check.py [--date YYYY-MM-DD] [--data-dir docs/data] [--force]
 """
 from __future__ import annotations
 
@@ -790,6 +793,11 @@ def main() -> None:
     parser.add_argument(
         "--data-dir", default="", help="数据目录，默认 docs/data"
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="强制重跑：绕过已有好记录不覆盖的关卡（手动恢复重跑用）",
+    )
     args = parser.parse_args()
 
     date = args.date or today_cst()
@@ -802,6 +810,20 @@ def main() -> None:
     if date == today_cst() and now_cst_hhmm() < "09:15":
         log.info("未到 09:15 集合竞价时间，不写竞价复核，等正常运行")
         return
+
+    # 已有好记录时不覆盖：09:21 的记录是权威的，09:26 补量已经把量比和
+    # filled_at 写进去了；GitHub 自带定时晚到的重跑只会重算一遍结论，还会把
+    # 补好的量比全清掉（2026-12-07 17:52 晚到重跑覆盖了 09:26 补量
+    # commit 6e81e51 的 50/50 量比，commit 35fb3b8）。只拦当天的复核，
+    # --date 指定过去日期的补跑不受影响；--force 可绕过。
+    # 只有 market_open=True 的记录才拦：09:21 那趟行情拉不到（market_open
+    # 为 null）时，后面的重跑可以补一张好记录。
+    if date == today_cst() and not args.force:
+        out_path = data_dir / "auction" / f"{date}.json"
+        existing = load_json(out_path)
+        if isinstance(existing, dict) and existing.get("market_open") is True:
+            log.info("今日已有竞价复核好记录（market_open=True），不覆盖，保留 09:26 补量结果")
+            return
 
     result = check(data_dir, date)
     out_path = data_dir / "auction" / f"{date}.json"
