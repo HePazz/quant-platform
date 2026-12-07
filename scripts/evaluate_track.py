@@ -6,7 +6,9 @@ AlphaSift 自己的 evaluate 步骤（scripts/track_record.py evaluate）
 track/site/summary.json 的 track_comparison / integrity 里。
 本脚本不重新发明口径，只做两件事：
   1. 把各日期的 summary.json 读出来，汇总成前端要的 track_record 段落；
-  2. 顺带从 runs/*.json 里统计各策略的胜率和盈亏比，供 position.py 用。
+  2. 顺带从 docs/data/evaluation.json 里统计各策略的胜率和盈亏比，
+     供 position.py 用（2026-12-07 修正：之前从 runs/*.json 里找
+     t*_return，但上游 evaluate 从不把收益写回 run 文件，样本永远是 0）。
 
 如果某天还没有验收数据（刚跑、还没到 T+5），那天就记“待验收”，
 不把没到期的写成 0。
@@ -20,50 +22,57 @@ import argparse
 from pathlib import Path
 
 from common import load_json, repo_root, save_json, setup_logging, today_cst
+from evaluation_data import HORIZONS, load_evaluated_returns
 
 log = setup_logging("evaluate_track")
 
-RETURN_FIELDS = ("t5_return", "t10_return", "t20_return")
 
+def _strategy_stats(data_dir: Path) -> dict:
+    """从 evaluation.json 统计各策略的胜率/盈亏比（有已实现收益的才算）。
 
-def _strategy_stats(picks_root: Path) -> dict:
-    """从 runs 里统计各策略的胜率/盈亏比（有已实现收益的才算）。"""
-    by_strategy: dict[str, dict[str, list[float]]] = {}
-    if picks_root.is_dir():
-        for run_file in sorted(picks_root.glob("*/runs/*.json")):
-            data = load_json(run_file)
-            if not isinstance(data, dict):
-                continue
-            name = str(data.get("strategy", ""))
-            bucket = by_strategy.setdefault(name, {"wins": [], "losses": []})
-            for pick in data.get("picks") or []:
-                if not isinstance(pick, dict):
-                    continue
-                ret = None
-                for key in ("t10_return", "t5_return", "t20_return"):
-                    value = pick.get(key)
-                    if isinstance(value, (int, float)):
-                        ret = float(value)
-                        break
-                if ret is None:
-                    continue
-                (bucket["wins"] if ret > 0 else bucket["losses"]).append(ret)
-    stats: dict[str, dict] = {}
-    for name, bucket in by_strategy.items():
+    数据源（2026-12-07 修正）：上游 evaluate 的收益只写
+    docs/data/evaluation.json，不写回 run 文件；之前直接读 runs/*.json
+    里找 t*_return，样本永远是 0（结构性问题，与时间无关）。
+    按持有期分开统计（2026-12-02 backtest 修混池时这里漏了，之前是
+    t10→t5→t20 取第一个有的值混算）。顶层 win_rate / payoff_ratio 取
+    T+5 档（样本最早到、数量最多），供 position.py 的半凯利先验用；
+    各档明细在 horizons 里，position.py 不用改。
+    """
+    rows = load_evaluated_returns(data_dir)
+    by_key: dict[tuple[str, str], dict[str, list[float]]] = {}
+    for r in rows:
+        bucket = by_key.setdefault((r["strategy"], r["horizon"]), {"wins": [], "losses": []})
+        (bucket["wins"] if r["return_pct"] > 0 else bucket["losses"]).append(r["return_pct"])
+
+    def _one(bucket: dict[str, list[float]]) -> dict | None:
         wins, losses = bucket["wins"], bucket["losses"]
         total = len(wins) + len(losses)
         if total == 0:
-            continue
+            return None
         win_rate = len(wins) / total
         avg_win = sum(wins) / len(wins) if wins else 0.0
         avg_loss = abs(sum(losses) / len(losses)) if losses else 0.0
         payoff = (avg_win / avg_loss) if avg_loss > 0 else None
-        stats[name] = {
+        return {
             "observations": total,
             "win_rate": round(win_rate, 3),
             "avg_win_pct": round(avg_win, 2),
             "avg_loss_pct": round(avg_loss, 2),
             "payoff_ratio": round(payoff, 2) if payoff is not None else None,
+        }
+
+    per_horizon: dict[str, dict[str, dict]] = {}
+    for (name, horizon), bucket in sorted(by_key.items()):
+        stat = _one(bucket)
+        if stat is not None:
+            per_horizon.setdefault(name, {})[horizon] = stat
+    stats: dict[str, dict] = {}
+    for name, horizons in per_horizon.items():
+        primary = horizons.get("t5") or horizons.get("t10") or horizons.get("t20")
+        stats[name] = {
+            **primary,
+            "horizon": "t5" if "t5" in horizons else ("t10" if "t10" in horizons else "t20"),
+            "horizons": horizons,
         }
     return stats
 
@@ -91,10 +100,11 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         "trade_date": trade_date,
         "days": len(history),
         "history": history,
-        "strategy_stats": _strategy_stats(picks_root),
+        "strategy_stats": _strategy_stats(data_dir),
         "note": (
             "T+5/T+10/T+20 按 AlphaSift 口径（next_open 入场，扣除一字涨停）验收；"
             "没到期的记待验收。刚搭起来时历史为空，属正常。"
+            "收益源：docs/data/evaluation.json（上游 evaluate 的出口）。"
             if history
             else "还没有任何一天的验收数据：等选股 job 跑过、且到 T+5 后才有数字。"
         ),

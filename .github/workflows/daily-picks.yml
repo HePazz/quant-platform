@@ -210,6 +210,11 @@ jobs:
           [ -f track/site/report.json ] && cp track/site/report.json "$DEST/report.json"
           [ -f track/site/summary.json ] && cp track/site/summary.json "$DEST/summary.json"
           [ -f track/site/daily_report.html ] && cp track/site/daily_report.html "$DEST/daily_report.html"
+          # 验收数据唯一出口：上游 evaluate 只写 track/site/evaluation.json，
+          # 从不写回 run 文件。离线层（evaluate_track / backtest / factors）
+          # 全从 docs/data/evaluation.json 读已实现收益；不拷这个文件，
+          # 回测永远是 0（2026-12-07 诊断）。累计文件，每趟全量重写。
+          [ -f track/site/evaluation.json ] && cp track/site/evaluation.json docs/data/evaluation.json
           python scripts/sync_runs.py sync --data-dir docs/data --track-dir track --date "$DATE"
           ls -la "$DEST"
 
