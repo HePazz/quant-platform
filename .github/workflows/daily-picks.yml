@@ -101,7 +101,20 @@ jobs:
           cache-dependency-path: vendor/alphasift/pyproject.toml
 
       - name: 安装 AlphaSift
-        run: python -m pip install -e vendor/alphasift
+        # 与每日分析同一路 GitHub 发布包 CDN（Varnish）偶发返回 431 字节的
+        # “618 jwt:expired”错误页，pip 校验哈希失败就整个退出。
+        # 重试 3 次，基本都能绕过（2026-12-01 研报那趟已两次撞上）。
+        run: |
+          n=0
+          until python -m pip install -e vendor/alphasift; do
+            n=$((n+1))
+            if [ "$n" -ge 3 ]; then
+              echo "::error::依赖安装 3 次都失败了"
+              exit 1
+            fi
+            echo "依赖安装失败（第 $n 次），10 秒后重试…"
+            sleep 10
+          done
 
       - name: 今天（北京时间）
         id: date
