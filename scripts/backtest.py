@@ -17,7 +17,8 @@
 
 做法（等权、按策略汇总）：
   - 每只入选股按次日开盘价附近入场（AlphaSift 的口径是 next_open，
-    并扣除一字涨停不可成交的比例——直接用它 evaluate 后的收益字段）；
+    并扣除一字涨停不可成交的比例——直接用它 evaluate 后的收益字段，
+    存在 docs/data/evaluation.json 里，不是 run 文件里的 t*_return）。
   - 持有到 T+5 / T+10 / T+20，收益扣掉往返成本 0.96%。
 
 样本不足（没有任何已实现收益）时，所有指标写 null 并注明原因，
@@ -42,11 +43,11 @@ from common import (
     strategy_number,
     today_cst,
 )
+from evaluation_data import load_evaluated_returns, load_run_calendar
 
 log = setup_logging("backtest")
 
 HORIZONS = (("t5", 5), ("t10", 10), ("t20", 20))
-RETURN_FIELD = {"t5": "t5_return", "t10": "t10_return", "t20": "t20_return"}
 
 
 def _load_cost(root: Path) -> float:
@@ -56,37 +57,29 @@ def _load_cost(root: Path) -> float:
     return strategy_number(cfg, "cost_round_trip_pct", 0.96, "cost_round_trip_pct")
 
 
-def _collect(picks_root: Path, cost: float) -> tuple[list[str], dict[str, dict[str, list[float]]], list[float]]:
+def _collect(data_dir: Path, cost: float) -> tuple[list[str], dict[str, dict[str, list[float]]], list[float]]:
     """收集已实现收益（净收益 = 持有期收益 - 往返成本）。
 
     返回：(交易日历, 每档 {日期: [当日各只净收益]}, realized 档净收益列表)。
-    每档只用自己的 t{H}_return；realized_return 单独成档（没有固定
-    持有期，不进净值曲线，只统计样本/均值/胜率）。
+    每档只用自己的持有期收益；realized 档恒为空——上游没有
+    realized_return 这个概念，各窗口的收益本身就是已实现收益。
     交易日历 = 所有含 run 文件的日期（即使当日没有任何已实现收益，
     当天也算一个建仓日，对应子池按现金计）。
+    数据源（2026-12-07 修正）：收益只在 docs/data/evaluation.json 里，
+    上游 evaluate 从不把 t*_return 写回 run 文件（之前从 runs/*.json
+    里找，样本永远是 0）。return_pct 是上游的持有期 raw 收益，
+    上游 evaluation_cost_bps 默认 0.0，即未扣成本——这里扣的 0.96%
+    往返成本不算重复扣。
     """
-    dates: set[str] = set()
+    picks_root = data_dir / "picks"
+    dates = load_run_calendar(picks_root)
     by_horizon: dict[str, dict[str, list[float]]] = {h: {} for h, _ in HORIZONS}
     realized: list[float] = []
-    if not picks_root.is_dir():
-        return [], by_horizon, realized
-    for run_file in sorted(picks_root.glob("*/runs/*.json")):
-        date = run_file.parent.parent.name
-        dates.add(date)
-        data = load_json(run_file)
-        if not isinstance(data, dict):
-            continue
-        for pick in data.get("picks") or []:
-            if not isinstance(pick, dict):
-                continue
-            for horizon, _days in HORIZONS:
-                value = pick.get(RETURN_FIELD[horizon])
-                if isinstance(value, (int, float)) and not isinstance(value, bool):
-                    by_horizon[horizon].setdefault(date, []).append(float(value) - cost)
-            value = pick.get("realized_return")
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                realized.append(float(value) - cost)
-    return sorted(dates), by_horizon, realized
+    for row in load_evaluated_returns(data_dir):
+        by_horizon[row["horizon"]].setdefault(row["date"], []).append(
+            float(row["return_pct"]) - cost
+        )
+    return dates, by_horizon, realized
 
 
 def _horizon_stats(rows: list[float]) -> dict:
@@ -175,7 +168,7 @@ def _nav_metrics(curve: list[tuple[str, float]]) -> dict:
 
 def compute(data_dir: Path, trade_date: str) -> dict:
     cost = _load_cost(repo_root())
-    dates, by_horizon, realized = _collect(data_dir / "picks", cost)
+    dates, by_horizon, realized = _collect(data_dir, cost)
 
     horizons: dict[str, dict] = {}
     for horizon, days in HORIZONS:

@@ -4,10 +4,12 @@
 IC = 因子值（选股打分）与未来收益的秩相关系数（Spearman）。
 标准：|IC| > 0.03 可用；ICIR = mean(IC) / std(IC)，ICIR > 0.5 可靠。
 
-数据来源：docs/data/picks/<日期>/runs/ 里的 ScreenResult。
-每条 run 里的 pick 如果带有已实现的未来收益字段（AlphaSift 的
-evaluate 步骤写回的 t5_return / t10_return / t20_return，或
-realized_return），就拿来算；没有就不算。
+数据来源：docs/data/evaluation.json（上游 evaluate 的出口）里的已实现收益。
+每条 run 里的 pick 如果已有已实现收益（status == "ok" 的 T+5 收益），
+就拿来算；没有就不算。
+注意（2026-12-07 修正）：之前这里假设 evaluate 会把 t5_return /
+t10_return / t20_return 写回 runs/*.json 里的 pick，但上游从不写回，
+所以样本永远是 0。现在只用 T+5 档（样本最早到、数量最多），不混持有期。
 样本少于 config/strategy.yaml 里的 min_observations（默认 20）时，
 结论写“样本不足”，不下“可用/不可靠”的判断——刚搭起来头几周必然如此。
 
@@ -31,10 +33,9 @@ from common import (
     strategy_section,
     today_cst,
 )
+from evaluation_data import load_evaluated_returns
 
 log = setup_logging("factors")
-
-RETURN_FIELDS = ("t5_return", "t10_return", "t20_return", "realized_return", "forward_return")
 
 
 def _rank(values: list[float]) -> list[float]:
@@ -70,39 +71,24 @@ def _spearman(xs: list[float], ys: list[float]) -> float | None:
     return _pearson(_rank(xs), _rank(ys))
 
 
-def _collect_observations(picks_root: Path) -> list[dict]:
-    """从所有历史 run 文件里收集（打分，未来收益）对。"""
+def _collect_observations(data_dir: Path) -> list[dict]:
+    """从 evaluation.json 收集（打分，未来收益）对。只用 T+5 档。"""
     obs = []
-    if not picks_root.is_dir():
-        return obs
-    for run_file in sorted(picks_root.glob("*/runs/*.json")):
-        data = load_json(run_file)
-        if not isinstance(data, dict):
+    for row in load_evaluated_returns(data_dir):
+        if row["horizon"] != "t5":
             continue
-        picks = data.get("picks") or []
-        for pick in picks:
-            if not isinstance(pick, dict):
-                continue
-            score = pick.get("final_score", pick.get("screen_score"))
-            if not isinstance(score, (int, float)):
-                continue
-            ret = None
-            for key in RETURN_FIELDS:
-                value = pick.get(key)
-                if isinstance(value, (int, float)):
-                    ret = float(value)
-                    break
-            if ret is None:
-                continue
-            obs.append(
-                {
-                    "date": run_file.parent.parent.name,
-                    "strategy": data.get("strategy", ""),
-                    "code": str(pick.get("code", "")),
-                    "score": float(score),
-                    "return": ret,
-                }
-            )
+        score = row.get("score")
+        if not isinstance(score, (int, float)):
+            continue
+        obs.append(
+            {
+                "date": row["date"],
+                "strategy": row["strategy"],
+                "code": row["code"],
+                "score": float(score),
+                "return": float(row["return_pct"]),
+            }
+        )
     return obs
 
 
@@ -117,7 +103,7 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         "min_observations": strategy_number(factors_cfg, "min_observations", 20, "factors.min_observations"),
     }
 
-    obs = _collect_observations(data_dir / "picks")
+    obs = _collect_observations(data_dir)
     min_obs = int(thresholds["min_observations"])
     result: dict = {
         "trade_date": trade_date,
