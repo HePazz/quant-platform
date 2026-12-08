@@ -1,15 +1,18 @@
 # 每日分析（DSA）：工作日 18:07 分析自选股，写进 docs/data/。
 #
 # 上游做法的改动点（相对 ZhuLinsen/daily_stock_analysis 的 00-daily-analysis.yml）：
-#   - 只传本平台要用的几个变量（STOCK_LIST、DEEPSEEK_API_KEY 等），
+#   - 只传本平台要用的几个变量（STOCK_LIST、GEMINI_API_KEY、ZHIPU_API_KEY 等），
 #     不传上游那几百个可选变量；尤其不传任何通知类变量；
 #   - main.py 必须加 --no-notify（双保险：就算以后有人误配了通知变量也不推送）；
 #   - 报告不只留 Artifacts，还要拷贝进 docs/data/reports/<日期>/ 供前端读。
-#   - 模型：2026-12-01 三级兜底（W-Tao 定：免费的先用，付费的放最后）——
-#     Gemini 免费层优先，智谱次之，DeepSeek 最后兜底。
+#   - 模型：2026-12-01 两级兜底（W-Tao 定：免费的先用）——
+#     Gemini 免费层优先，智谱次之。
 #     主模型 gemini/gemini-3.6-flash（DSA 上游默认），DSA 会自动再加
 #     gemini/gemini-3.5-flash-lite 做 Gemini 内回退，LITELLM_FALLBACK_MODELS
-#     再挂 openai/glm-5.3-flash 和 deepseek-v4-flash；全失败分析才报 LLM 错误。
+#     再挂 openai/glm-5.3-flash；全失败分析才报 LLM 错误。
+#     2026-12-08 下线 DeepSeek（余额 -¥0.17，W-Tao 不充值）：回退链只剩
+#     Gemini → 智谱，LLM_CHANNELS 去掉 deepseek，不再传、不再检查
+#     DEEPSEEK_API_KEY。
 #     智谱走 OpenAI 兼容接口（LLM_ZHIPU_PROTOCOL='openai'，
 #     BASE_URL='https://open.bigmodel.cn/api/paas/v4'），模型写作
 #     openai/glm-5.3-flash：DSA 环境里的 LiteLLM 版本不认 zhipu/ 这个提供商
@@ -17,13 +20,12 @@
 #     是唯一能走通的路。注意：地址是 open.bigmodel.cn，不是
 #     openai.bigmodel.cn——后者是智谱开放平台的网页，调它只会返回 HTML
 #     （2026-12-01 直测四次调用全因此失败）。智谱 glm-5.3-flash 是实名赠送的 500 万 tokens
-#     资源包抵扣（不是永久免费模型），用完就按量计费；DeepSeek 是 W-Tao
-#     花钱买的 Key，放最后省着用。
+#     资源包抵扣（不是永久免费模型），用完就按量计费。
 #     历史：2026-11-27 由 Gemini 切到 DeepSeek，是因为 Gemini 免费版当天
 #     连失败 3 次（503 过载 / 调用挂起超时）；2026-12-01 改回 Gemini 优先
 #     并用回退链兜底，同日又加了智谱做第二级兜底。
-#     渠道写 LLM_CHANNELS='gemini,zhipu,deepseek'，三个渠道的 Key 和模型都传，
-#     覆盖上游渠道模式的两种读法（LLM_GEMINI_API_KEY / LLM_DEEPSEEK_API_KEY /
+#     渠道写 LLM_CHANNELS='gemini,zhipu'，两个渠道的 Key 和模型都传，
+#     覆盖上游渠道模式的两种读法（LLM_GEMINI_API_KEY /
 #     LLM_ZHIPU_API_KEY）。
 #   - 2026-11-27 13:18 补记：第一次 DeepSeek 运行三只全报 Authentication Fails。
 #     上游渠道模式的模板用的是 LLM_DEEPSEEK_API_KEY / LLM_DEEPSEEK_MODELS，
@@ -32,9 +34,7 @@
 #
 # 需要的 Secret：STOCK_LIST（必填，逗号分隔，如 002242,600519,000625）、
 #   GEMINI_API_KEY（必填，主模型；Google AI Studio 免费层创建）、
-#   ZHIPU_API_KEY（必填，第二级兜底；open.bigmodel.cn 实名注册后创建）、
-#   DEEPSEEK_API_KEY（必填，最后兜底；platform.deepseek.com 创建，
-#   注意 API 是预付费按量扣费，余额为 0 时调用报 402）。
+#   ZHIPU_API_KEY（必填，第二级兜底；open.bigmodel.cn 实名注册后创建）。
 # 绝不要加任何推送类 Secret。本平台没有推送。
 name: 每日分析（DSA）
 
@@ -174,10 +174,6 @@ jobs:
             echo "::error::没配 ZHIPU_API_KEY Secret。去 open.bigmodel.cn 实名注册后创建 Key 再贴到 Secrets 里（第二级兜底）"
             exit 1
           fi
-          if [ -z "${{ secrets.DEEPSEEK_API_KEY }}" ]; then
-            echo "::error::没配 DEEPSEEK_API_KEY Secret。去 platform.deepseek.com 复制后贴到 Secrets 里（最后兜底；注意先充值，余额为 0 会报 402）"
-            exit 1
-          fi
 
       - name: 爬市场宽度（涨跌家数/成交额，供大盘复盘用）
         # 免费源在机房 IP 上拿不到宽度数据，DSA 的 get_market_stats 会返回全 0。
@@ -201,12 +197,9 @@ jobs:
           LLM_ZHIPU_MODELS: 'glm-5.3-flash'
           LLM_ZHIPU_PROTOCOL: 'openai'
           LLM_ZHIPU_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          LLM_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          LLM_DEEPSEEK_MODELS: 'deepseek-v4-flash'
-          LLM_CHANNELS: 'gemini,zhipu,deepseek'
+          LLM_CHANNELS: 'gemini,zhipu'
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
-          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash,deepseek/deepseek-v4-flash'
+          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
           REPORT_TYPE: ${{ vars.REPORT_TYPE || 'simple' }}
           MARKET_REVIEW_ENABLED: 'true'
           MARKET_REVIEW_REGION: 'cn'
