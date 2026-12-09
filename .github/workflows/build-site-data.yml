@@ -5,11 +5,15 @@
 #   - evaluate_track.py：T+5/T+10/T+20 跟踪验收汇总
 #   - position.py：半凯利仓位
 #   - risk.py：风控线（止损价位 + 账户级检查清单）
-#   - factors.py：因子 IC/ICIR 检验
-#   - backtest.py：选股历史简单回测（扣 0.96% 往返成本）
+#   - factors.py：因子 IC/ICIR 检验（5 日时间隔离，训练/验证不重叠）
+#   - backtest.py：选股历史简单回测（扣 0.96% 往返成本；显著性 + quantstats 风险指标）
+#   - walkforward.py：滚动前进验证 + 自助法显著性检验（只用已实现收益）
+#   - portfolio_hrp.py：组合层 HRP 权重（试验中，fail-soft）
+#   - health_check.py：每日健康检查（AI 轨道/降级/研报缺只/竞价池/各趟 run 结论）
 #   - merge_data.py：最后合并刷新 generated_at 和 history 索引
 #
-# 不需要任何 Secret，纯标准库，不调大模型。
+# 不需要任何 Secret，不调大模型；quantstats 与 skfolio 是可选依赖，
+# 装不上时对应段落降级为空，不拖垮重建，其余只用标准库。
 name: 重建前端数据
 
 on:
@@ -21,6 +25,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: quant-platform-data
@@ -34,7 +39,7 @@ jobs:
       - name: 检出本仓库
         uses: actions/checkout@v4
 
-      - name: 设置 Python 3.12（只用标准库）
+      - name: 设置 Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,6 +48,11 @@ jobs:
         id: date
         run: echo "date=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
 
+      # quantstats 锁 0.0.86：0.0.83 改过 CVaR 行为，锁死可复现；
+      # 装不上也不中断——backtest.py 没它时会写 quantstats: null 段 + exit 0。
+      - name: 安装 quantstats（回测风险指标用，可选依赖）
+        run: python -m pip install "quantstats==0.0.86" || echo "::warning::quantstats 安装失败，回测风险指标本次跳过"
+
       - name: 跟踪验收 + 仓位 + 风控 + 因子检验 + 回测
         run: |
           python scripts/evaluate_track.py --date "${{ steps.date.outputs.date }}"
@@ -50,6 +60,23 @@ jobs:
           python scripts/risk.py --date "${{ steps.date.outputs.date }}"
           python scripts/factors.py --date "${{ steps.date.outputs.date }}"
           python scripts/backtest.py --date "${{ steps.date.outputs.date }}"
+          python scripts/walkforward.py --date "${{ steps.date.outputs.date }}"
+
+      # 新增：安装 HRP 依赖（skfolio 会装 scikit-learn；约 3 分钟）。
+      # 安装失败不中断重建——portfolio_hrp.py 没 skfolio 时会写 null 段 + exit 0，
+      # 所以这里失败只记一条 warning，继续往下跑。
+      - name: 安装 HRP 依赖（skfolio）
+        run: python -m pip install "skfolio==1.15.10" || echo "::warning::skfolio 安装失败，HRP 本次跳过"
+
+      - name: 组合层 HRP（试验中）
+        run: python scripts/portfolio_hrp.py --date "${{ steps.date.outputs.date }}"
+
+      # 新增：每日健康检查（只读 latest.json + 查 run 结论，写 health 段）
+      # 失败/查不到时内部降级为"未知"，exit 0，绝不拖垮重建。
+      - name: 每日健康检查
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/health_check.py --date "${{ steps.date.outputs.date }}"
 
       - name: 合并刷新
         run: python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
