@@ -184,6 +184,10 @@ jobs:
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
           # LLM_MAX_TOKENS 读上限，默认 8192；调到 16384（翻倍留余量）。
+          LLM_TIMEOUT_SEC: '300'
+          # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
+          # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
+          # 上游 config.py 从环境变量 LLM_TIMEOUT_SEC 读超时，默认 60；放宽到 300 秒。
           LLM_CANDIDATE_CONTEXT_ENABLED: 'true'
           ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
         run: |
@@ -225,6 +229,10 @@ jobs:
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
           # LLM_MAX_TOKENS 读上限，默认 8192；调到 16384（翻倍留余量）。
+          LLM_TIMEOUT_SEC: '300'
+          # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
+          # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
+          # 上游 config.py 从环境变量 LLM_TIMEOUT_SEC 读超时，默认 60；放宽到 300 秒。
         run: |
           # 注意：这里故意不加 --push，也没有 NOTIFY_URLS / EMAIL_* 等变量。
           # 本平台没有推送，报告只写进仓库，前端页面上看。
