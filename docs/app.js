@@ -104,7 +104,9 @@
     renderTrack(data.track_record);
     renderMarket(data.market);
     renderPosition(data.position, data.risk);
-    renderBacktest(data.backtest, data.factors);
+    renderBacktest(data.backtest, data.factors, data.walkforward);
+    renderHealth(data.health);
+    renderHrp(data.hrp);
     renderWatchlist();
     resolveWatchlistNames();
     renderOverview(data);
@@ -717,32 +719,50 @@
       : '';
   }
 
-  function renderBacktest(backtest, factors) {
+  /* 回测页：分组小卡片，别堆成一长串。
+   * A 回测总览（原有口径不动） B 显著性 C quantstats 风险指标
+   * D 月度收益（12 列，卡片内横滑） E 滚动前进验证；因子检验另起一段。 */
+  function renderBacktest(backtest, factors, walkforward) {
     var box = $('backtest-box');
+    function dash(v, suffix) {
+      if (v == null) return '—';
+      return esc(v) + (suffix || '');
+    }
+    function pct(v) {
+      if (v == null) return '—';
+      return (v > 0 ? '+' : '') + esc(v) + '%';
+    }
+    function bootstrapHtml(bs) {
+      if (!bs) return '';
+      var p = bs.p_win_rate_gt_50 == null ? '—' : (Math.round(bs.p_win_rate_gt_50 * 1000) / 10) + '%';
+      var ci = (!bs.mean_ci_95 || bs.mean_ci_95[0] == null) ? '—' :
+        '[' + esc(bs.mean_ci_95[0]) + '%, ' + esc(bs.mean_ci_95[1]) + '%]';
+      return '<p>自助法（1000 次重抽样）：胜率高于 50% 的概率 ' + p + '，均值 95% 置信区间 ' + ci + '。</p>';
+    }
     if (!backtest) {
       box.innerHTML = '<p class="muted">暂无回测。</p>';
     } else if (backtest.cumulative_net_pct == null && !backtest.horizons) {
       box.innerHTML = '<p><b>回测：</b>暂无结果。' + esc(backtest.note || '') + '</p>';
     } else {
-      var html = '<p><b>回测：</b>';
+      var html = '';
+      // A. 回测总览（原有口径不动）
+      html += '<div class="subcard"><h3>回测总览</h3><p>';
       if (backtest.cumulative_net_pct != null) {
         html += '累计净收益 ' + esc(backtest.cumulative_net_pct) + '%，最大回撤 ' +
           esc(backtest.max_drawdown_pct) + '%，夏普 ' + esc(backtest.sharpe) + '。';
       }
       html += esc(backtest.note || '') + '</p>';
       if (backtest.horizons) {
-        html += '<table><tr><th>持有期</th><th>样本</th><th>平均净收益</th><th>胜率</th><th>累计净收益</th><th>最大回撤</th><th>夏普</th></tr>';
+        html += '<div class="table-scroll"><table><tr><th>持有期</th><th>样本</th><th>平均净收益</th><th>胜率</th><th>累计净收益</th><th>最大回撤</th><th>夏普</th></tr>';
         [['t5', 'T+5'], ['t10', 'T+10'], ['t20', 'T+20']].forEach(function (pair) {
           var h = backtest.horizons[pair[0]];
           if (!h) return;
           html += '<tr><td>' + pair[1] + '</td><td>' + esc(h.n) + ' 只</td><td>' +
-            (h.mean_net_pct == null ? '—' : esc(h.mean_net_pct) + '%') + '</td><td>' +
-            (h.win_rate_pct == null ? '—' : esc(h.win_rate_pct) + '%') + '</td><td>' +
-            (h.cumulative_net_pct == null ? '—' : esc(h.cumulative_net_pct) + '%') + '</td><td>' +
-            (h.max_drawdown_pct == null ? '—' : esc(h.max_drawdown_pct) + '%') + '</td><td>' +
-            (h.sharpe == null ? '—' : esc(h.sharpe)) + '</td></tr>';
+            dash(h.mean_net_pct, '%') + '</td><td>' + dash(h.win_rate_pct, '%') + '</td><td>' +
+            dash(h.cumulative_net_pct, '%') + '</td><td>' + dash(h.max_drawdown_pct, '%') + '</td><td>' +
+            dash(h.sharpe) + '</td></tr>';
         });
-        html += '</table>';
+        html += '</table></div>';
         if (backtest.realized) {
           html += '<p class="muted small">已实现（提前卖出等不定持有期）：' +
             esc(backtest.realized.n) + ' 只，平均净收益 ' +
@@ -750,14 +770,181 @@
             esc(backtest.realized.win_rate_pct) + '%。</p>';
         }
       }
+      html += '</div>';
+      // B. 显著性
+      html += '<div class="subcard"><h3>显著性（t 值 · 95% 置信区间 · 所需样本）</h3>';
+      var sigRows = '';
+      [['t5', 'T+5'], ['t10', 'T+10'], ['t20', 'T+20']].forEach(function (pair) {
+        var h = backtest.horizons && backtest.horizons[pair[0]];
+        if (!h || !h.n) return;
+        var ci = (h.ci95_lower_pct == null || h.ci95_upper_pct == null)
+          ? '—' : '[' + esc(h.ci95_lower_pct) + '%, ' + esc(h.ci95_upper_pct) + '%]';
+        sigRows += '<tr><td>' + pair[1] + '</td><td>' + esc(h.n) + ' 只</td><td>' +
+          dash(h.t_stat) + '</td><td>' + ci + '</td><td>' +
+          (h.n_needed == null ? '—' : esc(h.n_needed) + ' 只') + '</td></tr>';
+      });
+      if (sigRows) {
+        html += '<div class="table-scroll"><table><tr><th>持有期</th><th>样本</th><th>t 值</th><th>95% 置信区间</th><th>还需样本</th></tr>' + sigRows + '</table></div>';
+      } else {
+        html += '<p class="muted">暂无显著性（样本不足）。</p>';
+      }
+      if (backtest.significance_note) {
+        html += '<p class="muted small">' + esc(backtest.significance_note) + '</p>';
+      }
+      html += '</div>';
+      // C. quantstats 风险指标
+      html += '<div class="subcard"><h3>风险指标（quantstats）</h3>';
+      var qs = backtest.quantstats;
+      if (qs) {
+        html += '<div class="table-scroll"><table><tr><th>Sortino</th><th>Calmar</th><th>VaR 95%</th><th>CVaR 95%（参数法）</th><th>CVaR 95%（历史法）</th><th>最长回撤</th></tr><tr><td>' +
+          dash(qs.sortino) + '</td><td>' + dash(qs.calmar) + '</td><td>' + dash(qs.var_95_pct, '%') + '</td><td>' +
+          dash(qs.cvar_95_pct, '%') + '</td><td>' + dash(qs.cvar_95_hist_pct, '%') + '</td><td>' +
+          dash(qs.longest_drawdown_days, ' 天') + '</td></tr></table></div>';
+      } else {
+        html += '<p class="muted">暂无风险指标。' + esc(backtest.quantstats_note || '') + '</p>';
+      }
+      if (backtest.quantstats_note && qs) {
+        html += '<p class="muted small">' + esc(backtest.quantstats_note) + '</p>';
+      }
+      html += '</div>';
+      // D. 月度收益（12 列，卡片内横滑）
+      html += '<div class="subcard"><h3>月度收益</h3>';
+      var months = backtest.monthly_returns ? Object.keys(backtest.monthly_returns).sort() : [];
+      if (months.length) {
+        html += '<div class="table-scroll"><table><tr><th>月份</th>' +
+          months.map(function (m) { return '<th>' + esc(m) + '</th>'; }).join('') + '</tr><tr><td>收益</td>' +
+          months.map(function (m) {
+            return '<td>' + pct(backtest.monthly_returns[m]) + '</td>';
+          }).join('') + '</tr></table></div>' +
+          '<p class="muted small">按结算日归属月份，缺月显示 —；净值只在到期结算日变动。</p>';
+      } else {
+        html += '<p class="muted">暂无月度收益。</p>';
+      }
+      html += '</div>';
+      // E. 滚动前进验证
+      html += '<div class="subcard"><h3>滚动前进验证</h3>';
+      if (!walkforward) {
+        html += '<p class="muted">暂无滚动前进验证（等 19:22 重建跑过）。</p>';
+      } else if (!walkforward.windows || !walkforward.windows.length) {
+        html += '<p class="muted">' + esc(walkforward.note || '样本不足，暂无滚动窗口。') + '</p>';
+        html += bootstrapHtml(walkforward.bootstrap);
+      } else {
+        var wins = walkforward.windows;
+        var show = wins.slice(-5);
+        html += '<p>20 个交易日滚动窗口，共 ' + esc(wins.length) + ' 段（只显示最近 5 段）：</p>' +
+          '<div class="table-scroll"><table><tr><th>窗口</th><th>样本</th><th>胜率</th><th>平均净收益</th></tr>' +
+          show.map(function (w) {
+            return '<tr><td>' + esc(w.start) + ' ~ ' + esc(w.end) + '</td><td>' + esc(w.n) + ' 只</td><td>' +
+              dash(w.win_rate_pct, '%') + '</td><td>' + dash(w.mean_net_pct, '%') + '</td></tr>';
+          }).join('') + '</table></div>';
+        html += bootstrapHtml(walkforward.bootstrap);
+        if (walkforward.note) html += '<p class="muted small">' + esc(walkforward.note) + '</p>';
+      }
+      html += '</div>';
       box.innerHTML = html;
     }
-    $('factors-box').innerHTML = factors
-      ? '<p><b>因子检验：</b>' + (factors.ic == null
-          ? '样本不足（' + esc(factors.observations) + ' 条）。' + esc(factors.note || '')
-          : 'IC ' + esc(factors.ic) + '，ICIR ' + esc(factors.icir) + '，结论：' +
-            esc(factors.verdict) + '。' + esc(factors.note || '')) + '</p>'
-      : '<p class="muted">暂无因子检验。</p>';
+    var fhtml = '';
+    if (!factors) {
+      fhtml = '<p class="muted">暂无因子检验。</p>';
+    } else {
+      fhtml = '<p><b>因子检验：</b>' + (factors.ic == null
+        ? '样本不足（' + esc(factors.observations) + ' 条）。' + esc(factors.note || '')
+        : 'IC ' + esc(factors.ic) + '，ICIR ' + esc(factors.icir) + '，结论：' +
+          esc(factors.verdict) + '。' + esc(factors.note || '')) + '</p>';
+      if (factors.embargo_days != null) {
+        fhtml += '<p class="muted small">已做 ' + esc(factors.embargo_days) + ' 日时间隔离：验证段 ' +
+          esc(factors.validation_days) + ' 天（' + esc(factors.validation_observations) + ' 条），训练段 ' +
+          esc(factors.train_days) + ' 天；训练段 IC ' + dash(factors.train_ic) + ' 仅作对照，结论以验证段为准。</p>';
+      }
+    }
+    $('factors-box').innerHTML = fhtml;
+  }
+
+  /* 总览页顶栏健康横幅：平时只留一个小状态点，有问题才出横幅变色。
+   * 老快照没有 health 段时不显示横幅也不显示状态点。 */
+  function renderHealth(health) {
+    var banner = $('health-banner');
+    var dot = $('health-dot');
+    if (!banner) return;
+    if (!health) {
+      banner.hidden = true;
+      if (dot) dot.hidden = true;
+      return;
+    }
+    var status = health.status || '未知';
+    if (dot) {
+      dot.hidden = false;
+      dot.className = 'health-dot ' + (status === '正常' ? 'ok' : status === '今天有问题' ? 'warn' : status === '连续两天有问题' ? 'bad' : 'unknown');
+      dot.textContent = status === '正常' ? '系统正常' : status;
+    }
+    if (status === '正常') {
+      banner.hidden = true;
+      return;
+    }
+    banner.hidden = false;
+    banner.className = 'banner' + (status === '连续两天有问题' ? ' error' : status === '未知' ? ' grey' : '');
+    var detail = '';
+    var checks = health.checks || {};
+    function checkLine(label, c) {
+      if (!c) return '';
+      return '<li><b>' + esc(label) + '：</b>' + esc(c.status || '') +
+        (c.detail ? '——' + esc(c.detail) : '') + '</li>';
+    }
+    detail += checkLine('AI 轨道是否停更', checks.ai_track_stale);
+    detail += checkLine('AI 简报是否降级', checks.llm_degraded);
+    detail += checkLine('研报是否缺只', checks.reports_missing);
+    detail += checkLine('竞价池是否过期', checks.auction_pool_stale);
+    var runs = checks.runs || {};
+    var runNames = { auction: '09:21 竞价', fill: '09:25 补量', intraday: '14:30 尾盘', analysis: '18:07 研报', picks: '18:37 选股' };
+    Object.keys(runNames).forEach(function (k) {
+      var r = runs[k];
+      if (!r) return;
+      detail += '<li><b>' + runNames[k] + '：</b>' + esc(r.status || '') +
+        (r.detail ? '——' + esc(r.detail) : '') + '</li>';
+    });
+    var title = status === '连续两天有问题' ? '连续两天：' : '';
+    banner.innerHTML = '<b>系统状态：' + esc(status) + '</b> ' + esc(title + (health.note || '')) +
+      (detail ? '<details><summary>查看明细</summary><ul>' + detail + '</ul></details>' : '');
+  }
+
+  /* 仓位页 HRP 试验卡片：独立卡片，跟半凯利建议分开，标“试验中”。 */
+  function renderHrp(hrp) {
+    var box = $('hrp-box');
+    if (!box) return;
+    if (!hrp) {
+      box.innerHTML = '<p class="muted">HRP 权重暂无数据（等 19:22 重建跑过）。</p>';
+      return;
+    }
+    var explain = 'HRP 权重是组合内占比（篮子里各占百分之几），不是账户仓位；' +
+      '半凯利是逐只占账户比例、单只 <5%、单笔 ≤2% 封顶，两者口径不同，' +
+      '不能直接对比、不能相加。只用过去收益的协方差、不预测收益；权重只是建议，绝不自动交易。';
+    var html = '';
+    if (hrp.weights) {
+      if (hrp.note) html += '<p>' + esc(hrp.note) + '</p>';
+      var names = {};
+      var strategies = ((state.data && state.data.picks) || {}).strategies || [];
+      strategies.forEach(function (s) {
+        (s.picks || []).forEach(function (p) {
+          if (p.code && p.name && !names[p.code]) names[p.code] = p.name;
+        });
+      });
+      var codes = Object.keys(hrp.weights);
+      html += '<div class="table-scroll"><table><tr><th>代码</th><th>组合内权重</th></tr>' +
+        codes.map(function (code) {
+          var w = hrp.weights[code];
+          var label = names[code] ? code + ' ' + names[code] : code;
+          return '<tr><td><b>' + esc(label) + '</b></td><td>' +
+            (w == null ? '—' : (Math.round(w * 1000) / 10) + '%') + '</td></tr>';
+        }).join('') + '</table></div>';
+      html += '<p class="muted small">交易日：' + esc(hrp.trade_date || '') + '。</p>';
+    } else {
+      var reason = hrp.note || '';
+      var idx = reason.indexOf('本次未算出权重：');
+      if (idx >= 0) reason = reason.slice(idx + '本次未算出权重：'.length);
+      html += '<p>' + explain + '</p>';
+      html += '<p class="muted">HRP 权重暂无：' + esc(reason) + '</p>';
+    }
+    box.innerHTML = html;
   }
 
   /* ---------------- 自选股管理 ---------------- */

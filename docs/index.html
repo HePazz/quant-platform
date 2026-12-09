@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -13,6 +13,7 @@
     <p class="sub">A 股 · 只出买卖建议，不自动交易 · 收盘后更新数据，14:30 另有尾盘提醒</p>
   </div>
   <div class="top-right">
+    <span id="health-dot" class="health-dot" hidden></span>
     <span id="data-status" class="status">加载中…</span>
     <button id="btn-refresh" type="button">刷新</button>
     <button id="btn-settings" type="button">设置</button>
@@ -30,6 +31,7 @@
 
 <div id="sample-banner" class="banner" hidden>当前是示例数据：仓库还没跑过一次，跑完第一次定时任务后这里会显示真实数据。</div>
 <div id="error-banner" class="banner error" hidden></div>
+<div id="health-banner" class="banner" hidden></div>
 
 <main>
   <!-- 总览：先给结论 -->
@@ -130,6 +132,11 @@
     <div id="risk-checks"></div>
   </section>
 
+  <section class="card" id="sec-hrp">
+    <h2>组合权重 HRP <span class="badge-trial">试验中</span></h2>
+    <div id="hrp-box"><p class="muted">加载中…</p></div>
+  </section>
+
   <section class="card" id="sec-track">
     <h2>T+5 / T+10 / T+20 跟踪</h2>
     <p class="muted">按 AlphaSift 口径验收：次日开盘价入场，扣除一字涨停；没到期的记待验收。每天只列当天有验收记录的策略，所以三天的行数不一样。</p>
@@ -210,6 +217,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>
