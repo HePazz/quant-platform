@@ -252,6 +252,11 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
 /* 标签页内容：只显示当前标签的，其他藏起来 */
 .tab-panel { display: none; }
 .tab-panel.active { display: grid; gap: 14px; }
+/* 防 grid 撑爆（2026-12-09 回测页 390px 实测溢出 490px 的根因）：
+   grid 子项默认 min-width: auto，不肯缩到内容宽以下，宽表会把整页撑到
+   880px；.table-scroll 的 overflow-x: auto 只有在祖先被约束住时才生效。
+   子项 min-width: 0 后，面板卡到 390px，表在卡片内横滑。 */
+.tab-panel.active > * { min-width: 0; }
 
 /* 总览结论卡：先给结论 */
 .conclusion {
@@ -280,3 +285,55 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
 .kpi .num { font-size: 22px; font-weight: 700; }
 .kpi .lbl { font-size: 12px; color: var(--muted); }
 .kpi .num.up { color: #e53935; }
+
+/* 蒸馏 1-7（2026-12-09）：回测页分组小卡、宽表卡片内横滑、健康横幅、HRP 试验徽标 */
+
+/* 分组小卡：回测页的新指标分组，别堆成一长串 */
+.subcard {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.subcard h3 { margin: 0 0 6px; font-size: 15px; }
+.subcard p { margin: 6px 0; }
+
+/* 宽表只在卡片内横滑，绝不把整页撑宽（月度收益 12 列、持有期 7 列、风险指标 6 列）。
+ * 表头和单元格不换行，超宽时横向滚动条只出现在卡片里。 */
+.table-scroll { overflow-x: auto; }
+.table-scroll table { width: 100%; }
+.table-scroll th, .table-scroll td { white-space: nowrap; }
+
+/* 健康状态点（顶栏）：平时只留一个小点，有问题才出横幅 */
+.health-dot {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.health-dot.ok { background: #e8f5e9; color: #1a9e54; }
+.health-dot.warn { background: var(--warn-bg); color: var(--warn-text); }
+.health-dot.bad { background: var(--error-bg); color: var(--error-text); }
+.health-dot.unknown { background: var(--bg); color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .health-dot.ok { background: #1b3a1e; color: #66bb6a; }
+}
+
+/* 健康横幅“未知”是灰色，既不当正常、也不当红色告警 */
+.banner.grey { background: var(--bg); color: var(--muted); }
+#health-banner details { margin-top: 6px; }
+#health-banner summary { cursor: pointer; }
+#health-banner ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* “试验中”徽标 */
+.badge-trial {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
