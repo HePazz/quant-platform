@@ -26,7 +26,7 @@ text = complete(
     attempt,
     messages=[{"role": "user", "content": "只回答一个字：好"}],
     temperature=0.0,
-    max_tokens=16,
+    max_tokens=64,
     timeout=float(os.environ.get("LLM_TIMEOUT_SEC", "300")),
 )
 elapsed = time.time() - t0
