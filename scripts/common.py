@@ -78,8 +78,7 @@ def fail(message: str, code: int = 1):
 def load_strategy_config(root: Path) -> dict:
     """严格读取 config/strategy.yaml（纯标准库迷你解析器，不依赖 PyYAML）。
 
-    背景：build 任务（build-site-data.yml）明确“只用标准库”，而
-    setup-python 装的 Python 不带 PyYAML；旧代码在库缺失、文件缺失、
+    背景：build 任务的 Python 不带 PyYAML；旧代码在库缺失、文件缺失、
     解析失败时都只记一条 warning 然后用默认值静默跑下去，等于配置
     文件实际上没被读过也没人知道。strategy.yaml 只是两层键值结构，
     迷你解析器足够，不需要 yaml 库。

@@ -25,6 +25,20 @@
 不编造曲线。这是脚手架阶段的诚实做法：回测要等 track-record
 积累几周才有意义。
 
+显著性（建议 1，2026-12-09）：每档补 t 值、95% 置信区间、
+“需要多少样本才能证明有效”（n_needed），全部用 math 手算，
+不加依赖。注意 T+5 窗口重叠、样本不独立，t 值会虚高——见
+SIGNIFICANCE_NOTE，不能单看这一项。
+
+风险指标（建议 2，2026-12-09）：headline 档的净值曲线另算
+quantstats 指标（Sortino、Calmar、95% VaR/CVaR、滚动回撤序列、
+月度收益），A 股年化用 250 个交易日（quantstats 默认 252，
+这里显式传 250）。quantstats 是可选依赖：build 工作流里
+pip install quantstats；导入或计算失败时只写 null + note，
+记 warning，脚本照常 exit 0，绝不拖垮 19:22 重建。
+净值只在到期结算日变动，quantstats 指标继承这个局限
+（持有期内浮亏不可见）；月度收益按结算日归属月份。
+
 用法：
   python scripts/backtest.py --data-dir docs/data [--date YYYY-MM-DD]
 """
@@ -48,6 +62,28 @@ from evaluation_data import load_evaluated_returns, load_run_calendar
 log = setup_logging("backtest")
 
 HORIZONS = (("t5", 5), ("t10", 10), ("t20", 20))
+
+# 95% 置信区间 / 显著性检验用的正态临界值（双侧 95%）
+Z_95 = 1.96
+# A 股年化交易日数。quantstats 默认 252，这里一律显式传 250。
+TRADING_DAYS_PER_YEAR = 250
+
+# 显著性警告（每档和顶层都写同一份）：T+5 窗口重叠导致样本不独立，
+# t 值和置信区间会虚高，必须和时间隔离检验（建议 4）一起看。
+SIGNIFICANCE_NOTE = (
+    "注意：T+5 窗口重叠，样本不独立——同一批交易日入选的股票、"
+    "相邻日期建仓的持仓窗口大量重叠，有效样本远少于样本数，"
+    "t 值和置信区间会虚高。显著性结论要和时间隔离检验（建议 4）"
+    "一起看，不能单看这一项。"
+)
+
+# quantstats 指标的共同局限：净值只在到期结算日变动，
+# 持有期内的浮盈浮亏不可见，quantstats 指标继承这个局限；
+# 月度收益按结算日归属月份（不是按持仓月份）。
+QUANTSTATS_LIMITATION_NOTE = (
+    "净值只在到期结算日变动，quantstats 指标继承这个局限"
+    "（持有期内浮亏不可见）；月度收益按结算日归属月份。"
+)
 
 
 def _load_cost(root: Path) -> float:
@@ -91,6 +127,66 @@ def _horizon_stats(rows: list[float]) -> dict:
         "n": len(rows),
         "mean_net_pct": round(sum(rows) / len(rows), 2),
         "win_rate_pct": round(wins / len(rows) * 100, 1),
+    }
+
+
+def _significance(rows: list[float]) -> dict:
+    """一档净收益的显著性三件套（建议 1，纯 math 手算）。
+
+    t 值 = 均值 ÷ (样本标准差 ÷ √n)，样本标准差分母 n-1；
+    95% 置信区间 = 均值 ± 1.96 × 标准差 ÷ √n；
+    n_needed = 均值 > 0 时 (1.96 × 标准差 ÷ 均值)² 向上取整，
+    均值 ≤ 0 时为 null（n_needed_note 注明原因）。
+    样本为空、只有 1 只、或波动率为 0 时，算不出的项写 null，
+    不崩、不编数。
+    """
+    empty = {
+        "t_stat": None,
+        "ci95_lower_pct": None,
+        "ci95_upper_pct": None,
+        "n_needed": None,
+        "n_needed_note": "样本为空，无法计算。",
+    }
+    if not rows:
+        return empty
+    n = len(rows)
+    mean = sum(rows) / n
+    if n < 2:
+        return {**empty, "n_needed_note": "样本不足 2 只，无法估计波动率。"}
+    var = sum((r - mean) ** 2 for r in rows) / (n - 1)
+    std = math.sqrt(var)
+    if std <= 0:
+        # 全部收益相同：标准误为 0，置信区间退化为一点；t 值无定义。
+        if mean > 0:
+            return {
+                "t_stat": None,
+                "ci95_lower_pct": round(mean, 2),
+                "ci95_upper_pct": round(mean, 2),
+                "n_needed": 1,
+                "n_needed_note": None,
+            }
+        return {
+            "t_stat": None,
+            "ci95_lower_pct": round(mean, 2),
+            "ci95_upper_pct": round(mean, 2),
+            "n_needed": None,
+            "n_needed_note": "当前均值不为正，且波动率为 0，无法算出需要多少样本。",
+        }
+    se = std / math.sqrt(n)
+    t_stat = mean / se
+    half = Z_95 * se
+    if mean > 0:
+        n_needed = max(1, math.ceil((Z_95 * std / mean) ** 2))
+        n_needed_note = None
+    else:
+        n_needed = None
+        n_needed_note = "当前均值不为正，无法算出需要多少样本。"
+    return {
+        "t_stat": round(t_stat, 2),
+        "ci95_lower_pct": round(mean - half, 2),
+        "ci95_upper_pct": round(mean + half, 2),
+        "n_needed": n_needed,
+        "n_needed_note": n_needed_note,
     }
 
 
@@ -166,6 +262,164 @@ def _nav_metrics(curve: list[tuple[str, float]]) -> dict:
     }
 
 
+def _daily_returns_from_curve(curve: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """从日净值曲线算日收益（小数，如 0.01 = +1%），供 quantstats 用。
+
+    第一天没有前一日净值，从第二天起算；净值只在结算日变动，
+    所以很多天的日收益是 0——这是口径本身的局限，不是 bug。
+    """
+    out: list[tuple[str, float]] = []
+    for (_prev_date, prev_nav), (date, nav) in zip(curve, curve[1:]):
+        if prev_nav and prev_nav > 0:
+            out.append((date, nav / prev_nav - 1.0))
+    return out
+
+
+def _monthly_returns_from_curve(curve: list[tuple[str, float]]) -> dict[str, float | None]:
+    """月度收益（%），按结算日归属月份：每月末净值 ÷ 上月末净值 - 1。
+
+    用净值曲线手算（标准库），结果与 quantstats.stats.monthly_returns
+    （compounded=True）逐月复利一致——测试里已逐项核对过，
+    这样 quantstats 导入失败时月度收益照样能出。
+    第一个月以上一月末净值 100（起点）为基准。
+    """
+    if not curve:
+        return {}
+    month_end: dict[str, float] = {}
+    for date, nav in curve:
+        month_end[date[:7]] = nav  # 后面的覆盖前面的，留每月最后一个
+    monthly: dict[str, float | None] = {}
+    prev = 100.0
+    for month in sorted(month_end):
+        nav = month_end[month]
+        monthly[month] = round((nav / prev - 1.0) * 100.0, 2) if prev > 0 else None
+        prev = nav
+    return monthly
+
+
+def _finite(value) -> float | None:
+    """quantstats 可能返回 nan/inf：能用的数才留，nan/inf 一律变 None。"""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _quantstats_metrics(curve: list[tuple[str, float]]) -> tuple[dict | None, str]:
+    """headline 档净值曲线的 quantstats 风险指标（建议 2）。
+
+    返回 (quantstats_dict 或 None, note)。quantstats 未安装、导入失败、
+    日收益不足时返回 None + 说明原因的 note，记 warning，不抛异常。
+    单个指标算失败只把该项写 null，不连累其他指标。
+    口径：Sortino/Calmar 年化一律传 periods=250（A 股，不用 quantstats
+    默认的 252）；VaR/CVaR 是参数法（正态假设，quantstats 默认），
+    cvar_95_hist_pct 另给历史法 CVaR 作对照；VaR/CVaR/最大回撤
+    一律存成“亏损幅度 %”（正数 = 亏这么多，负数 = 95% 分位仍为正收益）。
+    """
+    daily = _daily_returns_from_curve(curve)
+    if len(daily) < 2:
+        return None, "日收益不足 2 个，quantstats 指标无法计算。"
+    try:
+        import quantstats as qs
+        import pandas as pd
+    except Exception as exc:  # noqa: BLE001 - 可选依赖缺失是预期内的降级路径
+        log.warning("quantstats 导入失败，风险指标暂缺：%s", exc)
+        return None, f"quantstats 导入失败（{exc}），风险指标暂缺；核心回测不受影响。"
+    try:
+        returns = pd.Series(
+            [v for _, v in daily],
+            index=pd.to_datetime([d for d, _ in daily]),
+        )
+        navs = pd.Series(
+            [nav for _, nav in curve],
+            index=pd.to_datetime([d for d, _ in curve]),
+        )
+    except Exception as exc:  # noqa: BLE001 - Series 构造失败也走降级路径
+        log.warning("quantstats 输入构造失败，风险指标暂缺：%s", exc)
+        return None, f"quantstats 输入构造失败（{exc}），风险指标暂缺；核心回测不受影响。"
+
+    errors: list[str] = []
+
+    def _calc(name: str, fn):
+        try:
+            return _finite(fn())
+        except Exception as exc:  # noqa: BLE001 - 单个指标失败不连累其他指标
+            errors.append(f"{name}：{exc}")
+            log.warning("quantstats 指标 %s 计算失败：%s", name, exc)
+            return None
+
+    sortino = _calc(
+        "sortino",
+        lambda: qs.stats.sortino(returns, rf=0, periods=TRADING_DAYS_PER_YEAR),
+    )
+    calmar = _calc(
+        "calmar",
+        lambda: qs.stats.calmar(returns, periods=TRADING_DAYS_PER_YEAR),
+    )
+    var_95 = _calc(
+        "var_95",
+        lambda: qs.stats.value_at_risk(returns, confidence=0.95),
+    )
+    cvar_95 = _calc(
+        "cvar_95",
+        lambda: qs.stats.conditional_value_at_risk(returns, confidence=0.95),
+    )
+    cvar_95_hist = _calc(
+        "cvar_95_hist",
+        lambda: qs.stats.conditional_value_at_risk(
+            returns, confidence=0.95, method="historical"
+        ),
+    )
+    max_dd = _calc("max_drawdown", lambda: qs.stats.max_drawdown(navs))
+
+    # 滚动回撤序列（underwater）：每天相对前期峰值的回撤幅度 %（≥0）。
+    drawdown_series: list[list] | None = None
+    longest_dd = None
+    try:
+        dd_raw = qs.stats.to_drawdown_series(returns)
+        drawdown_series = []
+        run = 0
+        longest_dd = 0
+        for ts, value in dd_raw.items():
+            number = _finite(value)
+            pct = round(-number * 100.0, 2) if number is not None else None
+            drawdown_series.append([ts.strftime("%Y-%m-%d"), pct])
+            if number is not None and number < -1e-12:
+                run += 1
+                longest_dd = max(longest_dd, run)
+            else:
+                run = 0
+    except Exception as exc:  # noqa: BLE001 - 回撤序列失败不连累其他指标
+        errors.append(f"drawdown_series：{exc}")
+        log.warning("quantstats 指标 drawdown_series 计算失败：%s", exc)
+        drawdown_series = None
+        longest_dd = None
+
+    computed = [sortino, calmar, var_95, cvar_95, cvar_95_hist, max_dd]
+    if all(v is None for v in computed) and drawdown_series is None:
+        return None, "quantstats 指标全部计算失败（" + "；".join(errors) + "），风险指标暂缺；核心回测不受影响。"
+
+    note = QUANTSTATS_LIMITATION_NOTE
+    if errors:
+        note += "部分指标计算失败：" + "；".join(errors) + "。"
+    return {
+        "sortino": round(sortino, 2) if sortino is not None else None,
+        "calmar": round(calmar, 2) if calmar is not None else None,
+        "var_95_pct": round(-var_95 * 100.0, 2) if var_95 is not None else None,
+        "cvar_95_pct": round(-cvar_95 * 100.0, 2) if cvar_95 is not None else None,
+        "cvar_95_hist_pct": (
+            round(-cvar_95_hist * 100.0, 2) if cvar_95_hist is not None else None
+        ),
+        "max_drawdown_pct": round(-max_dd * 100.0, 2) if max_dd is not None else None,
+        "drawdown_series": drawdown_series,
+        "longest_drawdown_days": longest_dd,
+        "periods_per_year": TRADING_DAYS_PER_YEAR,
+        "library": f"quantstats {getattr(qs, '__version__', 'unknown')}",
+        "note": QUANTSTATS_LIMITATION_NOTE,
+    }, note
+
+
 def compute(data_dir: Path, trade_date: str) -> dict:
     cost = _load_cost(repo_root())
     dates, by_horizon, realized = _collect(data_dir, cost)
@@ -177,6 +431,8 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         if stats["n"] == 0:
             horizons[horizon] = {
                 **stats,
+                **_significance([]),
+                "significance_note": SIGNIFICANCE_NOTE,
                 "cumulative_net_pct": None,
                 "max_drawdown_pct": None,
                 "sharpe": None,
@@ -189,6 +445,8 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         metrics = _nav_metrics(curve)
         horizons[horizon] = {
             **stats,
+            **_significance(rows),
+            "significance_note": SIGNIFICANCE_NOTE,
             **metrics,
             "trading_days": len(dates),
             "nav_curve": [[d, nav] for d, nav in curve],
@@ -205,6 +463,20 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         ):
             headline = horizon
 
+    # quantstats 与月度收益只算 headline 档（与顶层累计/夏普口径一致）。
+    if headline:
+        headline_curve = [
+            (str(d), float(nav)) for d, nav in horizons[headline]["nav_curve"]
+        ]
+        quantstats_result, quantstats_note = _quantstats_metrics(headline_curve)
+        monthly_returns = _monthly_returns_from_curve(headline_curve)
+    else:
+        quantstats_result, quantstats_note = (
+            None,
+            "没有任何已实现收益数据，quantstats 指标暂无。",
+        )
+        monthly_returns = {}
+
     result: dict = {
         "trade_date": trade_date,
         "observations": total_obs,
@@ -216,6 +488,10 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         "headline_horizon": headline,
         "horizons": horizons,
         "realized": realized_stats if realized_stats["n"] > 0 else None,
+        "significance_note": SIGNIFICANCE_NOTE,
+        "quantstats": quantstats_result,
+        "quantstats_note": quantstats_note,
+        "monthly_returns": monthly_returns,
         "note": "",
     }
     if total_obs == 0:
@@ -230,6 +506,8 @@ def compute(data_dir: Path, trade_date: str) -> dict:
             f"净值按 {headline or '-'} 档 N 份等权子资金池滚动建仓，"
             "未到期子池按成本计、只算已结算收益（持有期内浮亏不可见）；"
             "AlphaSift 口径为 next_open 并扣除一字涨停。"
+            "显著性见各档 t_stat / 95% 置信区间 / n_needed；"
+            "风险指标见 quantstats（headline 档，年化 250 天）。"
         )
         log.info(
             "回测：headline=%s，累计净收益 %s%%，MaxDD %s%%，夏普 %s（%d 只）",
