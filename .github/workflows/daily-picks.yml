@@ -95,6 +95,15 @@ jobs:
           ref: ${{ env.ALPHASIFT_SHA }}
           path: vendor/alphasift
 
+      - name: 给 AlphaSift 打补丁（同花顺资金流备用）
+        run: |
+          # 补丁：东财个股资金流限流/断连时，改走同花顺全市场资金流排行表兜底。
+          # 上游 fetch_stock_fund_flow_summary 只走东财 AkShare；一限流就全跳过。
+          # 升级 ALPHASIFT_SHA 后若此步失败，需按新版代码重做补丁。
+          cd vendor/alphasift
+          git apply ../../patches/alphasift-ths-fund-flow-fallback.patch
+          grep -q "quant-platform 补丁" alphasift/candidate_context.py
+
       - name: 设置 Python 3.12
         uses: actions/setup-python@v5
         with:
