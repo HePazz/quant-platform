@@ -1,0 +1,133 @@
+diff --git a/alphasift/candidate_context.py b/alphasift/candidate_context.py
+--- a/alphasift/candidate_context.py
++++ b/alphasift/candidate_context.py
+@@ -106,6 +106,72 @@
+ _PROVIDER_COOLDOWN_LOCK = threading.Lock()
+ _FUND_FLOW_CALL_LOCK = threading.Lock()
+ _FUND_FLOW_COOLDOWN_SENTINEL = "fund_flow: skipped (provider cooldown active)"
++# [quant-platform 补丁] 同花顺资金流备用（2026-12-09）：东财个股资金流
++# （AkShare stock_fund_flow_individual_hist_em）被限流/断连时，改走同花顺
++# 全市场资金流排行表兜底。THS 表一次拉全市场（约 100 页，每页都要 JS 算
++# hexin-v），所以进程内缓存 30 分钟，只拉一次；只给净额/流入/流出，
++# 没有主力/超大单/大单拆分，返回串里会注明来源。东财恢复后仍优先走东财。
++_THS_FUND_FLOW_CACHE: dict[str, object] = {"df": None, "at": 0.0}
++_THS_FUND_FLOW_CACHE_TTL_SEC = 1800.0
++_THS_FUND_FLOW_CACHE_LOCK = threading.Lock()
++
++
++def _ths_fund_flow_ranking() -> object:
++    """Fetch (cached) the Tonghuashun whole-market fund-flow ranking table.
++
++    Returns the DataFrame, or None when the fetch fails. A failed fetch is
++    also cached until TTL so a rate-limited run does not retry the ~100-page
++    pull for every candidate. Callers hold _FUND_FLOW_CALL_LOCK, so the
++    slow fetch is serialised; the cache lock only guards the dict itself.
++    """
++    import akshare as ak
++
++    now = time.monotonic()
++    with _THS_FUND_FLOW_CACHE_LOCK:
++        cached_df = _THS_FUND_FLOW_CACHE.get("df")
++        cached_at = float(_THS_FUND_FLOW_CACHE.get("at", 0.0) or 0.0)
++        if cached_df is not None and now - cached_at < _THS_FUND_FLOW_CACHE_TTL_SEC:
++            return cached_df
++        if cached_df is None and cached_at > 0.0 and now - cached_at < _THS_FUND_FLOW_CACHE_TTL_SEC:
++            return None
++    try:
++        ths_fn = getattr(ak, "stock_fund_flow_individual_ths", None)
++        if not callable(ths_fn):
++            raise AttributeError("akshare 缺少 stock_fund_flow_individual_ths")
++        df = ths_fn(symbol="即时")
++    except Exception:
++        with _THS_FUND_FLOW_CACHE_LOCK:
++            _THS_FUND_FLOW_CACHE["df"] = None
++            _THS_FUND_FLOW_CACHE["at"] = time.monotonic()
++        return None
++    with _THS_FUND_FLOW_CACHE_LOCK:
++        _THS_FUND_FLOW_CACHE["df"] = df
++        _THS_FUND_FLOW_CACHE["at"] = time.monotonic()
++    return df
++
++
++def _fetch_ths_fund_flow_summary(code: str) -> str:
++    """Tonghuashun fallback fund-flow summary for one code. Never raises."""
++    try:
++        df = _ths_fund_flow_ranking()
++        if df is None or getattr(df, "empty", True) or "股票代码" not in df.columns:
++            return ""
++        stock_code = str(code).zfill(6)
++        match = df[df["股票代码"].astype(str).str.strip().str[-6:] == stock_code]
++        if match.empty:
++            return ""
++        row = match.iloc[0]
++        fields = []
++        for name in ("净额", "流入资金", "流出资金"):
++            value = _safe_text(row.get(name))
++            if value:
++                fields.append(f"{name}={value}")
++        if not fields:
++            return ""
++        return _compress_text("资金流向(同花顺)：" + "，".join(fields), max_len=420)
++    except Exception:
++        return ""
++
+ 
+ 
+ def reset_provider_cooldowns() -> None:
+@@ -428,22 +494,30 @@
+     if not market:
+         return ""
+     stock_code = str(code).zfill(6)
+-    hist_fn = getattr(ak, "stock_fund_flow_individual_hist_em", None)
+-    if callable(hist_fn):
+-        try:
+-            params = inspect.signature(hist_fn).parameters
+-        except (TypeError, ValueError):
+-            params = {}
+-        if "symbol" in params and "market" in params:
+-            df = hist_fn(symbol=stock_code, market=market)
+-        elif "symbol" in params or not params:
+-            df = hist_fn(symbol=stock_code)
++    try:
++        hist_fn = getattr(ak, "stock_fund_flow_individual_hist_em", None)
++        if callable(hist_fn):
++            try:
++                params = inspect.signature(hist_fn).parameters
++            except (TypeError, ValueError):
++                params = {}
++            if "symbol" in params and "market" in params:
++                df = hist_fn(symbol=stock_code, market=market)
++            elif "symbol" in params or not params:
++                df = hist_fn(symbol=stock_code)
++            else:
++                df = hist_fn(stock=stock_code, market=market)
+         else:
+-            df = hist_fn(stock=stock_code, market=market)
+-    else:
+-        df = ak.stock_individual_fund_flow(stock=stock_code, market=market)
++            df = ak.stock_individual_fund_flow(stock=stock_code, market=market)
++    except Exception:
++        # [quant-platform 补丁] 东财限流/断连时改走同花顺备用；备用也拿不到
++        # 时抛回原始异常，由调用方按限流处理（冷却 + 记错）。
++        ths_text = _fetch_ths_fund_flow_summary(code)
++        if ths_text:
++            return ths_text
++        raise
+     if df is None or df.empty:
+-        return ""
++        return _fetch_ths_fund_flow_summary(code)
+     row = df.iloc[-1]
+     fields = []
+     for column in df.columns:
+@@ -452,7 +526,10 @@
+             value = _safe_text(row.get(column))
+             if value:
+                 fields.append(f"{name}={value}")
+-    return _compress_text("，".join(fields[:8]), max_len=420)
++    em_text = _compress_text("，".join(fields[:8]), max_len=420)
++    if em_text:
++        return em_text
++    return _fetch_ths_fund_flow_summary(code)
+ 
+ 
+ def fetch_stock_quote_summary(code: str) -> str:
