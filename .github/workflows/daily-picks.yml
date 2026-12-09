@@ -11,12 +11,16 @@
 # 2026-12-01 两级兜底（W-Tao 定：免费的先用）——Gemini 优先、智谱次之。
 # 主模型 gemini/gemini-3.6-flash，回退链 openai/glm-5.3-flash（LiteLLM 按顺序试）。
 # 2026-12-08 下线 DeepSeek（余额 -¥0.17，W-Tao 不充值）。
-# 智谱走 OpenAI 兼容接口：OPENAI_API_KEY 填 ZHIPU_API_KEY，
-# OPENAI_API_BASE 指到 https://open.bigmodel.cn/api/paas/v4，模型写作
-# openai/glm-5.3-flash——DSA 环境里的 LiteLLM 不认 zhipu/ 前缀，兼容接口
-# 是唯一能走通的路。注意：地址是 open.bigmodel.cn，不是
+# 智谱走 OpenAI 兼容接口：LLM_CHANNELS='gemini,zhipu' 渠道方式，
+# LLM_ZHIPU_BASE_URL 指到 https://open.bigmodel.cn/api/paas/v4，模型写作
+# glm-5.3-flash。注意：地址是 open.bigmodel.cn，不是
 # openai.bigmodel.cn——后者是智谱开放平台的网页，调它只会返回 HTML
 # （2026-12-01 直测四次调用全因此失败）。智谱 glm-5.3-flash 是实名赠送的 500 万 tokens 资源包抵扣。
+# 2026-12-09 根因修复：以前写 OPENAI_API_BASE + LITELLM_FALLBACK_MODELS='openai/glm-5.3-flash'，
+# 但上游 llm_client.py 只认 OPENAI_BASE_URL，OPENAI_API_BASE 从未被读——fallback 请求
+# 实际发到默认的 https://api.openai.com/v1，拿智谱 key 调真 OpenAI，必报 401。
+# 三把 key 全因此被拒，换 key 没用。改走渠道后，智谱请求经 channel 循环正确发到
+# paas/v4；OPENAI_BASE_URL 只留作防误走（上游守卫会丢弃发往非 OpenAI 网关的 direct 请求）。
 # 历史：2026-11-27 从 Gemini 切到 DeepSeek，是因为 Gemini 当天 503/超时连失败；
 # 2026-12-01 改回 Gemini 优先并用回退链兜底，同日又加了智谱做第二级兜底。
 # 绝不要加 NOTIFY_URLS / EMAIL_* / SERVERCHAN_* 等推送类 Secret。
@@ -155,9 +159,16 @@ jobs:
         working-directory: vendor/alphasift
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_MODELS: 'gemini-3.6-flash'
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_MODELS: 'glm-5.3-flash'
+          LLM_ZHIPU_PROTOCOL: 'openai'
+          LLM_ZHIPU_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
+          LLM_CHANNELS: 'gemini,zhipu'
           OPENAI_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-          OPENAI_API_BASE: 'https://open.bigmodel.cn/api/paas/v4'
+          OPENAI_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
           LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
           LLM_MAX_TOKENS: '16384'
@@ -189,9 +200,16 @@ jobs:
         working-directory: vendor/alphasift
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_MODELS: 'gemini-3.6-flash'
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_MODELS: 'glm-5.3-flash'
+          LLM_ZHIPU_PROTOCOL: 'openai'
+          LLM_ZHIPU_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
+          LLM_CHANNELS: 'gemini,zhipu'
           OPENAI_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-          OPENAI_API_BASE: 'https://open.bigmodel.cn/api/paas/v4'
+          OPENAI_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
           LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
           LLM_MAX_TOKENS: '16384'
