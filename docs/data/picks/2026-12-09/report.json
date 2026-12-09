@@ -8,7 +8,7 @@
   "stale_reason": null,
   "detail_url": "",
   "market": "cn",
-  "generated_at": "2026-12-09T10:46:17.551896+00:00",
+  "generated_at": "2026-12-09T14:43:35.554093+00:00",
   "usage_policy": "cn_only_regime_slice_only",
   "strategy_display_names": {
     "balanced_alpha": "均衡多因子",
@@ -582,6 +582,110 @@
       ]
     },
     {
+      "run_id": "2259574c59a6-ai",
+      "strategy": "capital_heat",
+      "display_name": "资金热度",
+      "market": "cn",
+      "track": "ai",
+      "llm_ranked": true,
+      "llm_market_view": "市场处于普遍回调分化阶段，候选标的整体相对强势，适合博弈量价共振及业绩支撑的优质标的。",
+      "created_at": "2026-12-09T14:39:42.332267+00:00",
+      "pick_count": 5,
+      "degradation": [
+        "Candidate context collected rows=12",
+        "Candidate context row errors: 600776 fund_flow: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 | fund_flow: provider cooldown active (skipped 11 candidates)",
+        "LLM context truncated: trimmed=candidate_collected_context",
+        "LLM ranking prompt truncated: trimmed=candidate_details"
+      ],
+      "picks": [
+        {
+          "rank": 1,
+          "code": "600930",
+          "name": "华电新能",
+          "industry": "电力",
+          "price": 4.17,
+          "pe_ratio": 38.3,
+          "pb_ratio": 1.55,
+          "market_cap_yi": 1739.5,
+          "final_score": 78.81,
+          "screen_score": 69.68,
+          "change_pct": 3.99,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "量比达到3.51且价格稳步上扬，高市值配置吸引力强。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 2,
+          "code": "603019",
+          "name": "中科曙光",
+          "industry": "计算机硬件",
+          "price": 86.15,
+          "pe_ratio": 42.9,
+          "pb_ratio": 5.29,
+          "market_cap_yi": 1259.7,
+          "final_score": 78.6,
+          "screen_score": 71.34,
+          "change_pct": 4.23,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "成交放量突破半年线，单季营收增长且业绩结构优化，资金与行业趋势共振。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 3,
+          "code": "600776",
+          "name": "东方通信",
+          "industry": "通信设备",
+          "price": 11.82,
+          "pe_ratio": 58.1,
+          "pb_ratio": 3.74,
+          "market_cap_yi": 148.5,
+          "final_score": 75.46,
+          "screen_score": 68.76,
+          "change_pct": 5.54,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "今日涨幅5.54%，量比2.06，板块具备主题扩散共振。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 4,
+          "code": "603305",
+          "name": "旭升集团",
+          "industry": "汽车",
+          "price": 12.25,
+          "pe_ratio": 37.3,
+          "pb_ratio": 1.51,
+          "market_cap_yi": 141.6,
+          "final_score": 74.69,
+          "screen_score": 66.82,
+          "change_pct": 4.88,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "动量因子良好，稳步上涨且量比温和放大至1.57。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 5,
+          "code": "603112",
+          "name": "华翔股份",
+          "industry": "金属制品",
+          "price": 19.92,
+          "pe_ratio": 22.1,
+          "pb_ratio": 2.37,
+          "market_cap_yi": 107.6,
+          "final_score": 72.6,
+          "screen_score": 66.01,
+          "change_pct": 3.86,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "量比2.89且价格稳步走高，活跃度与估值兼具较优性价比。",
+          "announcement_risk_flags": []
+        }
+      ]
+    },
+    {
       "run_id": "e6c18a62e2fc",
       "strategy": "dual_low",
       "display_name": "双低选股",
@@ -881,6 +985,110 @@
             "rsi_overbought"
           ],
           "ranking_reason": "流动性+活跃度因子靠前",
+          "announcement_risk_flags": []
+        }
+      ]
+    },
+    {
+      "run_id": "1491a62750b4-ai",
+      "strategy": "low_volatility_quality",
+      "display_name": "低波质量",
+      "market": "cn",
+      "track": "ai",
+      "llm_ranked": true,
+      "llm_market_view": "大盘整体震荡偏弱，候选池多为高稳定性与低估值品种，适合防守型观察仓布局。",
+      "created_at": "2026-12-09T14:41:13.213552+00:00",
+      "pick_count": 5,
+      "degradation": [
+        "Candidate context collected rows=12",
+        "Candidate context row errors: fund_flow: provider cooldown active (skipped 12 candidates)",
+        "LLM context truncated: trimmed=candidate_collected_context",
+        "LLM ranking prompt truncated: trimmed=candidate_details"
+      ],
+      "picks": [
+        {
+          "rank": 1,
+          "code": "000568",
+          "name": "泸州老窖",
+          "industry": "饮料",
+          "price": 88.25,
+          "pe_ratio": 22.6,
+          "pb_ratio": 2.76,
+          "market_cap_yi": 1299.0,
+          "final_score": 80.58,
+          "screen_score": 69.64,
+          "change_pct": 0.48,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "控股股东拟增持5000万至1亿元，配合高稳定性因子与稳健估值。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 2,
+          "code": "600901",
+          "name": "江苏金租",
+          "industry": "非银行金融",
+          "price": 8.04,
+          "pe_ratio": 13.3,
+          "pb_ratio": 1.74,
+          "market_cap_yi": 465.7,
+          "final_score": 76.87,
+          "screen_score": 66.12,
+          "change_pct": -1.11,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "高稳定性与极低波动率，提供优质防守垫。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 3,
+          "code": "600710",
+          "name": "苏美达",
+          "industry": "贸易",
+          "price": 11.93,
+          "pe_ratio": 11.0,
+          "pb_ratio": 1.76,
+          "market_cap_yi": 155.9,
+          "final_score": 75.39,
+          "screen_score": 63.65,
+          "change_pct": -0.08,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "低估值配合高稳定性因子得分（82.6），符合低回撤观察仓要求。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 4,
+          "code": "002078",
+          "name": "太阳纸业",
+          "industry": "造纸印刷",
+          "price": 14.07,
+          "pe_ratio": 10.9,
+          "pb_ratio": 1.24,
+          "market_cap_yi": 401.6,
+          "final_score": 75.24,
+          "screen_score": 63.4,
+          "change_pct": 0.72,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "价值因子领先且20日振幅仅7.98%，K线筑底迹象明显。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 5,
+          "code": "000538",
+          "name": "云南白药",
+          "industry": "中药生产",
+          "price": 57.49,
+          "pe_ratio": 19.7,
+          "pb_ratio": 2.55,
+          "market_cap_yi": 1025.8,
+          "final_score": 75.0,
+          "screen_score": 66.99,
+          "change_pct": -0.57,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "波动率极低，现金流充沛，防御属性突出。",
           "announcement_risk_flags": []
         }
       ]
@@ -1692,6 +1900,30 @@
       "llm_portfolio_risk": "持仓高度集中于银行及金融板块，需关注宏观利率下行对金融利差的潜在影响。"
     },
     {
+      "strategy": "capital_heat",
+      "run_id": "2259574c59a6-ai",
+      "rules_pick_count": 5,
+      "ai_pick_count": 5,
+      "overlap_pct": 66.7,
+      "added_by_ai": [
+        {
+          "code": "603112",
+          "name": "华翔股份",
+          "final_score": 72.6,
+          "ranking_reason": "量比2.89且价格稳步走高，活跃度与估值兼具较优性价比。"
+        }
+      ],
+      "dropped_by_ai": [
+        {
+          "code": "001337",
+          "name": "四川黄金"
+        }
+      ],
+      "llm_market_view": "市场处于普遍回调分化阶段，候选标的整体相对强势，适合博弈量价共振及业绩支撑的优质标的。",
+      "llm_selection_logic": "重点考量量价配合与量比可持续性，优先选择估值匹配度高、业绩有支撑的标的，严控亏损炒作与估值透支风险。",
+      "llm_portfolio_risk": "主要集中在高端制造与通用设备板块的行业周期性波动，以及部分标的盘中换手率过高的短期回调风险。"
+    },
+    {
       "strategy": "dual_low",
       "run_id": "b9d28a659559-ai",
       "rules_pick_count": 5,
@@ -1714,6 +1946,50 @@
       "llm_market_view": "候选池集中在低PE/低PB金融与基建板块，整体呈现偏防守的估值修复特征。",
       "llm_selection_logic": "优先非银行低估值修复主线、成交活跃度适中标的，严格排雷监管处罚与业绩下滑红旗。",
       "llm_portfolio_risk": "银行业及金融持仓过度集中，若宏观利率与信用风险波动可能引发集体回调。"
+    },
+    {
+      "strategy": "low_volatility_quality",
+      "run_id": "1491a62750b4-ai",
+      "rules_pick_count": 5,
+      "ai_pick_count": 5,
+      "overlap_pct": 25.0,
+      "added_by_ai": [
+        {
+          "code": "600710",
+          "name": "苏美达",
+          "final_score": 75.39,
+          "ranking_reason": "低估值配合高稳定性因子得分（82.6），符合低回撤观察仓要求。"
+        },
+        {
+          "code": "002078",
+          "name": "太阳纸业",
+          "final_score": 75.24,
+          "ranking_reason": "价值因子领先且20日振幅仅7.98%，K线筑底迹象明显。"
+        },
+        {
+          "code": "000538",
+          "name": "云南白药",
+          "final_score": 75.0,
+          "ranking_reason": "波动率极低，现金流充沛，防御属性突出。"
+        }
+      ],
+      "dropped_by_ai": [
+        {
+          "code": "600566",
+          "name": "济川药业"
+        },
+        {
+          "code": "300012",
+          "name": "华测检测"
+        },
+        {
+          "code": "600398",
+          "name": "海澜之家"
+        }
+      ],
+      "llm_market_view": "大盘整体震荡偏弱，候选池多为高稳定性与低估值品种，适合防守型观察仓布局。",
+      "llm_selection_logic": "优先关注估值偏低、波动率可控且具增持催化的标的，严肃排查业绩下滑利空。",
+      "llm_portfolio_risk": "主要集中于医药、消费及电力金融行业，防范行业政策及消费复苏不及预期风险。"
     },
     {
       "strategy": "momentum_quality",
@@ -9276,319 +9552,55 @@
   "announcement_risks": {
     "checked_count": 20,
     "flagged_count": 0,
-    "by_code": {
-      "600566": {
-        "code": "600566",
-        "name": "济川药业",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "业绩"
-        ],
-        "announcement_summary": "2026-12-05 湖北济川药业股份有限公司关于召开2026年第三季度业绩说明会的公告 | 2026-12-05 湖北济川药业股份有限公司关于召开2026年第一次临时股东会的提示性公告 | 2026-12-05 湖北济川药业股份有限公司2026年第一次临时股东会会议资料",
-        "matched_announcement": "湖北济川药业股份有限公司关于召开2026年第三季度业绩说明会的公告",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 3
-      },
-      "600428": {
-        "code": "600428",
-        "name": "中远海特",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "业绩"
-        ],
-        "announcement_summary": "2026-12-05 中远海运特种运输股份有限公司关于召开2026年第三季度业绩说明会的公告 | 2026-12-05 中远海运特种运输股份有限公司关于募集资金专用账户注销完成的公告 | 2026-10-29 中远海运特种运输股份有限公司2026年第三次临时股东会决议公告",
-        "matched_announcement": "中远海运特种运输股份有限公司关于召开2026年第三季度业绩说明会的公告",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 2
-      },
-      "600930": {
-        "code": "600930",
-        "name": "华电新能",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-07 华电新能源集团股份有限公司2026年第二次临时股东会会议材料 | 2026-12-04 华电新能源集团股份有限公司关于完成2026年面向专业投资者公开发行绿色公司债券（第三期）发行的公告 | 2026-12-02 华电新能源集团股份有限公司第二届董事会第二十一次会议决议公告",
-        "matched_announcement": "华电新能源集团股份有限公司2026年第二次临时股东会会议材料",
-        "announcement_date": "2026-12-07",
-        "days_ago": 2,
-        "recency": "recent",
-        "consensus_count": 2
-      },
-      "002011": {
-        "code": "002011",
-        "name": "盾安环境",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-11-10 关于完成工商变更登记并换发营业执照的公告 | 2026-11-02 关于变更办公地址的公告 | 2026-10-29 关于2023年限制性股票与股票期权激励计划部分限制性股票回购注销完成的公告",
-        "matched_announcement": "关于完成工商变更登记并换发营业执照的公告",
-        "announcement_date": "2026-11-10",
-        "days_ago": 29,
-        "recency": "old",
-        "consensus_count": 1
-      },
-      "002517": {
-        "code": "002517",
-        "name": "恺英网络",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-03 关于首次回购公司股份暨回购股份进展的公告 | 2026-12-01 关于2026年前三季度权益分派实施后调整回购股份价格上限的公告 | 2026-11-28 关于以集中竞价交易方式回购公司股份的回购报告书",
-        "matched_announcement": "关于首次回购公司股份暨回购股份进展的公告",
-        "announcement_date": "2026-12-03",
-        "days_ago": 6,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "689009": {
-        "code": "689009",
-        "name": "九号公司",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-03 九号有限公司关于以集中竞价交易方式回购公司股份比例达到存托凭证总数1%暨回购进展公告 | 2026-12-02 九号有限公司关于以集中竞价交易方式回购公司股份的进展公告 | 2026-11-27 九号有限公司关于实施回购股份注销暨存托凭证变动的公告",
-        "matched_announcement": "九号有限公司关于以集中竞价交易方式回购公司股份比例达到存托凭证总数1%暨回购进展公告",
-        "announcement_date": "2026-12-03",
-        "days_ago": 6,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "600036": {
-        "code": "600036",
-        "name": "招商银行",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-09 招商银行股份有限公司关于对2021年无固定期限资本债券行使赎回选择权的公告 | 2026-12-08 招商银行股份有限公司关于无固定期限资本债券发行完毕的公告 | 2026-12-05 招商银行股份有限公司董事会决议公告",
-        "matched_announcement": "招商银行股份有限公司关于对2021年无固定期限资本债券行使赎回选择权的公告",
-        "announcement_date": "2026-12-09",
-        "days_ago": 0,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "600938": {
-        "code": "600938",
-        "name": "中国海油",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-03 中国海洋石油有限公司2026年第八次董事会决议公告 | 2026-10-31 中国海洋石油有限公司关于开展套期保值业务的可行性分析报告 | 2026-10-31 中国海洋石油有限公司2026年第七次董事会决议公告",
-        "matched_announcement": "中国海洋石油有限公司2026年第八次董事会决议公告",
-        "announcement_date": "2026-12-03",
-        "days_ago": 6,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "600941": {
-        "code": "600941",
-        "name": "中国移动",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "业绩"
-        ],
-        "announcement_summary": "2026-12-05 中国移动：月报表 | 2026-12-05 中国移动：关于召开2026年第三季度业绩说明会的公告 | 2026-12-05 中国移动：翌日披露报表",
-        "matched_announcement": "中国移动：月报表",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "601577": {
-        "code": "601577",
-        "name": "长沙银行",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "业绩"
-        ],
-        "announcement_summary": "2026-11-25 长沙银行股份有限公司2026年第三季度业绩说明会预告公告 | 2026-10-31 长沙银行股份有限公司第八届董事会第七次会议决议公告 | 2026-10-31 长沙银行股份有限公司2026年第三季度报告",
-        "matched_announcement": "长沙银行股份有限公司2026年第三季度业绩说明会预告公告",
-        "announcement_date": "2026-11-25",
-        "days_ago": 14,
-        "recency": "mid",
-        "consensus_count": 1
-      },
-      "002226": {
-        "code": "002226",
-        "name": "江南化工",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-08 安徽江南化工股份有限公司关于持股5%以上股东非公开发行可交换公司债券换股进展暨权益变动触及1%整数倍的公告 | 2026-12-05 关于股票交易异常波动的公告 | 2026-12-05 关于持股5%以上股东非公开发行可交换公司债券换股进展暨权益变动触及1%及5%整数倍的公告",
-        "matched_announcement": "安徽江南化工股份有限公司关于持股5%以上股东非公开发行可交换公司债券换股进展暨权益变动触及1%整数倍的公告",
-        "announcement_date": "2026-12-08",
-        "days_ago": 1,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "300957": {
-        "code": "300957",
-        "name": "贝泰妮",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-04 19:28:10 关于落实云南证监局行政监管措施决定的整改报告 | 2026-12-04 19:28:10 第三届董事会第九次会议决议公告 | 2026-11-25 19:00:27 关于回购公司股份方案实施完毕暨回购实施结果的公告",
-        "matched_announcement": "关于落实云南证监局行政监管措施决定的整改报告",
-        "announcement_date": "2026-12-04",
-        "days_ago": 5,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "603883": {
-        "code": "603883",
-        "name": "老百姓",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持",
-          "股权激励"
-        ],
-        "announcement_summary": "2026-12-04 老百姓大药房连锁股份有限公司机构投资者交流活动会议纪要（2026.11） | 2026-12-03 关于股份回购的进展公告 | 2026-12-03 2026年员工持股计划第一次持有人会议决议公告",
-        "matched_announcement": "老百姓大药房连锁股份有限公司机构投资者交流活动会议纪要（2026.11）",
-        "announcement_date": "2026-12-04",
-        "days_ago": 5,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "000001": {
-        "code": "000001",
-        "name": "平安银行",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-11-18 关于2026年二级资本债券（债券通）发行完毕的公告",
-        "matched_announcement": "关于2026年二级资本债券（债券通）发行完毕的公告",
-        "announcement_date": "2026-11-18",
-        "days_ago": 21,
-        "recency": "mid",
-        "consensus_count": 1
-      },
-      "601117": {
-        "code": "601117",
-        "name": "中国化学",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-05 中国化学关于召开2026年第一次临时股东会的通知 | 2026-11-25 中国化学关于经营情况简报的公告（2026年1-10月） | 2026-11-06 中国化学关于2022年限制性股票激励计划第三个解除限售期解除限售股份上市流通的提示性公告",
-        "matched_announcement": "中国化学关于召开2026年第一次临时股东会的通知",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "688729": {
-        "code": "688729",
-        "name": "屹唐股份",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-12-05 2026年第一次临时股东会会议资料 | 2026-11-28 关于董事会换届选举的公告 | 2026-11-28 独立董事候选人声明与承诺（刘亭立）",
-        "matched_announcement": "2026年第一次临时股东会会议资料",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "603939": {
-        "code": "603939",
-        "name": "益丰药房",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-05 益丰药房关于使用闲置募集资金进行现金管理的进展公告 | 2026-12-02 益丰药房关于以集中竞价方式回购股份的进展公告 | 2026-12-01 益丰药房2026年限制性股票激励计划授予结果公告",
-        "matched_announcement": "益丰药房关于使用闲置募集资金进行现金管理的进展公告",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "000651": {
-        "code": "000651",
-        "name": "格力电器",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-02 关于股份回购进展情况的公告 | 2026-11-26 格力电器2026年第一次临时股东会法律意见书 | 2026-11-26 2026年第一次临时股东会决议公告",
-        "matched_announcement": "关于股份回购进展情况的公告",
-        "announcement_date": "2026-12-02",
-        "days_ago": 7,
-        "recency": "recent",
-        "consensus_count": 1
-      },
-      "000100": {
-        "code": "000100",
-        "name": "TCL科技",
-        "negative_event_flags": [],
-        "announcement_categories": [],
-        "announcement_summary": "2026-11-14 00:00:00 2026年第三季度报告（英文版） | 2026-11-14 00:00:00 关于独立董事任期届满的提示性公告 | 2026-11-14 00:00:00 独立董事2026年第六次专门会议决议公告",
-        "matched_announcement": "2026年第三季度报告（英文版）",
-        "announcement_date": "2026-11-14",
-        "days_ago": 25,
-        "recency": "old",
-        "consensus_count": 1
-      },
-      "600177": {
-        "code": "600177",
-        "name": "雅戈尔",
-        "negative_event_flags": [],
-        "announcement_categories": [
-          "回购增持"
-        ],
-        "announcement_summary": "2026-12-05 雅戈尔时尚股份有限公司关于控股子公司互保的公告 | 2026-11-21 雅戈尔时尚股份有限公司关于控股股东增持股份进展公告 | 2026-11-20 雅戈尔时尚股份有限公司关于持股5%以上股东权益变动触及1%刻度的提示性公告",
-        "matched_announcement": "雅戈尔时尚股份有限公司关于控股子公司互保的公告",
-        "announcement_date": "2026-12-05",
-        "days_ago": 4,
-        "recency": "recent",
-        "consensus_count": 1
-      }
-    },
+    "by_code": {},
     "flagged_items": [],
-    "errors": []
+    "errors": [
+      "announcement screening skipped: announcement risk screening timed out after 25s"
+    ]
   },
   "market_news": {
     "items": [
       {
-        "title": "江苏博云：拟2亿元设立全资子公司布局集成电路测试业务",
-        "summary": "【江苏博云：拟2亿元设立全资子公司布局集成电路测试业务】江苏博云(301003.SZ)公告称，公司拟以自有资金2亿元投资设立全资子公司浙江衡芯测科技有限公司，主要从事第三方集成电路测试服务业务。",
-        "published_at": "12-09 18:40",
-        "source": "东方财富7x24",
-        "category": "市场要闻"
-      },
-      {
-        "title": "首批智元精灵G2机器人在领益智造产线实现一周并线",
-        "summary": "【首批智元精灵G2机器人在领益智造产线实现一周并线】近日，首批智元精灵G2机器人已在领益智造AOI尺寸检测产线上实现并线，承担料盘上下料任务，目前已连续作业数天。记者了解到，这批机器人从开箱到并线仅用时一周，部署工作由领益智造团队自主完成，智元未派驻工程团队，部署模式由“厂商驻…",
-        "published_at": "12-09 18:39",
-        "source": "东方财富7x24",
-        "category": "板块产业"
-      },
-      {
-        "title": "ST司特：全资子公司拟签订明泥湾磷矿改扩建及托管合同",
-        "summary": "【ST司特：全资子公司拟签订明泥湾磷矿改扩建及托管合同】ST司特(002538.SZ)公告称，公司全资子公司贵州路发拟与中煤第三建设集团签订明泥湾磷矿改(扩)建工程承包施工合同及整体委托经营管理合同。改扩建工程工期750天，暂定合同总价3亿元；整体托管期限三年。",
-        "published_at": "12-09 18:37",
-        "source": "东方财富7x24",
-        "category": "市场要闻"
-      },
-      {
-        "title": "迈瑞医疗：与Teratech诉讼已被终局性撤诉",
-        "summary": "【迈瑞医疗：与Teratech诉讼已被终局性撤诉】迈瑞医疗(300760)12月9日在互动平台表示，有关迈瑞与Teratech的案件，双方共同提交了不可再诉的撤诉协议，该诉讼已被终局性撤诉。",
-        "published_at": "12-09 18:34",
-        "source": "东方财富7x24",
-        "category": "市场要闻"
-      },
-      {
-        "title": "摩根大通下调西方石油、康菲石油目标价",
-        "summary": "【摩根大通下调西方石油、康菲石油目标价】摩根大通将西方石油目标价从72美元下调至64美元；将康菲石油目标价从142美元下调至135美元。",
-        "published_at": "12-09 18:33",
+        "title": "英伟达股价上涨3.4% 报133.935美元/股 总市值报3.23万亿美元",
+        "summary": "英伟达股价上涨3.4%，报133.935美元/股，总市值报3.23万亿美元。报道称，英伟达有望在当地时间下午5时30分的截止期限前提交10-Q季度报告。",
+        "published_at": "12-09 22:39",
         "source": "东方财富7x24",
         "category": "海外市场"
       },
       {
-        "title": "闽发铝业：股东拟向华夏晟大转让5%股份",
-        "summary": "【闽发铝业：股东拟向华夏晟大转让5%股份】闽发铝业(002578.SZ)公告称，公司股东黄天火及其一致行动人拟以4元/股向华夏晟大智算(北京)能源科技有限公司转让其持有的公司股份4693.15万股，占公司总股本的5.00%，交易对价总额为1.88亿元。",
-        "published_at": "12-09 18:33",
+        "title": "美光科技股价上涨6% 报705美元/股 总市值报9002亿美元",
+        "summary": "12月9日美股盘初，美光科技股价上涨6%，报705美元/股，总市值报9002亿美元。",
+        "published_at": "12-09 22:38",
+        "source": "东方财富7x24",
+        "category": "海外市场"
+      },
+      {
+        "title": "谷歌AI编程工具Antigravity的日活跃用户数增长逾60%",
+        "summary": "谷歌AI编程工具Antigravity的日活跃用户数增长逾60%。",
+        "published_at": "12-09 22:35",
+        "source": "东方财富7x24",
+        "category": "板块产业"
+      },
+      {
+        "title": "新思科技股价上涨11% 创10月1日以来最大盘中涨幅",
+        "summary": "新思科技股价上涨11%，创10月1日以来最大盘中涨幅。",
+        "published_at": "12-09 22:35",
         "source": "东方财富7x24",
         "category": "市场要闻"
+      },
+      {
+        "title": "纳斯达克中国金龙指数涨超1%",
+        "summary": "【纳斯达克中国金龙指数涨超1%】12月9日美股盘初，纳斯达克中国金龙指数涨超1%，阿特斯涨8.76%，晶科能源涨5.64%，知乎涨2.46%，腾讯音乐涨2.72%，爱奇艺涨2.92%。",
+        "published_at": "12-09 22:34",
+        "source": "东方财富7x24",
+        "category": "海外市场"
+      },
+      {
+        "title": "Chewy股价跳涨22% 创2024年6月以来最大盘中涨幅",
+        "summary": "12月9日美股盘初，Chewy股价跳涨22%，创2024年6月以来最大盘中涨幅。",
+        "published_at": "12-09 22:34",
+        "source": "东方财富7x24",
+        "category": "海外市场"
       }
     ],
     "sources": [
@@ -9618,12 +9630,12 @@
       ],
       "600930": [
         {
-          "title": "财联社 上证50指数调整5只样本 中国巨石、宝丰能源等新纳入",
-          "published_at": "11-27"
+          "title": "证券时报网 中国华电举办“华光致远 电耀新程”2026年度投资者互动交流活动",
+          "published_at": "12-09"
         },
         {
-          "title": "中国基金报 周末，大涨！周一，A股怎么走？",
-          "published_at": "11-29"
+          "title": "财联社 上证50指数调整5只样本 中国巨石、宝丰能源等新纳入",
+          "published_at": "11-27"
         }
       ],
       "002011": [
@@ -9649,7 +9661,9 @@
     },
     "errors": []
   },
-  "degradation": [],
+  "degradation": [
+    "Announcement screening: announcement screening skipped: announcement risk screening timed out after 25s"
+  ],
   "non_goals": [
     "量化形态观测与回测基准，非投资建议。",
     "Market regime stage is reporting and slice metadata only; never adjusts strategy weights.",
@@ -9736,7 +9750,7 @@
           "ai",
           "rules"
         ],
-        "avg_final_score": 79.93,
+        "avg_final_score": 79.65,
         "change_pct": 3.99,
         "announcement_risk_flags": [],
         "price": 4.17,
@@ -9745,9 +9759,9 @@
         "market_cap_yi": 1739.5,
         "reasons": [
           "市值规模+流动性因子靠前",
-          "流动性+市值规模因子靠前"
+          "量比达到3.51且价格稳步上扬，高市值配置吸引力强。"
         ],
-        "news_headline": "财联社 上证50指数调整5只样本 中国巨石、宝丰能源等新纳入"
+        "news_headline": "证券时报网 中国华电举办“华光致远 电耀新程”2026年度投资者互动交流活动"
       }
     ],
     "sector_concentration": [
@@ -9755,49 +9769,49 @@
         "industry": "汽车",
         "pick_count": 5,
         "unique_codes": 5,
-        "share_pct": 8.9
+        "share_pct": 8.3
       },
       {
         "industry": "银行",
         "pick_count": 4,
         "unique_codes": 4,
-        "share_pct": 7.1
+        "share_pct": 6.7
       },
       {
         "industry": "化学制药",
         "pick_count": 4,
         "unique_codes": 2,
-        "share_pct": 7.1
+        "share_pct": 6.7
       },
       {
         "industry": "化学制品",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       },
       {
         "industry": "医药商业",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       },
       {
         "industry": "合成纤维及树脂",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       },
       {
         "industry": "基本金属",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       },
       {
         "industry": "建筑施工",
         "pick_count": 2,
         "unique_codes": 2,
-        "share_pct": 3.6
+        "share_pct": 3.3
       }
     ],
     "strategy_pattern_resonance": [
@@ -9918,20 +9932,20 @@
   "ai_brief": {
     "mode": "llm",
     "model": "gemini-3.6-flash",
-    "headline": "A股震荡分歧上涨比率仅18.35%，资金向汽车与高股息防守板块集中",
-    "regime_interpretation": "2026年12月09日市场处于分歧阶段，上涨比率仅18.35%，中位数涨幅为-1.41%，全天成交额约1.43万亿元。全场53只非ST股涨停，8只跌停，封板率70.67%。多数个股跌幅在0%至-3%之间（3695只）。消息面上，首批智元精灵G2机器人在领益智造产线并线，江苏博云拟2亿元跨界集成电路测试；此外摩根大通下调部分海外油企目标价。盘面呈现偏防守的估值修复与高股息避险特征。",
-    "consensus_and_ai_edge": "跨策略共识聚焦济川药业（获低波质量、稳健价值、缩量回踩3策略共识）、中远海特及华电新能。行业选股集中于汽车（占比8.9%）、银行（7.1%）和化学制药（7.1%）。AI优化方面，在蓝筹收益质量策略中微调剔除平安银行等，调入拟10派10.43元的招商银行以及中国海油、中国移动，显著强化高分红与防守属性。",
+    "headline": "2026年12月9日A股分歧回调：上涨比18.35%，资金聚焦大市值低估值与防守板块",
+    "regime_interpretation": "今日大盘进入分歧阶段，个股呈现普跌格局，上涨比例仅为18.35%，涨跌幅中位数为-1.41%，全天成交额为1.43万亿元。情绪端封板率达70.67%，最高连板5连板，赚钱效应集中于少数连板及高股息防守标的。盘外消息显示，美股半导体及AI科技股表现强势、中国金龙指数涨超1%，全球科技与海外市场情绪温和。但A股内部行业轮动加快，资金整体向高股息蓝筹与业绩确定性标的避险靠拢。",
+    "consensus_and_ai_edge": "策略选股显示汽车（占比8.3%）、银行及化学制药（各占6.7%）行业集中度最高。跨策略共识聚焦济川药业（获低波质量、稳健价值、缩量回踩共识）、中远海特及放量突破的华电新能。AI优化呈现明显防守倾向：均衡多因子与蓝筹收益质量策略中，AI介入调入招商银行（大手笔分红）、中国海油、九号公司等低估值高现金流标的，淘汰高波动题材；资金热度策略则顺势捕获华翔股份等量价共振标的。",
     "risk_warnings": [
-      "石头科技存在减持提示风险；雅戈尔、平高电气、海澜之家、君正集团提示RSI超买风险。",
-      "防守资产与银行、金融板块持仓集中度较高，需关注宏观利率波动引发的集体回调风险。"
+      "石头科技提示减持风险，雅戈尔、平高电气、海澜之家、君正集团RSI指标超买，注意技术面回调。",
+      "蓝筹收益质量与双低选股策略中金融/银行行业持仓较为集中，需防范宏观利率波动带来的结构性回撤风险。"
     ],
     "watch_points": [
-      "观察沪深两市成交额能否维持在1.4万亿元上方及封板率能否维持在70%以上。",
-      "关注济川药业、华电新能等跨策略共识标的缩量回踩与放量突破信号的确认情况。"
+      "观察全市场成交额能否企稳维持在1.4万亿元上方及上涨比例是否回升。",
+      "关注华电新能突破箱体后的量能延续性，以及招商银行等高股息蓝筹在分歧格局下的防守托盘力度。"
     ],
     "disclaimer": "仅供量化研究与复盘观察，不构成投资建议。",
     "fallback_reason": null
   },
-  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-09)**\n> 盘面 **分歧**｜上涨 18.4% · 中位 -1.41%｜涨跌停 53/8（封板 70.7%）｜最高 5板 · 昨涨停 +0.87% · 成交 14,313亿\n**✅ 公告排雷**：抽检 20 只暂未见减持/立案/监管等负面关键词\n**策略与 [AI]**：规则 10 组(47只) / [AI] 6 组(27只)，AI调仓 +9/-9（大盘微跌但候选池强于大势，宜偏向低估值、高现金流与有回购/调研催化的业绩确定性标的。）\n**多策略共识(3)**：600566 济川药业(3策略)、600428 中远海特(2策略)、600930 华电新能(2策略)\n**[AI] 简评**：A股震荡分歧上涨比率仅18.35%，资金向汽车与高股息防守板块集中\n**形态雷达**：20日线低波缩量回踩(18只·观察期：中国平安、美的集团)；单阳不破(16只·观察期：国盾量子、北方稀土)；箱体突破(14只·观察期：华电新能、恒立液压)\n**盘后要闻**：江苏博云：拟2亿元设立全资子公司布局集成电路测试业务\n注：量化形态观测与回测基准，非投资建议。",
-  "im_card_chars": 504
+  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-09)**\n> 盘面 **分歧**｜上涨 18.4% · 中位 -1.41%｜涨跌停 53/8（封板 70.7%）｜最高 5板 · 昨涨停 +0.87% · 成交 14,313亿\n**⚠️ 公告排雷**：抽检 20 只（降级：announcement screening skipped: announce）\n**策略与 [AI]**：规则 10 组(47只) / [AI] 8 组(37只)，AI调仓 +13/-13（大盘微跌但候选池强于大势，宜偏向低估值、高现金流与有回购/调研催化的业绩确定性标的。）\n**多策略共识(3)**：600566 济川药业(3策略)、600428 中远海特(2策略)、600930 华电新能(2策略)\n**[AI] 简评**：2026年12月9日A股分歧回调：上涨比18.35%，资金聚焦大市值低估值与防守板块\n**形态雷达**：20日线低波缩量回踩(18只·观察期：中国平安、美的集团)；单阳不破(16只·观察期：国盾量子、北方稀土)；箱体突破(14只·观察期：华电新能、恒立液压)\n**盘后要闻**：英伟达股价上涨3.4% 报133.935美元/股 总市值报3.23万亿美元\n注：量化形态观测与回测基准，非投资建议。",
+  "im_card_chars": 555
 }
