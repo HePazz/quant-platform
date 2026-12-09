@@ -8,7 +8,7 @@
   "stale_reason": null,
   "detail_url": "",
   "market": "cn",
-  "generated_at": "2026-12-09T14:43:35.554093+00:00",
+  "generated_at": "2026-12-09T15:02:11.627600+00:00",
   "usage_policy": "cn_only_regime_slice_only",
   "strategy_display_names": {
     "balanced_alpha": "均衡多因子",
@@ -1405,6 +1405,110 @@
       ]
     },
     {
+      "run_id": "3d6c5e46f224-ai",
+      "strategy": "oversold_reversal",
+      "display_name": "超跌反转",
+      "market": "cn",
+      "track": "ai",
+      "llm_ranked": true,
+      "llm_market_view": "全市场呈现深调，候选池高成交额支撑强且估值处于合理修复区间。",
+      "created_at": "2026-12-09T15:01:12.769522+00:00",
+      "pick_count": 5,
+      "degradation": [
+        "Candidate context collected rows=12",
+        "Candidate context row errors: 000417 fund_flow: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 | fund_flow: provider cooldown active (skipped 11 candidates)",
+        "LLM context truncated: trimmed=candidate_collected_context",
+        "LLM ranking prompt truncated: trimmed=candidate_details"
+      ],
+      "picks": [
+        {
+          "rank": 1,
+          "code": "000651",
+          "name": "格力电器",
+          "industry": "白色家电",
+          "price": 38.98,
+          "pe_ratio": 8.8,
+          "pb_ratio": 1.45,
+          "market_cap_yi": 2183.4,
+          "final_score": 93.56,
+          "screen_score": 86.94,
+          "change_pct": -3.9,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "具备超20亿大额回购催化，连续5日主力资金流入，流动性充沛。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 2,
+          "code": "000960",
+          "name": "锡业股份",
+          "industry": "基本金属",
+          "price": 21.19,
+          "pe_ratio": 12.5,
+          "pb_ratio": 1.59,
+          "market_cap_yi": 348.7,
+          "final_score": 91.04,
+          "screen_score": 84.73,
+          "change_pct": -2.98,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "板块近期资金净流入靠前，连续多日主力净流入且PE处于较低水平。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 3,
+          "code": "600057",
+          "name": "厦门象屿",
+          "industry": "物流",
+          "price": 6.06,
+          "pe_ratio": 13.0,
+          "pb_ratio": 1.1,
+          "market_cap_yi": 171.7,
+          "final_score": 87.63,
+          "screen_score": 81.88,
+          "change_pct": -3.5,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "反转因子满分(100)，低PB高安全边际，错杀修复概率大。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 4,
+          "code": "002244",
+          "name": "滨江集团",
+          "industry": "房地产开发",
+          "price": 8.72,
+          "pe_ratio": 16.7,
+          "pb_ratio": 0.87,
+          "market_cap_yi": 271.3,
+          "final_score": 87.62,
+          "screen_score": 83.87,
+          "change_pct": -3.54,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "区域房企龙头，防守反转属性强，破净提供边际保护。",
+          "announcement_risk_flags": []
+        },
+        {
+          "rank": 5,
+          "code": "002080",
+          "name": "中材科技",
+          "industry": "合成纤维及树脂",
+          "price": 32.85,
+          "pe_ratio": 25.8,
+          "pb_ratio": 2.26,
+          "market_cap_yi": 579.9,
+          "final_score": 85.36,
+          "screen_score": 83.43,
+          "change_pct": -3.3,
+          "risk_level": "low",
+          "risk_flags": [],
+          "ranking_reason": "流动性评分较好，市值容量大，具备修复基础。",
+          "announcement_risk_flags": []
+        }
+      ]
+    },
+    {
       "run_id": "10de39b12870",
       "strategy": "quality_value",
       "display_name": "稳健价值",
@@ -2014,6 +2118,18 @@
       "llm_market_view": "市场表现分化，防御性药房与具备稳健业绩支撑的高动量龙头更具性价比。",
       "llm_selection_logic": "综合考量估值安全边际、回购增持催化及动量稳定性，剔除高估值且缺乏基本面支撑的标的。",
       "llm_portfolio_risk": "持仓集中于医药商业与电气设备行业，若防御板块发生资金轮动可能面临阶段性回调。"
+    },
+    {
+      "strategy": "oversold_reversal",
+      "run_id": "3d6c5e46f224-ai",
+      "rules_pick_count": 5,
+      "ai_pick_count": 5,
+      "overlap_pct": 100.0,
+      "added_by_ai": [],
+      "dropped_by_ai": [],
+      "llm_market_view": "全市场呈现深调，候选池高成交额支撑强且估值处于合理修复区间。",
+      "llm_selection_logic": "优先回购与增持利好标的，重点考察量能支撑度及基本面下行风险。",
+      "llm_portfolio_risk": "有色金属与电子元件板块持仓集中度偏高，需防范周期波动的系统风险。"
     },
     {
       "strategy": "quality_value",
@@ -9561,6 +9677,34 @@
   "market_news": {
     "items": [
       {
+        "title": "美光大涨8%领涨半导体指数 美光即将解除长达两年的股票回购限制",
+        "summary": "【美光大涨8%领涨半导体指数 美光即将解除长达两年的股票回购限制】美光科技股价上涨8.3%，报720.530美元/股，总市值报9230亿美元。美光即将解除长达两年的股票回购限制。费城半导体指数涨2.09%。SK海力士涨3.77%，迈威尔科技涨3.26%，ARM涨2.57%，英特…",
+        "published_at": "12-09 23:00",
+        "source": "东方财富7x24",
+        "category": "海外市场"
+      },
+      {
+        "title": "摩根士丹利投资管理通过其增长与创新基金投资蓝色起源",
+        "summary": "摩根士丹利投资管理通过其增长与创新基金投资蓝色起源。",
+        "published_at": "12-09 22:57",
+        "source": "东方财富7x24",
+        "category": "市场要闻"
+      },
+      {
+        "title": "美光科技股价上涨7% 即将解除长达两年的股票回购限制",
+        "summary": "美光科技股价上涨7%，报711.540美元/股，总市值报9114亿美元。美光即将解除长达两年的股票回购限制。",
+        "published_at": "12-09 22:51",
+        "source": "东方财富7x24",
+        "category": "海外市场"
+      },
+      {
+        "title": "Salesforce与谷歌云联合推出GeminiForce",
+        "summary": "Salesforce与谷歌云联合推出GeminiForce。",
+        "published_at": "12-09 22:42",
+        "source": "东方财富7x24",
+        "category": "市场要闻"
+      },
+      {
         "title": "英伟达股价上涨3.4% 报133.935美元/股 总市值报3.23万亿美元",
         "summary": "英伟达股价上涨3.4%，报133.935美元/股，总市值报3.23万亿美元。报道称，英伟达有望在当地时间下午5时30分的截止期限前提交10-Q季度报告。",
         "published_at": "12-09 22:39",
@@ -9571,34 +9715,6 @@
         "title": "美光科技股价上涨6% 报705美元/股 总市值报9002亿美元",
         "summary": "12月9日美股盘初，美光科技股价上涨6%，报705美元/股，总市值报9002亿美元。",
         "published_at": "12-09 22:38",
-        "source": "东方财富7x24",
-        "category": "海外市场"
-      },
-      {
-        "title": "谷歌AI编程工具Antigravity的日活跃用户数增长逾60%",
-        "summary": "谷歌AI编程工具Antigravity的日活跃用户数增长逾60%。",
-        "published_at": "12-09 22:35",
-        "source": "东方财富7x24",
-        "category": "板块产业"
-      },
-      {
-        "title": "新思科技股价上涨11% 创10月1日以来最大盘中涨幅",
-        "summary": "新思科技股价上涨11%，创10月1日以来最大盘中涨幅。",
-        "published_at": "12-09 22:35",
-        "source": "东方财富7x24",
-        "category": "市场要闻"
-      },
-      {
-        "title": "纳斯达克中国金龙指数涨超1%",
-        "summary": "【纳斯达克中国金龙指数涨超1%】12月9日美股盘初，纳斯达克中国金龙指数涨超1%，阿特斯涨8.76%，晶科能源涨5.64%，知乎涨2.46%，腾讯音乐涨2.72%，爱奇艺涨2.92%。",
-        "published_at": "12-09 22:34",
-        "source": "东方财富7x24",
-        "category": "海外市场"
-      },
-      {
-        "title": "Chewy股价跳涨22% 创2024年6月以来最大盘中涨幅",
-        "summary": "12月9日美股盘初，Chewy股价跳涨22%，创2024年6月以来最大盘中涨幅。",
-        "published_at": "12-09 22:34",
         "source": "东方财富7x24",
         "category": "海外市场"
       }
@@ -9662,7 +9778,8 @@
     "errors": []
   },
   "degradation": [
-    "Announcement screening: announcement screening skipped: announcement risk screening timed out after 25s"
+    "Announcement screening: announcement screening skipped: announcement risk screening timed out after 25s",
+    "AI brief fallback: llm_error:LLMClientError:LLM HTTP 401 Unauthorized: Incorrect API key provided: fdc438fa*************************************r4Dz. You can find y"
   ],
   "non_goals": [
     "量化形态观测与回测基准，非投资建议。",
@@ -9930,22 +10047,22 @@
     ]
   },
   "ai_brief": {
-    "mode": "llm",
-    "model": "gemini-3.6-flash",
-    "headline": "2026年12月9日A股分歧回调：上涨比18.35%，资金聚焦大市值低估值与防守板块",
-    "regime_interpretation": "今日大盘进入分歧阶段，个股呈现普跌格局，上涨比例仅为18.35%，涨跌幅中位数为-1.41%，全天成交额为1.43万亿元。情绪端封板率达70.67%，最高连板5连板，赚钱效应集中于少数连板及高股息防守标的。盘外消息显示，美股半导体及AI科技股表现强势、中国金龙指数涨超1%，全球科技与海外市场情绪温和。但A股内部行业轮动加快，资金整体向高股息蓝筹与业绩确定性标的避险靠拢。",
-    "consensus_and_ai_edge": "策略选股显示汽车（占比8.3%）、银行及化学制药（各占6.7%）行业集中度最高。跨策略共识聚焦济川药业（获低波质量、稳健价值、缩量回踩共识）、中远海特及放量突破的华电新能。AI优化呈现明显防守倾向：均衡多因子与蓝筹收益质量策略中，AI介入调入招商银行（大手笔分红）、中国海油、九号公司等低估值高现金流标的，淘汰高波动题材；资金热度策略则顺势捕获华翔股份等量价共振标的。",
+    "mode": "rule_fallback",
+    "model": null,
+    "headline": "盘面处于分歧阶段，上涨 18.4%（中位数 -1.41%），涨跌停 53/8（封板率 70.7%），跨策略共识 3 只",
+    "regime_interpretation": "2026-12-09 全市场情绪处于「分歧」阶段：全市场上涨占比 18.4%、中位数 -1.41%，成交额 14313亿；非 ST 涨停 53 只 / 跌停 8 只，首板封板率 70.7%，连板最高 5 板，昨涨停今日均表现 +0.87%。",
+    "consensus_and_ai_edge": "多策略共振标的前列：600566济川药业(3策略)、600428中远海特(2策略)、600930华电新能(2策略)；行业主要集中在 汽车(8.3%)、银行(6.7%)、化学制药(6.7%)；AI 赛道当日调仓累计新增 13 只 / 剔除 13 只。",
     "risk_warnings": [
-      "石头科技提示减持风险，雅戈尔、平高电气、海澜之家、君正集团RSI指标超买，注意技术面回调。",
-      "蓝筹收益质量与双低选股策略中金融/银行行业持仓较为集中，需防范宏观利率波动带来的结构性回撤风险。"
+      "已抽检 20 只核心候选，未触发减持/立案等负面关键词。"
     ],
     "watch_points": [
-      "观察全市场成交额能否企稳维持在1.4万亿元上方及上涨比例是否回升。",
-      "关注华电新能突破箱体后的量能延续性，以及招商银行等高股息蓝筹在分歧格局下的防守托盘力度。"
+      "观察次日上涨占比能否从 18.4% 修复、跌停家数（8 只）是否收敛；",
+      "跟踪昨日涨停溢价（+0.87%）与连板梯队（5 板）高度延续情况；",
+      "复盘多策略共识标的（600566 济川药业 等）次日开盘承接与换手。"
     ],
     "disclaimer": "仅供量化研究与复盘观察，不构成投资建议。",
-    "fallback_reason": null
+    "fallback_reason": "llm_error:LLMClientError:LLM HTTP 401 Unauthorized: Incorrect API key provided: fdc438fa*************************************r4Dz. You can find y"
   },
-  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-09)**\n> 盘面 **分歧**｜上涨 18.4% · 中位 -1.41%｜涨跌停 53/8（封板 70.7%）｜最高 5板 · 昨涨停 +0.87% · 成交 14,313亿\n**⚠️ 公告排雷**：抽检 20 只（降级：announcement screening skipped: announce）\n**策略与 [AI]**：规则 10 组(47只) / [AI] 8 组(37只)，AI调仓 +13/-13（大盘微跌但候选池强于大势，宜偏向低估值、高现金流与有回购/调研催化的业绩确定性标的。）\n**多策略共识(3)**：600566 济川药业(3策略)、600428 中远海特(2策略)、600930 华电新能(2策略)\n**[AI] 简评**：2026年12月9日A股分歧回调：上涨比18.35%，资金聚焦大市值低估值与防守板块\n**形态雷达**：20日线低波缩量回踩(18只·观察期：中国平安、美的集团)；单阳不破(16只·观察期：国盾量子、北方稀土)；箱体突破(14只·观察期：华电新能、恒立液压)\n**盘后要闻**：英伟达股价上涨3.4% 报133.935美元/股 总市值报3.23万亿美元\n注：量化形态观测与回测基准，非投资建议。",
-  "im_card_chars": 555
+  "im_card_markdown": "**AlphaSift A股盘后观察 (2026-12-09)**\n> 盘面 **分歧**｜上涨 18.4% · 中位 -1.41%｜涨跌停 53/8（封板 70.7%）｜最高 5板 · 昨涨停 +0.87% · 成交 14,313亿\n**⚠️ 公告排雷**：抽检 20 只（降级：announcement screening skipped: announce）\n**策略与 [AI]**：规则 10 组(47只) / [AI] 9 组(42只)，AI调仓 +13/-13（大盘微跌但候选池强于大势，宜偏向低估值、高现金流与有回购/调研催化的业绩确定性标的。）\n**多策略共识(3)**：600566 济川药业(3策略)、600428 中远海特(2策略)、600930 华电新能(2策略)\n**盘后摘要**：盘面处于分歧阶段，上涨 18.4%（中位数 -1.41%），涨跌停 53/8（封板率 70.7%），跨策略共识 3 只\n**形态雷达**：20日线低波缩量回踩(18只·观察期：中国平安、美的集团)；单阳不破(16只·观察期：国盾量子、北方稀土)；箱体突破(14只·观察期：华电新能、恒立液压)\n**盘后要闻**：美光大涨8%领涨半导体指数 美光即将解除长达两年的股票回购限制\n注：量化形态观测与回测基准，非投资建议。",
+  "im_card_chars": 563
 }
