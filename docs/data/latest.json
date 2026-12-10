@@ -177,91 +177,338 @@
     "train_ic": null,
     "train_icir": null
   },
-  "generated_at": "2026-12-10T18:20:44+08:00",
+  "generated_at": "2026-12-10T19:04:31+08:00",
   "market": {
     "review": "🎯 大盘复盘\n📊 2026-12-10 大盘复盘\n今日市场呈现中小盘与成长风格领涨的普涨格局，线下消费与文旅题材全面爆发；核心矛盾在于上证50为代表的超大盘权重横盘走弱与中小盘/消费主线情绪高涨的风格分化，明日优先观察大盘成交量的连贯性及文旅消费主线的接力强度。\n📌 一、盘面总览\n今日A股市场走出明显的偏暖普涨行情。三大指数集体收红，其中深证成指与创业板指表现抢眼，涨幅均超过1%；上证50微幅回调，呈现“成长与中小盘强、超大盘权重弱”的特征。全市场超4300只个股上涨，涨停家数达63家，赚钱效应显著扩散，整体情绪温度处于偏暖区间。\n📈 二、指数结构\n指数层面呈现出清晰的结构分化：\n* 成长与中盘领涨：创业板指（+1.52%）和深证成指（+1.20%）成为今日盘面的核心进攻引擎，走势强劲突破短线整理形态；科创50（+0.44%）表现相对平稳，跟随反弹。\n* 权重压制主板涨幅：上证指数（+0.48%）受上证50（-0.03%）微跌拖累，涨幅相对收敛，沪深300（+0.53%）温和跟涨。这反映出大型蓝筹股暂未形成进攻合力，市场资金更倾向于在弹性更大的中小盘及题材板块中寻求突破。\n🚀 三、板块主线\n* 领涨主线（线下消费与文旅）：行业维度的文化艺术业、餐饮业与公共设施管理业领涨；概念维度的旅游酒店、旅游概念强势大涨。多点开花的消费题材构成了今日最明确的交易主线，板块效应显著。\n* 情绪标杆：“昨日打二板以上表现”大涨超4%，表明连板股与短线高位题材接力顺畅，市场风偏处于高位。\n* 领跌方向：建筑安装业、船舶制造及空间站概念表现低迷，整体跌幅有限，并未引发大面积抛盘扩散，对全市场风险偏好影响较小。\n💰 四、资金与情绪\n市场交投维持高位活跃度。上涨家数达到4362家，远超下跌的747家，属于典型的普涨格局；涨跌停对比为63:7，跌停家数极少，显示市场卖压轻微，极具赚钱效应。短线资金接力意愿强烈，市场宽度处于近期高位。\n📰 五、消息催化\n今日数据集未注入特定新闻催化。盘面走势主要由市场自身流动性、技术面修复要求以及消费板块的内生轮动逻辑驱动。明日需持续密切关注外围环境及盘后是否有实质性政策或行业利好出台。\n🎯 六、明日交易计划\n* 策略定性：均衡偏进攻。在普涨格局下维持中高仓位，顺应当前市场风偏。\n* 仓位建议：维持 5-7 成仓位。\n* 关注方向：以旅游酒店、餐饮、文化艺术为代表的文旅消费主线连板接力情况，以及创业板指能否突破前高形成趋势延续。\n* 回避方向：缺乏资金关注的缩量弱势板块及防守型建筑/工程类板块。\n* 触发失效条件：若上证50指数出现大阴线加速下探拖累大盘，或短线高位龙头股大面积炸板掉队，则需及时将策略调整为防守，降低仓位。\n⚠️ 七、风险提示\n1. 超大盘权重（上证50）持续走弱可能对上证指数上方空间形成压制；\n2. 普涨后次日易面临筹码分化与获利盘回吐压力，防范追高追涨风险。\n建议仅供参考，不构成投资建议。\n三、板块主线\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 文化艺术业 +6.07%\n2 餐饮业 +6.02%\n3 公共设施管理业 +5.59%\n4 家具制造业 +4.99%\n5 住宿业 +4.80%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 建筑安装业 -0.63%\n2 社会工作 +0.00%\n3 电信、广播电视和卫星传输服务 +0.01%\n4 水上运输业 +0.14%\n5 仪器仪表制造业 +0.14%\n概念板块领涨 Top 5\n排名 概念板块 涨跌幅\n1 旅游酒店 +5.61%\n2 旅游概念 +4.33%\n3 昨日打二板以上表现 +4.22%\n4 昨日首板 +4.14%\n5 乳业 +4.06%\n概念板块领跌 Top 5\n排名 概念板块 涨跌幅\n1 船舶制造 -0.29%\n2 空间站概念 -0.18%\n3 历史新高 -0.10%\n4 昨日炸板 -0.09%\n5 昨日触板 -0.08%",
     "data_missing": false
   },
   "picks": {
-    "trade_date": "2026-12-09",
+    "trade_date": "2026-12-10",
     "stale": false,
-    "stale_reason": "",
-    "ai_brief": "纯规则选股：AI 复核报告未产出（每日数据包不可用）。风险与入选理由为规则版，AI 复核后会被覆盖。",
-    "market_regime": {},
-    "announcement_risks": [],
-    "strategies": [
-      {
-        "strategy": "balanced_alpha",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "603883",
-            "name": "老百姓",
-            "final_score": 78.9536,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "医药商业",
-            "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 78.95 分；PE 26.6，PB 1.88",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "600699",
-            "name": "均胜电子",
-            "final_score": 77.3597,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 77.36 分；PE 25.0，PB 1.73",
-            "llm_ranked": true
-          },
-          {
-            "rank": 3,
-            "code": "002011",
-            "name": "盾安环境",
-            "final_score": 76.6441,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "通用设备",
-            "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 76.64 分；PE 13.2，PB 1.88",
-            "llm_ranked": true
-          },
-          {
-            "rank": 4,
-            "code": "002517",
-            "name": "恺英网络",
-            "final_score": 74.4707,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "互联网服务",
-            "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 74.47 分；PE 13.1，PB 2.81",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
-            "code": "689009",
-            "name": "九号公司",
-            "final_score": 74.1237,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "其他交运设备",
-            "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 74.12 分；PE 17.2，PB 3.01",
-            "llm_ranked": true
-          }
-        ]
+    "stale_reason": null,
+    "ai_brief": {
+      "mode": "rule_fallback",
+      "model": null,
+      "headline": "盘面处于启动阶段，上涨 83.7%（中位数 +1.28%），涨跌停 61/1（封板率 67.0%），跨策略共识 7 只",
+      "regime_interpretation": "2026-12-10 全市场情绪处于「启动」阶段：全市场上涨占比 83.7%、中位数 +1.28%，成交额 16787亿；非 ST 涨停 61 只 / 跌停 1 只，首板封板率 67.0%，连板最高 4 板，昨涨停今日均表现 +2.82%。",
+      "consensus_and_ai_edge": "多策略共振标的前列：600060海信视像(2策略)、000100TCL科技(2策略)、600938中国海油(2策略)；行业主要集中在 汽车(6.9%)、化学制药(6.9%)、银行(5.2%)；AI 赛道当日调仓累计新增 8 只 / 剔除 8 只。",
+      "risk_warnings": [
+        "已抽检 20 只核心候选，未触发减持/立案等负面关键词。"
+      ],
+      "watch_points": [
+        "观察次日上涨占比能否从 83.7% 修复、跌停家数（1 只）是否收敛；",
+        "跟踪昨日涨停溢价（+2.82%）与连板梯队（4 板）高度延续情况；",
+        "复盘多策略共识标的（600060 海信视像 等）次日开盘承接与换手。"
+      ],
+      "disclaimer": "仅供量化研究与复盘观察，不构成投资建议。",
+      "fallback_reason": "llm_error:LLMClientError:LLM request timed out"
+    },
+    "market_regime": {
+      "trade_date": "2026-12-10",
+      "traded_count": 5580,
+      "advancing_count": 4671,
+      "declining_count": 786,
+      "flat_count": 123,
+      "advance_ratio_pct": 83.71,
+      "limit_up_count": 62,
+      "non_st_limit_up_count": 61,
+      "one_price_limit_up_count": 1,
+      "broken_board_count": 33,
+      "non_st_broken_board_count": 30,
+      "seal_rate_pct": 67.03,
+      "limit_down_count": 1,
+      "non_st_limit_down_count": 1,
+      "one_price_limit_down_count": 0,
+      "max_consecutive_limit_up": 4,
+      "consecutive_board_ladder": {
+        "2": 7,
+        "3": 4,
+        "4": 2
       },
+      "prev_limit_up_count": 53,
+      "prev_limit_up_avg_return_pct": 2.82,
+      "prev_limit_up_open_premium_pct": 1.13,
+      "prev_limit_up_win_rate_pct": 62.26,
+      "prev_limit_up_promoted_count": 13,
+      "prev_limit_up_promotion_rate_pct": 24.53,
+      "total_amount_yi": 16786.55,
+      "amount_is_proxy": false,
+      "regime_stage": "startup",
+      "regime_stage_label": "启动",
+      "regime_reasons": [
+        "上涨占比 83.7%",
+        "非ST涨停 61",
+        "昨涨停溢价 +2.82%"
+      ],
+      "usage_policy": "reporting_and_slice_only",
+      "median_return_pct": 1.28,
+      "return_distribution": {
+        "le_neg7": 14,
+        "neg7_neg3": 46,
+        "neg3_0": 726,
+        "flat": 123,
+        "pos0_3": 3851,
+        "pos3_7": 698,
+        "ge_pos7": 122
+      }
+    },
+    "announcement_risks": {
+      "checked_count": 20,
+      "flagged_count": 0,
+      "by_code": {
+        "600060": {
+          "code": "600060",
+          "name": "海信视像",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-11-28 海信视像2026年第二次临时股东会会议资料 | 2026-11-26 海信视像：第十届董事会第二十六次会议决议公告 | 2026-11-26 海信视像：关于公司2027年度以闲置自有资金进行委托理财的公告",
+          "matched_announcement": "海信视像2026年第二次临时股东会会议资料",
+          "announcement_date": "2026-11-28",
+          "days_ago": 12,
+          "recency": "mid",
+          "consensus_count": 2
+        },
+        "000100": {
+          "code": "000100",
+          "name": "TCL科技",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-11-14 00:00:00 2026年第三季度报告（英文版） | 2026-11-14 00:00:00 关于独立董事任期届满的提示性公告 | 2026-11-14 00:00:00 独立董事2026年第六次专门会议决议公告",
+          "matched_announcement": "2026年第三季度报告（英文版）",
+          "announcement_date": "2026-11-14",
+          "days_ago": 26,
+          "recency": "old",
+          "consensus_count": 2
+        },
+        "600938": {
+          "code": "600938",
+          "name": "中国海油",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-03 中国海洋石油有限公司2026年第八次董事会决议公告 | 2026-10-31 中国海洋石油有限公司关于开展套期保值业务的可行性分析报告 | 2026-10-31 中国海洋石油有限公司2026年第七次董事会决议公告",
+          "matched_announcement": "中国海洋石油有限公司2026年第八次董事会决议公告",
+          "announcement_date": "2026-12-03",
+          "days_ago": 7,
+          "recency": "recent",
+          "consensus_count": 2
+        },
+        "000999": {
+          "code": "000999",
+          "name": "华润三九",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-08 关于子公司获得药品注册证书的公告 | 2026-11-21 关于参加2026年度深圳辖区上市公司投资者网上集体接待日的公告",
+          "matched_announcement": "关于子公司获得药品注册证书的公告",
+          "announcement_date": "2026-12-08",
+          "days_ago": 2,
+          "recency": "recent",
+          "consensus_count": 2
+        },
+        "600398": {
+          "code": "600398",
+          "name": "海澜之家",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-01 海澜之家集团股份有限公司环境、社会及管治管理制度（草案）（H股发行上市后适用） | 2026-12-01 海澜之家集团股份有限公司2027年度“提质增效重回报”2.0行动方案 | 2026-12-01 海澜之家集团股份有限公司第十届第五次董事会（现场结合通讯）决议公告",
+          "matched_announcement": "海澜之家集团股份有限公司环境、社会及管治管理制度（草案）（H股发行上市后适用）",
+          "announcement_date": "2026-12-01",
+          "days_ago": 9,
+          "recency": "mid",
+          "consensus_count": 2
+        },
+        "688729": {
+          "code": "688729",
+          "name": "屹唐股份",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-05 2026年第一次临时股东会会议资料 | 2026-11-28 关于董事会换届选举的公告 | 2026-11-28 独立董事候选人声明与承诺（刘亭立）",
+          "matched_announcement": "2026年第一次临时股东会会议资料",
+          "announcement_date": "2026-12-05",
+          "days_ago": 5,
+          "recency": "recent",
+          "consensus_count": 2
+        },
+        "603369": {
+          "code": "603369",
+          "name": "今世缘",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-11-17 江苏今世缘酒业股份有限公司关于2020年股票期权激励计划剩余股票期权注销完成的公告 | 2026-10-31 江苏今世缘酒业股份有限公司2026年1至9月份与行业相关的定期经营数据公告 | 2026-10-31 江苏今世缘酒业股份有限公司第六届董事会第三次会议决议公告",
+          "matched_announcement": "江苏今世缘酒业股份有限公司关于2020年股票期权激励计划剩余股票期权注销完成的公告",
+          "announcement_date": "2026-11-17",
+          "days_ago": 23,
+          "recency": "old",
+          "consensus_count": 2
+        },
+        "688297": {
+          "code": "688297",
+          "name": "中无人机",
+          "negative_event_flags": [],
+          "announcement_categories": [
+            "重大合同"
+          ],
+          "announcement_summary": "2026-12-10 中无人机2026年第三次临时股东会会议资料 | 2026-12-10 关于签订日常经营重大合同暨关联交易的公告 | 2026-12-10 关于召开2026年第四次临时股东会的通知",
+          "matched_announcement": "中无人机2026年第三次临时股东会会议资料",
+          "announcement_date": "2026-12-10",
+          "days_ago": 0,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "600258": {
+          "code": "600258",
+          "name": "首旅酒店",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-08 《北京首旅酒店（集团）股份有限公司关联交易管理办法》 | 2026-12-08 北京首旅酒店（集团）股份有限公司关于修订《公司投资理财管理办法》的公告 | 2026-12-08 北京首旅酒店（集团）股份有限公司关于公司董事会战略与ESG委员会变更为董事会战略、科技与ESG委员会的公告",
+          "matched_announcement": "《北京首旅酒店（集团）股份有限公司关联交易管理办法》",
+          "announcement_date": "2026-12-08",
+          "days_ago": 2,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "601128": {
+          "code": "601128",
+          "name": "常熟银行",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-10 江苏常熟农村商业银行股份有限公司关于陆水琴女士董事任职资格获核准的公告 | 2026-12-08 江苏常熟农村商业银行股份有限公司关于钱锋先生董事任职资格获核准的公告 | 2026-11-17 江苏常熟农村商业银行股份有限公司2026年第三次临时股东会决议公告",
+          "matched_announcement": "江苏常熟农村商业银行股份有限公司关于陆水琴女士董事任职资格获核准的公告",
+          "announcement_date": "2026-12-10",
+          "days_ago": 0,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "603259": {
+          "code": "603259",
+          "name": "药明康德",
+          "negative_event_flags": [],
+          "announcement_categories": [
+            "股权激励"
+          ],
+          "announcement_summary": "2026-12-05 H股公告 | 2026-12-05 关于2026年A股员工持股计划非交易过户完成的公告",
+          "matched_announcement": "H股公告",
+          "announcement_date": "2026-12-05",
+          "days_ago": 5,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "002475": {
+          "code": "002475",
+          "name": "立讯精密",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-05 00:00:00 H股公告-截至2026年11月30日止月份之股份发行人的证券变动月报表 | 2026-12-03 00:00:00 H股公告-翌日披露报表 | 2026-12-02 00:00:00 H股公告-翌日披露报表",
+          "matched_announcement": "H股公告-截至2026年11月30日止月份之股份发行人的证券变动月报表",
+          "announcement_date": "2026-12-05",
+          "days_ago": 5,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "600895": {
+          "code": "600895",
+          "name": "张江高科",
+          "negative_event_flags": [],
+          "announcement_categories": [
+            "业绩"
+          ],
+          "announcement_summary": "2026-12-05 股票交易异常波动公告 | 2026-12-03 第九届董事会第三十一次会议决议公告 | 2026-12-03 年报信息披露重大差错责任追究制度（2026年12月修订）",
+          "matched_announcement": "股票交易异常波动公告",
+          "announcement_date": "2026-12-05",
+          "days_ago": 5,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "300012": {
+          "code": "300012",
+          "name": "华测检测",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-10 第七届董事会第九次会议决议公告 | 2026-12-10 关于出售参股公司浙江方圆电气设备检测有限公司13%股权的公告 | 2026-11-28 关于变更签字注册会计师的公告",
+          "matched_announcement": "第七届董事会第九次会议决议公告",
+          "announcement_date": "2026-12-10",
+          "days_ago": 0,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "600285": {
+          "code": "600285",
+          "name": "羚锐制药",
+          "negative_event_flags": [],
+          "announcement_categories": [
+            "业绩"
+          ],
+          "announcement_summary": "2026-11-17 羚锐制药关于获得药品注册证书的公告 | 2026-10-30 羚锐制药2026年第三季度报告 | 2026-10-30 羚锐制药关于召开2026年第三季度业绩说明会的公告",
+          "matched_announcement": "羚锐制药关于获得药品注册证书的公告",
+          "announcement_date": "2026-11-17",
+          "days_ago": 23,
+          "recency": "old",
+          "consensus_count": 1
+        },
+        "001287": {
+          "code": "001287",
+          "name": "中电港",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-09 关于拟变更会计师事务所的公告 | 2026-12-09 关于增加2026年度综合授信额度的公告 | 2026-12-09 关于2027年度日常关联交易预计的公告",
+          "matched_announcement": "关于拟变更会计师事务所的公告",
+          "announcement_date": "2026-12-09",
+          "days_ago": 1,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "600036": {
+          "code": "600036",
+          "name": "招商银行",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-09 招商银行股份有限公司关于对2021年无固定期限资本债券行使赎回选择权的公告 | 2026-12-08 招商银行股份有限公司关于无固定期限资本债券发行完毕的公告 | 2026-12-05 招商银行股份有限公司董事会决议公告",
+          "matched_announcement": "招商银行股份有限公司关于对2021年无固定期限资本债券行使赎回选择权的公告",
+          "announcement_date": "2026-12-09",
+          "days_ago": 1,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "688525": {
+          "code": "688525",
+          "name": "佰维存储",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-10 2026年第六次临时股东会会议资料 | 2026-12-08 关于2027年度开展金融衍生品套期保值业务的公告 | 2026-12-08 关于2027年度日常关联交易预计的公告",
+          "matched_announcement": "2026年第六次临时股东会会议资料",
+          "announcement_date": "2026-12-10",
+          "days_ago": 0,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "601117": {
+          "code": "601117",
+          "name": "中国化学",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-05 中国化学关于召开2026年第一次临时股东会的通知 | 2026-11-25 中国化学关于经营情况简报的公告（2026年1-10月） | 2026-11-06 中国化学关于2022年限制性股票激励计划第三个解除限售期解除限售股份上市流通的提示性公告",
+          "matched_announcement": "中国化学关于召开2026年第一次临时股东会的通知",
+          "announcement_date": "2026-12-05",
+          "days_ago": 5,
+          "recency": "recent",
+          "consensus_count": 1
+        },
+        "603345": {
+          "code": "603345",
+          "name": "安井食品",
+          "negative_event_flags": [],
+          "announcement_categories": [],
+          "announcement_summary": "2026-12-04 安井食品关于控股股东股权结构变更的提示性公告 | 2026-12-04 H股公告（截至2026年11月30日止之股份发行人的证券变动月报表） | 2026-11-06 H股公告（截至2026年10月31日止之股份发行人的证券变动月报表）",
+          "matched_announcement": "安井食品关于控股股东股权结构变更的提示性公告",
+          "announcement_date": "2026-12-04",
+          "days_ago": 6,
+          "recency": "recent",
+          "consensus_count": 1
+        }
+      },
+      "flagged_items": [],
+      "errors": []
+    },
+    "strategies": [
       {
         "strategy": "balanced_alpha",
         "market": "cn",
@@ -269,67 +516,67 @@
         "picks": [
           {
             "rank": 1,
-            "code": "300957",
-            "name": "贝泰妮",
-            "final_score": 76.175,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "001287",
+            "name": "中电港",
+            "final_score": 76.58,
+            "screen_score": 74.38,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "化学制品",
+            "industry": "贸易",
             "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 76.17 分；PE 21.4，PB 1.93",
+            "ranking_reason": "活跃度+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "002249",
-            "name": "大洋电机",
-            "final_score": 74.9464,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "002011",
+            "name": "盾安环境",
+            "final_score": 71.01,
+            "screen_score": 68.81,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "电机",
+            "industry": "通用设备",
             "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 74.95 分；PE 21.8，PB 1.62",
+            "ranking_reason": "估值+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600699",
-            "name": "均胜电子",
-            "final_score": 73.9328,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "300184",
+            "name": "力源信息",
+            "final_score": 69.53,
+            "screen_score": 69.53,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "汽车",
+            "industry": "电子器件",
             "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 73.93 分；PE 25.0，PB 1.73",
+            "ranking_reason": "活跃度+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "603883",
-            "name": "老百姓",
-            "final_score": 73.2559,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "603305",
+            "name": "旭升集团",
+            "final_score": 69.41,
+            "screen_score": 69.41,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "医药商业",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 73.26 分；PE 26.6，PB 1.88",
+            "ranking_reason": "活跃度+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600256",
-            "name": "广汇能源",
-            "final_score": 72.7325,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "002155",
+            "name": "湖南黄金",
+            "final_score": 69.17,
+            "screen_score": 69.17,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "煤炭",
+            "industry": "贵金属",
             "concepts": [],
-            "ranking_reason": "多因子综合，综合评分 72.73 分；PE 14.9，PB 1.75",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           }
         ]
@@ -337,216 +584,72 @@
       {
         "strategy": "blue_chip_income",
         "market": "cn",
-        "source": "ai",
+        "source": "rules",
         "picks": [
           {
             "rank": 1,
             "code": "600036",
             "name": "招商银行",
-            "final_score": 82.8149,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 80.25,
+            "screen_score": 80.25,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "银行",
             "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 82.81 分；PE 7.0，PB 0.91",
-            "llm_ranked": true
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 2,
             "code": "601668",
             "name": "中国建筑",
-            "final_score": 80.4779,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 77.67,
+            "screen_score": 75.17,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "建筑施工",
             "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 80.48 分；PE 6.6，PB 0.39",
-            "llm_ranked": true
+            "ranking_reason": "活跃度+估值因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 3,
+            "code": "000651",
+            "name": "格力电器",
+            "final_score": 72.16,
+            "screen_score": 72.16,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "白色家电",
+            "concepts": [],
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
             "code": "600938",
             "name": "中国海油",
-            "final_score": 72.0417,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 68.72,
+            "screen_score": 67.52,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "石油天然气",
             "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 72.04 分；PE 10.4，PB 1.71",
-            "llm_ranked": true
-          },
-          {
-            "rank": 4,
-            "code": "600941",
-            "name": "中国移动",
-            "final_score": 68.485,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "通信运营",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 68.48 分；PE 17.9，PB 1.64",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
-            "code": "600104",
-            "name": "上汽集团",
-            "final_score": 62.2487,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 62.25 分；PE 14.1，PB 0.36",
-            "llm_ranked": true
-          }
-        ]
-      },
-      {
-        "strategy": "blue_chip_income",
-        "market": "cn",
-        "source": "rules",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "000001",
-            "name": "平安银行",
-            "final_score": 83.243,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "银行",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 83.24 分；PE 5.4，PB 0.49",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "601668",
-            "name": "中国建筑",
-            "final_score": 78.9631,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "建筑施工",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 78.96 分；PE 6.6，PB 0.39",
-            "llm_ranked": false
-          },
-          {
-            "rank": 3,
-            "code": "601600",
-            "name": "中国铝业",
-            "final_score": 66.375,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "基本金属",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 66.38 分；PE 6.9，PB 1.58",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600104",
-            "name": "上汽集团",
-            "final_score": 63.4479,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 63.45 分；PE 14.1，PB 0.36",
+            "ranking_reason": "市值规模+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
             "code": "600150",
             "name": "中国船舶",
-            "final_score": 61.6905,
-            "screen_score": null,
-            "risk_level": "中",
+            "final_score": 63.42,
+            "screen_score": 63.42,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "船舶与海洋装备",
             "concepts": [],
-            "ranking_reason": "蓝筹红利，综合评分 61.69 分；PE 17.9，PB 1.79",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
-          }
-        ]
-      },
-      {
-        "strategy": "capital_heat",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "600930",
-            "name": "华电新能",
-            "final_score": 78.8052,
-            "screen_score": null,
-            "risk_level": "中高",
-            "risk_flags": [],
-            "industry": "电力",
-            "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 78.81 分；PE 38.3，PB 1.55",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "603019",
-            "name": "中科曙光",
-            "final_score": 78.6019,
-            "screen_score": null,
-            "risk_level": "中高",
-            "risk_flags": [],
-            "industry": "计算机硬件",
-            "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 78.60 分；PE 42.9，PB 5.29",
-            "llm_ranked": true
-          },
-          {
-            "rank": 3,
-            "code": "600776",
-            "name": "东方通信",
-            "final_score": 75.4579,
-            "screen_score": null,
-            "risk_level": "高",
-            "risk_flags": [],
-            "industry": "通信设备",
-            "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 75.46 分；PE 58.1，PB 3.74",
-            "llm_ranked": true
-          },
-          {
-            "rank": 4,
-            "code": "603305",
-            "name": "旭升集团",
-            "final_score": 74.6907,
-            "screen_score": null,
-            "risk_level": "中高",
-            "risk_flags": [],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 74.69 分；PE 37.3，PB 1.51",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
-            "code": "603112",
-            "name": "华翔股份",
-            "final_score": 72.6043,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "金属制品",
-            "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 72.60 分；PE 22.1，PB 2.37",
-            "llm_ranked": true
           }
         ]
       },
@@ -557,140 +660,152 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600930",
-            "name": "华电新能",
-            "final_score": 72.0753,
-            "screen_score": null,
-            "risk_level": "中高",
+            "code": "688525",
+            "name": "佰维存储",
+            "final_score": 76.89,
+            "screen_score": 74.49,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "电力",
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 72.08 分；PE 38.3，PB 1.55",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "603019",
-            "name": "中科曙光",
-            "final_score": 71.3365,
-            "screen_score": null,
-            "risk_level": "中高",
+            "code": "601888",
+            "name": "中国中免",
+            "final_score": 73.26,
+            "screen_score": 70.86,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "计算机硬件",
+            "industry": "零售",
             "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 71.34 分；PE 42.9，PB 5.29",
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600776",
-            "name": "东方通信",
-            "final_score": 71.1631,
-            "screen_score": null,
-            "risk_level": "高",
-            "risk_flags": [],
-            "industry": "通信设备",
+            "code": "688729",
+            "name": "屹唐股份",
+            "final_score": 72.98,
+            "screen_score": 72.58,
+            "risk_level": "low",
+            "risk_flags": [
+              "high_pb"
+            ],
+            "industry": "专用设备",
             "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 71.16 分；PE 58.1，PB 3.74",
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "603305",
-            "name": "旭升集团",
-            "final_score": 69.2179,
-            "screen_score": null,
-            "risk_level": "中高",
+            "code": "300567",
+            "name": "精测电子",
+            "final_score": 72.14,
+            "screen_score": 69.74,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "汽车",
+            "industry": "通用设备",
             "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 69.22 分；PE 37.3，PB 1.51",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "001337",
-            "name": "四川黄金",
-            "final_score": 68.6283,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 71.99,
+            "screen_score": 69.59,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "贵金属",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "资金活跃，综合评分 68.63 分；PE 24.5，PB 7.28",
+            "ranking_reason": "估值+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
       },
       {
-        "strategy": "dual_low",
+        "strategy": "capital_heat",
         "market": "cn",
         "source": "ai",
         "picks": [
           {
             "rank": 1,
-            "code": "601117",
-            "name": "中国化学",
-            "final_score": 86.6205,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "建筑施工",
+            "code": "688525",
+            "name": "佰维存储",
+            "final_score": 82.09,
+            "screen_score": 74.49,
+            "risk_level": "low",
+            "risk_flags": [
+              "套期保值风险"
+            ],
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 86.62 分；PE 6.6，PB 0.61",
-            "llm_ranked": true
+            "ranking_reason": "业绩爆表且主力资金净流入超2.4亿元，兼具低PE与极佳流动性",
+            "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "600741",
-            "name": "华域汽车",
-            "final_score": 84.6977,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "汽车",
+            "code": "601888",
+            "name": "中国中免",
+            "final_score": 75.91,
+            "screen_score": 70.86,
+            "risk_level": "low",
+            "risk_flags": [
+              "消费力恢复缓慢"
+            ],
+            "industry": "零售",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 84.70 分；PE 7.1，PB 0.71",
-            "llm_ranked": true
+            "ranking_reason": "放量大涨5.93%，量比2.84，资金大幅布局消费龙头复苏",
+            "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "002432",
-            "name": "九安医疗",
-            "final_score": 83.9567,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "医疗器械",
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 74.35,
+            "screen_score": 69.59,
+            "risk_level": "low",
+            "risk_flags": [
+              "原材料价格波动"
+            ],
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 83.96 分；PE 3.9，PB 0.90",
-            "llm_ranked": true
+            "ranking_reason": "估值低廉且放量突破，基本面稳健，兼具安全边际与弹性",
+            "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "601577",
-            "name": "长沙银行",
-            "final_score": 82.7311,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "银行",
+            "code": "688297",
+            "name": "中无人机",
+            "final_score": 72.7,
+            "screen_score": 68.84,
+            "risk_level": "low",
+            "risk_flags": [
+              "业绩波动大"
+            ],
+            "industry": "航空航天装备",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 82.73 分；PE 4.8，PB 0.53",
-            "llm_ranked": true
+            "ranking_reason": "量价配合良好，具备军工与低空经济双重主题扩散效应",
+            "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "601233",
-            "name": "桐昆股份",
-            "final_score": 78.9784,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "合成纤维及树脂",
+            "code": "600258",
+            "name": "首旅酒店",
+            "final_score": 71.4,
+            "screen_score": 67.33,
+            "risk_level": "low",
+            "risk_flags": [
+              "需求疲软"
+            ],
+            "industry": "休闲服务",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 78.98 分；PE 6.3，PB 1.03",
-            "llm_ranked": true
+            "ranking_reason": "价值因子得分最高，价格稳步反弹且量比2.2",
+            "llm_ranked": false
           }
         ]
       },
@@ -703,65 +818,137 @@
             "rank": 1,
             "code": "601117",
             "name": "中国化学",
-            "final_score": 82.7009,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 83.22,
+            "screen_score": 80.22,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "建筑施工",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 82.70 分；PE 6.6，PB 0.61",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
             "code": "601997",
             "name": "贵阳银行",
-            "final_score": 82.6385,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 82.97,
+            "screen_score": 79.97,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "银行",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 82.64 分；PE 4.5，PB 0.32",
+            "ranking_reason": "估值+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
             "code": "600741",
             "name": "华域汽车",
-            "final_score": 80.8295,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 81.59,
+            "screen_score": 78.59,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 80.83 分；PE 7.1，PB 0.71",
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
             "code": "002432",
             "name": "九安医疗",
-            "final_score": 80.7945,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 77.95,
+            "screen_score": 74.95,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "医疗器械",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 80.79 分；PE 3.9，PB 0.90",
+            "ranking_reason": "流动性+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
             "code": "601233",
             "name": "桐昆股份",
-            "final_score": 74.6306,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 74.23,
+            "screen_score": 74.23,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "合成纤维及树脂",
             "concepts": [],
-            "ranking_reason": "低 PE + 低 PB，综合评分 74.63 分；PE 6.3，PB 1.03",
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "dual_low",
+        "market": "cn",
+        "source": "ai",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "601117",
+            "name": "中国化学",
+            "final_score": 86.93,
+            "screen_score": 80.22,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "建筑施工",
+            "concepts": [],
+            "ranking_reason": "新签合同稳健，PE仅6.6倍，主力资金积极流入。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "600741",
+            "name": "华域汽车",
+            "final_score": 85.55,
+            "screen_score": 78.59,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "汽车",
+            "concepts": [],
+            "ranking_reason": "PE仅7.1倍，汽车供应链景气度回升带动估值修复。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "002432",
+            "name": "九安医疗",
+            "final_score": 82.57,
+            "screen_score": 74.95,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "医疗器械",
+            "concepts": [],
+            "ranking_reason": "估值极低，流动性充裕，具备出海与资产配置催化。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "601128",
+            "name": "常熟银行",
+            "final_score": 81.76,
+            "screen_score": 78.26,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "银行",
+            "concepts": [],
+            "ranking_reason": "基本面在同类银行中最优，资产质量优异。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "601233",
+            "name": "桐昆股份",
+            "final_score": 78.74,
+            "screen_score": 74.23,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "合成纤维及树脂",
+            "concepts": [],
+            "ranking_reason": "PE仅6.3倍，行业基本面筑底回升。",
             "llm_ranked": false
           }
         ]
@@ -769,287 +956,224 @@
       {
         "strategy": "low_volatility_quality",
         "market": "cn",
-        "source": "ai",
+        "source": "rules",
         "picks": [
           {
             "rank": 1,
-            "code": "000568",
-            "name": "泸州老窖",
-            "final_score": 80.5846,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "饮料",
+            "code": "600398",
+            "name": "海澜之家",
+            "final_score": 75.74,
+            "screen_score": 75.44,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "服装家纺",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 80.58 分；PE 22.6，PB 2.76",
-            "llm_ranked": true
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "600901",
-            "name": "江苏金租",
-            "final_score": 76.8696,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "000999",
+            "name": "华润三九",
+            "final_score": 73.43,
+            "screen_score": 71.63,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "非银行金融",
+            "industry": "化学制药",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 76.87 分；PE 13.3，PB 1.74",
-            "llm_ranked": true
+            "ranking_reason": "低波稳健+活跃度因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600710",
-            "name": "苏美达",
-            "final_score": 75.3919,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "603369",
+            "name": "今世缘",
+            "final_score": 73.08,
+            "screen_score": 71.28,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "贸易",
+            "industry": "饮料",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 75.39 分；PE 11.0，PB 1.76",
-            "llm_ranked": true
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 4,
             "code": "002078",
             "name": "太阳纸业",
-            "final_score": 75.2392,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 72.47,
+            "screen_score": 70.27,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "造纸印刷",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 75.24 分；PE 10.9，PB 1.24",
-            "llm_ranked": true
+            "ranking_reason": "估值+低波稳健因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "000538",
-            "name": "云南白药",
-            "final_score": 74.995,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "600930",
+            "name": "华电新能",
+            "final_score": 69.79,
+            "screen_score": 69.79,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "中药生产",
+            "industry": "电力",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 75.00 分；PE 19.7，PB 2.55",
-            "llm_ranked": true
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
           }
         ]
       },
       {
-        "strategy": "low_volatility_quality",
+        "strategy": "momentum_quality",
         "market": "cn",
         "source": "rules",
         "picks": [
           {
             "rank": 1,
-            "code": "600566",
-            "name": "济川药业",
-            "final_score": 72.2186,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "603345",
+            "name": "安井食品",
+            "final_score": 85.37,
+            "screen_score": 82.97,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "化学制药",
+            "industry": "食品",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 72.22 分；PE 16.3，PB 2.10",
+            "ranking_reason": "动量+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "000568",
-            "name": "泸州老窖",
-            "final_score": 71.441,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "饮料",
+            "code": "688169",
+            "name": "石头科技",
+            "final_score": 84.17,
+            "screen_score": 83.27,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "机器人",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 71.44 分；PE 22.6，PB 2.76",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "300012",
-            "name": "华测检测",
-            "final_score": 69.5654,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "专业服务",
+            "code": "688729",
+            "name": "屹唐股份",
+            "final_score": 78.95,
+            "screen_score": 80.05,
+            "risk_level": "low",
+            "risk_flags": [
+              "high_pb",
+              "rsi_overbought"
+            ],
+            "industry": "专用设备",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 69.57 分；PE 23.5，PB 3.26",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "600901",
-            "name": "江苏金租",
-            "final_score": 69.116,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "002867",
+            "name": "周大生",
+            "final_score": 72.7,
+            "screen_score": 68.5,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "珠宝首饰",
+            "concepts": [],
+            "ranking_reason": "动量+估值因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "600809",
+            "name": "山西汾酒",
+            "final_score": 69.99,
+            "screen_score": 69.09,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "饮料",
+            "concepts": [],
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "oversold_reversal",
+        "market": "cn",
+        "source": "rules",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "600120",
+            "name": "浙江东方",
+            "final_score": 83.66,
+            "screen_score": 79.26,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "非银行金融",
             "concepts": [],
-            "ranking_reason": "低波防守，综合评分 69.12 分；PE 13.3，PB 1.74",
+            "ranking_reason": "超跌反转+估值因子靠前",
             "llm_ranked": false
-          },
-          {
-            "rank": 5,
-            "code": "600398",
-            "name": "海澜之家",
-            "final_score": 66.9,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "服装家纺",
-            "concepts": [],
-            "ranking_reason": "低波防守，综合评分 66.90 分；PE 16.3，PB 1.98",
-            "llm_ranked": false
-          }
-        ]
-      },
-      {
-        "strategy": "momentum_quality",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "603939",
-            "name": "益丰药房",
-            "final_score": 83.3604,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "医药商业",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 83.36 分；PE 18.8，PB 2.87",
-            "llm_ranked": true
           },
           {
             "rank": 2,
-            "code": "688729",
-            "name": "屹唐股份",
-            "final_score": 81.4694,
-            "screen_score": null,
-            "risk_level": "高",
+            "code": "600938",
+            "name": "中国海油",
+            "final_score": 82.6,
+            "screen_score": 78.2,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "专用设备",
+            "industry": "石油天然气",
             "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 81.47 分；PE 64.7，PB 8.11",
-            "llm_ranked": true
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "688169",
-            "name": "石头科技",
-            "final_score": 79.5284,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "688002",
+            "name": "睿创微纳",
+            "final_score": 82.07,
+            "screen_score": 80.07,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "机器人",
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 79.53 分；PE 22.6，PB 2.69",
-            "llm_ranked": true
+            "ranking_reason": "超跌反转+流动性因子靠前",
+            "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "600312",
-            "name": "平高电气",
-            "final_score": 76.3061,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "输变电设备",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 76.31 分；PE 23.7，PB 2.71",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
             "code": "002226",
             "name": "江南化工",
-            "final_score": 69.8667,
-            "screen_score": null,
-            "risk_level": "中高",
+            "final_score": 81.75,
+            "screen_score": 79.75,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "化学制品",
             "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 69.87 分；PE 39.0，PB 1.72",
-            "llm_ranked": true
-          }
-        ]
-      },
-      {
-        "strategy": "momentum_quality",
-        "market": "cn",
-        "source": "rules",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "688729",
-            "name": "屹唐股份",
-            "final_score": 77.1823,
-            "screen_score": null,
-            "risk_level": "高",
-            "risk_flags": [],
-            "industry": "专用设备",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 77.18 分；PE 64.7，PB 8.11",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "603939",
-            "name": "益丰药房",
-            "final_score": 75.6673,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "医药商业",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 75.67 分；PE 18.8，PB 2.87",
-            "llm_ranked": false
-          },
-          {
-            "rank": 3,
-            "code": "688169",
-            "name": "石头科技",
-            "final_score": 73.9474,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "机器人",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 73.95 分；PE 22.6，PB 2.69",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600312",
-            "name": "平高电气",
-            "final_score": 70.2435,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "输变电设备",
-            "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 70.24 分；PE 23.7，PB 2.71",
+            "ranking_reason": "超跌反转+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
             "code": "000700",
             "name": "模塑科技",
-            "final_score": 66.4048,
-            "screen_score": null,
-            "risk_level": "中",
+            "final_score": 77.96,
+            "screen_score": 75.96,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "趋势 + 质量，综合评分 66.40 分；PE 28.1，PB 3.94",
+            "ranking_reason": "超跌反转+流动性因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1061,212 +1185,68 @@
         "picks": [
           {
             "rank": 1,
-            "code": "000651",
-            "name": "格力电器",
-            "final_score": 93.5642,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "688002",
+            "name": "睿创微纳",
+            "final_score": 85.04,
+            "screen_score": 80.07,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "白色家电",
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 93.56 分；PE 8.8，PB 1.45",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "000960",
-            "name": "锡业股份",
-            "final_score": 91.0403,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "基本金属",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 91.04 分；PE 12.5，PB 1.59",
-            "llm_ranked": true
-          },
-          {
-            "rank": 3,
-            "code": "600057",
-            "name": "厦门象屿",
-            "final_score": 87.6251,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "物流",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 87.63 分；PE 13.0，PB 1.10",
-            "llm_ranked": true
-          },
-          {
-            "rank": 4,
-            "code": "002244",
-            "name": "滨江集团",
-            "final_score": 87.6198,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "房地产开发",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 87.62 分；PE 16.7，PB 0.87",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
-            "code": "002080",
-            "name": "中材科技",
-            "final_score": 85.3566,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "合成纤维及树脂",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 85.36 分；PE 25.8，PB 2.26",
-            "llm_ranked": true
-          }
-        ]
-      },
-      {
-        "strategy": "oversold_reversal",
-        "market": "cn",
-        "source": "rules",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "000651",
-            "name": "格力电器",
-            "final_score": 91.3403,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "白色家电",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 91.34 分；PE 8.8，PB 1.45",
+            "ranking_reason": "集中竞价回购持续推进，筹码结构良好，成交量能充沛支撑反弹。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "000960",
-            "name": "锡业股份",
-            "final_score": 89.1338,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "600938",
+            "name": "中国海油",
+            "final_score": 84.32,
+            "screen_score": 78.2,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "基本金属",
+            "industry": "石油天然气",
             "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 89.13 分；PE 12.5，PB 1.59",
+            "ranking_reason": "PE 10.2倍，市值与流动性因子极佳，跌幅明显小于同池标的。",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "002244",
-            "name": "滨江集团",
-            "final_score": 88.2663,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "房地产开发",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 88.27 分；PE 16.7，PB 0.87",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600057",
-            "name": "厦门象屿",
-            "final_score": 86.2752,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "物流",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 86.28 分；PE 13.0，PB 1.10",
-            "llm_ranked": false
-          },
-          {
-            "rank": 5,
-            "code": "002080",
-            "name": "中材科技",
-            "final_score": 85.4277,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "合成纤维及树脂",
-            "concepts": [],
-            "ranking_reason": "超跌修复，综合评分 85.43 分；PE 25.8，PB 2.26",
-            "llm_ranked": false
-          }
-        ]
-      },
-      {
-        "strategy": "quality_value",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 84.4901,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "港口航运",
-            "concepts": [],
-            "ranking_reason": "估值合理，综合评分 84.49 分；PE 10.7，PB 1.81",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "000999",
-            "name": "华润三九",
-            "final_score": 83.8943,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "603259",
+            "name": "药明康德",
+            "final_score": 79.46,
+            "screen_score": 75.43,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "化学制药",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 83.89 分；PE 13.8，PB 1.96",
-            "llm_ranked": true
-          },
-          {
-            "rank": 3,
-            "code": "600060",
-            "name": "海信视像",
-            "final_score": 83.184,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "视听器材",
-            "concepts": [],
-            "ranking_reason": "估值合理，综合评分 83.18 分；PE 14.5，PB 1.74",
-            "llm_ranked": true
+            "ranking_reason": "成交额超50亿，资金交投活跃，抗跌性优于同板块。",
+            "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "000100",
-            "name": "TCL科技",
-            "final_score": 82.2675,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "002475",
+            "name": "立讯精密",
+            "final_score": 77.44,
+            "screen_score": 74.73,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "电子元件",
+            "industry": "消费电子设备",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 82.27 分；PE 16.3，PB 1.58",
-            "llm_ranked": true
+            "ranking_reason": "跌幅仅1.15%，流动性因子接近满分，资金承接力强。",
+            "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600566",
-            "name": "济川药业",
-            "final_score": 77.3974,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "600895",
+            "name": "张江高科",
+            "final_score": 77.25,
+            "screen_score": 75.74,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "化学制药",
+            "industry": "房地产开发",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 77.40 分；PE 16.3，PB 2.10",
-            "llm_ranked": true
+            "ranking_reason": "成交超22亿元，高流动性可支撑后续资金修复炒作。",
+            "llm_ranked": false
           }
         ]
       },
@@ -1279,209 +1259,294 @@
             "rank": 1,
             "code": "000100",
             "name": "TCL科技",
-            "final_score": 80.7792,
-            "screen_score": null,
-            "risk_level": "中",
+            "final_score": 81.51,
+            "screen_score": 78.71,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "电子元件",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 80.78 分；PE 16.3，PB 1.58",
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 80.0834,
-            "screen_score": null,
-            "risk_level": "低",
+            "code": "000999",
+            "name": "华润三九",
+            "final_score": 81.25,
+            "screen_score": 76.65,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "港口航运",
+            "industry": "化学制药",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 80.08 分；PE 10.7，PB 1.81",
+            "ranking_reason": "市值规模+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
             "code": "600060",
             "name": "海信视像",
-            "final_score": 79.9066,
-            "screen_score": null,
-            "risk_level": "低",
+            "final_score": 80.99,
+            "screen_score": 76.39,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "视听器材",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 79.91 分；PE 14.5，PB 1.74",
+            "ranking_reason": "市值规模+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "000999",
-            "name": "华润三九",
-            "final_score": 79.7572,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "化学制药",
+            "code": "600398",
+            "name": "海澜之家",
+            "final_score": 77.38,
+            "screen_score": 77.08,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "服装家纺",
             "concepts": [],
-            "ranking_reason": "估值合理，综合评分 79.76 分；PE 13.8，PB 1.96",
+            "ranking_reason": "活跃度+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "601216",
-            "name": "君正集团",
-            "final_score": 79.0352,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "化学原料",
-            "concepts": [],
-            "ranking_reason": "估值合理，综合评分 79.04 分；PE 14.5，PB 1.49",
-            "llm_ranked": false
-          }
-        ]
-      },
-      {
-        "strategy": "shrink_pullback",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "600177",
-            "name": "雅戈尔",
-            "final_score": 86.5357,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "服装家纺",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 86.54 分；PE 13.9，PB 1.03",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "603939",
-            "name": "益丰药房",
-            "final_score": 83.6791,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "医药商业",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 83.68 分；PE 18.8，PB 2.87",
-            "llm_ranked": true
-          },
-          {
-            "rank": 3,
-            "code": "600285",
-            "name": "羚锐制药",
-            "final_score": 82.6686,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "中药生产",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 82.67 分；PE 17.7，PB 4.23",
-            "llm_ranked": true
-          },
-          {
-            "rank": 4,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 81.2844,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "港口航运",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 81.28 分；PE 10.7，PB 1.81",
-            "llm_ranked": true
-          },
-          {
-            "rank": 5,
-            "code": "300124",
-            "name": "汇川技术",
-            "final_score": 77.95,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "机器人",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 77.95 分；PE 28.6，PB 3.86",
-            "llm_ranked": true
-          }
-        ]
-      },
-      {
-        "strategy": "shrink_pullback",
-        "market": "cn",
-        "source": "rules",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "600177",
-            "name": "雅戈尔",
-            "final_score": 81.0262,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "服装家纺",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 81.03 分；PE 13.9，PB 1.03",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "600566",
-            "name": "济川药业",
-            "final_score": 79.0042,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "化学制药",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 79.00 分；PE 16.3，PB 2.10",
-            "llm_ranked": false
-          },
-          {
-            "rank": 3,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 77.5407,
-            "screen_score": null,
-            "risk_level": "低",
-            "risk_flags": [],
-            "industry": "港口航运",
-            "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 77.54 分；PE 10.7，PB 1.81",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
             "code": "603369",
             "name": "今世缘",
-            "final_score": 77.3353,
-            "screen_score": null,
-            "risk_level": "中",
+            "final_score": 77.14,
+            "screen_score": 75.34,
+            "risk_level": "low",
             "risk_flags": [],
             "industry": "饮料",
             "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 77.34 分；PE 16.7，PB 2.43",
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "shrink_pullback",
+        "market": "cn",
+        "source": "rules",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "600177",
+            "name": "雅戈尔",
+            "final_score": 80.6,
+            "screen_score": 78.3,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "服装家纺",
+            "concepts": [],
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "601717",
+            "name": "中创智领",
+            "final_score": 79.18,
+            "screen_score": 75.38,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "专用设备",
+            "concepts": [],
+            "ranking_reason": "估值+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "600566",
+            "name": "济川药业",
+            "final_score": 78.03,
+            "screen_score": 76.63,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "化学制药",
+            "concepts": [],
+            "ranking_reason": "动量+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "600060",
+            "name": "海信视像",
+            "final_score": 77.73,
+            "screen_score": 76.33,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "视听器材",
+            "concepts": [],
+            "ranking_reason": "市值规模+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "300628",
-            "name": "亿联网络",
-            "final_score": 77.1198,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "000100",
+            "name": "TCL科技",
+            "final_score": 76.32,
+            "screen_score": 76.32,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "通信设备",
+            "industry": "电子元件",
             "concepts": [],
-            "ranking_reason": "均线回踩，综合评分 77.12 分；PE 18.6，PB 5.81",
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "shrink_pullback",
+        "market": "cn",
+        "source": "ai",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "600177",
+            "name": "雅戈尔",
+            "final_score": 86.28,
+            "screen_score": 78.3,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "服装家纺",
+            "concepts": [],
+            "ranking_reason": "大股东增持公告明确，缩量回踩均线且资金大幅净流入",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "601717",
+            "name": "中创智领",
+            "final_score": 84.33,
+            "screen_score": 75.38,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "专用设备",
+            "concepts": [],
+            "ranking_reason": "PE仅9.4倍且成交量显著放大突破，多头趋势明确",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "600060",
+            "name": "海信视像",
+            "final_score": 80.1,
+            "screen_score": 76.33,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "视听器材",
+            "concepts": [],
+            "ranking_reason": "成交量缩至0.92且PE低至14倍，洗盘彻底",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "300012",
+            "name": "华测检测",
+            "final_score": 79.87,
+            "screen_score": 75.28,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "专业服务",
+            "concepts": [],
+            "ranking_reason": "盘整20天后迎来温和放量上涨，反转信号强烈",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "600285",
+            "name": "羚锐制药",
+            "final_score": 79.59,
+            "screen_score": 75.31,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "中药生产",
+            "concepts": [],
+            "ranking_reason": "60日涨幅超30%，缩量休整后维持强势均线支撑",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "volume_breakout",
+        "market": "cn",
+        "source": "rules",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "300896",
+            "name": "爱美客",
+            "final_score": 73.48,
+            "screen_score": 73.48,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "医疗器械",
+            "concepts": [],
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "300146",
+            "name": "汤臣倍健",
+            "final_score": 73.43,
+            "screen_score": 71.23,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "食品",
+            "concepts": [],
+            "ranking_reason": "市值规模+动量因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "300957",
+            "name": "贝泰妮",
+            "final_score": 69.42,
+            "screen_score": 69.42,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "化学制品",
+            "concepts": [],
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "002033",
+            "name": "丽江股份",
+            "final_score": 65.57,
+            "screen_score": 64.67,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "休闲服务",
+            "concepts": [],
+            "ranking_reason": "活跃度+估值因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "300908",
+            "name": "仲景食品",
+            "final_score": 55.5,
+            "screen_score": 59.8,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought",
+              "portfolio_sector_concentration:消费"
+            ],
+            "industry": "食品",
+            "concepts": [],
+            "ranking_reason": "动量+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1493,61 +1558,74 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600930",
-            "name": "华电新能",
-            "final_score": 85.8214,
-            "screen_score": null,
-            "risk_level": "中高",
+            "code": "300896",
+            "name": "爱美客",
+            "final_score": 81.09,
+            "screen_score": 73.48,
+            "risk_level": "low",
             "risk_flags": [],
-            "industry": "电力",
+            "industry": "医疗器械",
             "concepts": [],
-            "ranking_reason": "放量突破，综合评分 85.82 分；PE 38.3，PB 1.55",
-            "llm_ranked": true
-          },
-          {
-            "rank": 2,
-            "code": "603199",
-            "name": "九华旅游",
-            "final_score": 75.6133,
-            "screen_score": null,
-            "risk_level": "中",
-            "risk_flags": [],
-            "industry": "休闲服务",
-            "concepts": [],
-            "ranking_reason": "放量突破，综合评分 75.61 分；PE 18.2，PB 2.31",
-            "llm_ranked": true
-          }
-        ]
-      },
-      {
-        "strategy": "volume_breakout",
-        "market": "cn",
-        "source": "rules",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "600930",
-            "name": "华电新能",
-            "final_score": 81.9024,
-            "screen_score": null,
-            "risk_level": "中高",
-            "risk_flags": [],
-            "industry": "电力",
-            "concepts": [],
-            "ranking_reason": "放量突破，综合评分 81.90 分；PE 38.3，PB 1.55",
+            "ranking_reason": "横盘18天放量大阳线突破，主力资金净流入显著且流动性极佳，板块共振效应明显。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "603199",
-            "name": "九华旅游",
-            "final_score": 71.5554,
-            "screen_score": null,
-            "risk_level": "中",
+            "code": "300146",
+            "name": "汤臣倍健",
+            "final_score": 79.54,
+            "screen_score": 71.23,
+            "risk_level": "low",
             "risk_flags": [],
+            "industry": "食品",
+            "concepts": [],
+            "ranking_reason": "严格满足20日横盘整理条件，年线关键技术位突破且动量因子表现优异。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "002033",
+            "name": "丽江股份",
+            "final_score": 71.9,
+            "screen_score": 64.67,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
             "industry": "休闲服务",
             "concepts": [],
-            "ranking_reason": "放量突破，综合评分 71.56 分；PE 18.2，PB 2.31",
+            "ranking_reason": "具备20天充分整理与良好均线结构，低估值防守属性强且有板块热度配合。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "300908",
+            "name": "仲景食品",
+            "final_score": 57.68,
+            "screen_score": 59.8,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought",
+              "portfolio_sector_concentration:消费"
+            ],
+            "industry": "食品",
+            "concepts": [],
+            "ranking_reason": "整理天数仅8天未达10天标准，且成交额较小、流动性因子仅20，排序靠后。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "300957",
+            "name": "贝泰妮",
+            "final_score": 52.95,
+            "screen_score": 69.42,
+            "risk_level": "low",
+            "risk_flags": [
+              "监管问询/行政监管措施"
+            ],
+            "industry": "化学制品",
+            "concepts": [],
+            "ranking_reason": "存在明确行政监管措施整改公告未完全消化，且横盘仅8天，按照情报排雷规则压低至35分以下。",
             "llm_ranked": false
           }
         ]
@@ -1557,17 +1635,7 @@
   "position": {
     "trade_date": "2026-12-10",
     "positions": {
-      "603883": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 2.0,
-        "win_rate": 0.378,
-        "payoff_ratio": 3.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600699": {
+      "001287": {
         "strategy": "balanced_alpha",
         "suggested_pct": 2.0,
         "win_rate": 0.378,
@@ -1587,7 +1655,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "002517": {
+      "300184": {
         "strategy": "balanced_alpha",
         "suggested_pct": 2.0,
         "win_rate": 0.378,
@@ -1597,7 +1665,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "689009": {
+      "603305": {
         "strategy": "balanced_alpha",
         "suggested_pct": 2.0,
         "win_rate": 0.378,
@@ -1607,27 +1675,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "300957": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 2.0,
-        "win_rate": 0.378,
-        "payoff_ratio": 3.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "002249": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 2.0,
-        "win_rate": 0.378,
-        "payoff_ratio": 3.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600256": {
+      "002155": {
         "strategy": "balanced_alpha",
         "suggested_pct": 2.0,
         "win_rate": 0.378,
@@ -1657,51 +1705,21 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
+      "000651": {
+        "strategy": "blue_chip_income",
+        "suggested_pct": 2.0,
+        "win_rate": 0.6,
+        "payoff_ratio": 1.26,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+      },
       "600938": {
-        "strategy": "blue_chip_income",
+        "strategy": "oversold_reversal",
         "suggested_pct": 2.0,
-        "win_rate": 0.6,
-        "payoff_ratio": 1.26,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600941": {
-        "strategy": "blue_chip_income",
-        "suggested_pct": 2.0,
-        "win_rate": 0.6,
-        "payoff_ratio": 1.26,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600104": {
-        "strategy": "blue_chip_income",
-        "suggested_pct": 2.0,
-        "win_rate": 0.6,
-        "payoff_ratio": 1.26,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "000001": {
-        "strategy": "blue_chip_income",
-        "suggested_pct": 2.0,
-        "win_rate": 0.6,
-        "payoff_ratio": 1.26,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "601600": {
-        "strategy": "blue_chip_income",
-        "suggested_pct": 2.0,
-        "win_rate": 0.6,
-        "payoff_ratio": 1.26,
+        "win_rate": 0.644,
+        "payoff_ratio": 0.87,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
@@ -1717,17 +1735,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "600930": {
-        "strategy": "volume_breakout",
-        "suggested_pct": 0.0,
-        "win_rate": 0.333,
-        "payoff_ratio": 0.81,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "603019": {
+      "688525": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.311,
@@ -1737,7 +1745,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600776": {
+      "601888": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.311,
@@ -1747,7 +1755,17 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603305": {
+      "688729": {
+        "strategy": "momentum_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.256,
+        "payoff_ratio": 1.66,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "300567": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.311,
@@ -1757,7 +1775,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603112": {
+      "600933": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.311,
@@ -1767,7 +1785,17 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "001337": {
+      "688297": {
+        "strategy": "capital_heat",
+        "suggested_pct": 0.0,
+        "win_rate": 0.311,
+        "payoff_ratio": 2.09,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600258": {
         "strategy": "capital_heat",
         "suggested_pct": 0.0,
         "win_rate": 0.311,
@@ -1778,6 +1806,16 @@
         "note": "半凯利为 0：期望为负，建议不下注"
       },
       "601117": {
+        "strategy": "dual_low",
+        "suggested_pct": 0.0,
+        "win_rate": 0.489,
+        "payoff_ratio": 0.97,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "601997": {
         "strategy": "dual_low",
         "suggested_pct": 0.0,
         "win_rate": 0.489,
@@ -1807,16 +1845,6 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "601577": {
-        "strategy": "dual_low",
-        "suggested_pct": 0.0,
-        "win_rate": 0.489,
-        "payoff_ratio": 0.97,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
       "601233": {
         "strategy": "dual_low",
         "suggested_pct": 0.0,
@@ -1827,7 +1855,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "601997": {
+      "601128": {
         "strategy": "dual_low",
         "suggested_pct": 0.0,
         "win_rate": 0.489,
@@ -1837,31 +1865,31 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "000568": {
-        "strategy": "low_volatility_quality",
+      "600398": {
+        "strategy": "quality_value",
         "suggested_pct": 2.0,
-        "win_rate": 0.743,
-        "payoff_ratio": 2.16,
+        "win_rate": 0.822,
+        "payoff_ratio": 2.4,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "600901": {
-        "strategy": "low_volatility_quality",
+      "000999": {
+        "strategy": "quality_value",
         "suggested_pct": 2.0,
-        "win_rate": 0.743,
-        "payoff_ratio": 2.16,
+        "win_rate": 0.822,
+        "payoff_ratio": 2.4,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "600710": {
-        "strategy": "low_volatility_quality",
+      "603369": {
+        "strategy": "quality_value",
         "suggested_pct": 2.0,
-        "win_rate": 0.743,
-        "payoff_ratio": 2.16,
+        "win_rate": 0.822,
+        "payoff_ratio": 2.4,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
@@ -1877,7 +1905,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "000538": {
+      "600930": {
         "strategy": "low_volatility_quality",
         "suggested_pct": 2.0,
         "win_rate": 0.743,
@@ -1887,47 +1915,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "600566": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 2.0,
-        "win_rate": 0.578,
-        "payoff_ratio": 1.91,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "300012": {
-        "strategy": "low_volatility_quality",
-        "suggested_pct": 2.0,
-        "win_rate": 0.743,
-        "payoff_ratio": 2.16,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600398": {
-        "strategy": "low_volatility_quality",
-        "suggested_pct": 2.0,
-        "win_rate": 0.743,
-        "payoff_ratio": 2.16,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "603939": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 2.0,
-        "win_rate": 0.578,
-        "payoff_ratio": 1.91,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "688729": {
+      "603345": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.256,
@@ -1947,7 +1935,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "600312": {
+      "002867": {
         "strategy": "momentum_quality",
         "suggested_pct": 0.0,
         "win_rate": 0.256,
@@ -1956,28 +1944,48 @@
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600809": {
+        "strategy": "momentum_quality",
+        "suggested_pct": 0.0,
+        "win_rate": 0.256,
+        "payoff_ratio": 1.66,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "600120": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 2.0,
+        "win_rate": 0.644,
+        "payoff_ratio": 0.87,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+      },
+      "688002": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 2.0,
+        "win_rate": 0.644,
+        "payoff_ratio": 0.87,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
       "002226": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 0.0,
-        "win_rate": 0.256,
-        "payoff_ratio": 1.66,
+        "strategy": "oversold_reversal",
+        "suggested_pct": 2.0,
+        "win_rate": 0.644,
+        "payoff_ratio": 0.87,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
       "000700": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 0.0,
-        "win_rate": 0.256,
-        "payoff_ratio": 1.66,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利为 0：期望为负，建议不下注"
-      },
-      "000651": {
         "strategy": "oversold_reversal",
         "suggested_pct": 2.0,
         "win_rate": 0.644,
@@ -1987,7 +1995,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "000960": {
+      "603259": {
         "strategy": "oversold_reversal",
         "suggested_pct": 2.0,
         "win_rate": 0.644,
@@ -1997,7 +2005,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "600057": {
+      "002475": {
         "strategy": "oversold_reversal",
         "suggested_pct": 2.0,
         "win_rate": 0.644,
@@ -2007,7 +2015,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "002244": {
+      "600895": {
         "strategy": "oversold_reversal",
         "suggested_pct": 2.0,
         "win_rate": 0.644,
@@ -2017,17 +2025,7 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "002080": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 2.0,
-        "win_rate": 0.644,
-        "payoff_ratio": 0.87,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "600428": {
+      "000100": {
         "strategy": "shrink_pullback",
         "suggested_pct": 2.0,
         "win_rate": 0.578,
@@ -2037,47 +2035,47 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "000999": {
-        "strategy": "quality_value",
-        "suggested_pct": 2.0,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
       "600060": {
-        "strategy": "quality_value",
+        "strategy": "shrink_pullback",
         "suggested_pct": 2.0,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "000100": {
-        "strategy": "quality_value",
-        "suggested_pct": 2.0,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.4,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
-      },
-      "601216": {
-        "strategy": "quality_value",
-        "suggested_pct": 2.0,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.4,
+        "win_rate": 0.578,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
       "600177": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 2.0,
+        "win_rate": 0.578,
+        "payoff_ratio": 1.91,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+      },
+      "601717": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 2.0,
+        "win_rate": 0.578,
+        "payoff_ratio": 1.91,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+      },
+      "600566": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 2.0,
+        "win_rate": 0.578,
+        "payoff_ratio": 1.91,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+      },
+      "300012": {
         "strategy": "shrink_pullback",
         "suggested_pct": 2.0,
         "win_rate": 0.578,
@@ -2097,37 +2095,47 @@
         "trailing_take_profit_pct": 5.0,
         "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
       },
-      "300124": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 2.0,
-        "win_rate": 0.578,
-        "payoff_ratio": 1.91,
+      "300896": {
+        "strategy": "volume_breakout",
+        "suggested_pct": 0.0,
+        "win_rate": 0.333,
+        "payoff_ratio": 0.81,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+        "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603369": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 2.0,
-        "win_rate": 0.578,
-        "payoff_ratio": 1.91,
+      "300146": {
+        "strategy": "volume_breakout",
+        "suggested_pct": 0.0,
+        "win_rate": 0.333,
+        "payoff_ratio": 0.81,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+        "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "300628": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 2.0,
-        "win_rate": 0.578,
-        "payoff_ratio": 1.91,
+      "300957": {
+        "strategy": "volume_breakout",
+        "suggested_pct": 0.0,
+        "win_rate": 0.333,
+        "payoff_ratio": 0.81,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）"
+        "note": "半凯利为 0：期望为负，建议不下注"
       },
-      "603199": {
+      "002033": {
+        "strategy": "volume_breakout",
+        "suggested_pct": 0.0,
+        "win_rate": 0.333,
+        "payoff_ratio": 0.81,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注"
+      },
+      "300908": {
         "strategy": "volume_breakout",
         "suggested_pct": 0.0,
         "win_rate": 0.333,
@@ -2176,14 +2184,7 @@
   "risk": {
     "trade_date": "2026-12-10",
     "per_stock": {
-      "603883": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600699": {
+      "001287": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2197,35 +2198,21 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002517": {
+      "300184": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "689009": {
+      "603305": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300957": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002249": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600256": {
+      "002155": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2246,35 +2233,14 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
+      "000651": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
       "600938": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600941": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600104": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000001": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "601600": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2288,42 +2254,49 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600930": {
+      "688525": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603019": {
+      "601888": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600776": {
+      "688729": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603305": {
+      "300567": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603112": {
+      "600933": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "001337": {
+      "688297": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600258": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2331,6 +2304,13 @@
         "take_profit_trigger_price": null
       },
       "601117": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601997": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2351,13 +2331,6 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601577": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
       "601233": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
@@ -2365,56 +2338,7 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601997": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000568": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600901": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600710": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002078": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000538": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600566": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300012": {
+      "601128": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2428,14 +2352,35 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603939": {
+      "000999": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "688729": {
+      "603369": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002078": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600930": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "603345": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2449,7 +2394,28 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600312": {
+      "002867": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600809": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600120": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "688002": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2470,56 +2436,21 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000651": {
+      "603259": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000960": {
+      "002475": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600057": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002244": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002080": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600428": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000999": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600060": {
+      "600895": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2533,7 +2464,7 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601216": {
+      "600060": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2547,6 +2478,27 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
+      "601717": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600566": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300012": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
       "600285": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
@@ -2554,28 +2506,35 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300124": {
+      "300896": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603369": {
+      "300146": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300628": {
+      "300957": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603199": {
+      "002033": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300908": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,

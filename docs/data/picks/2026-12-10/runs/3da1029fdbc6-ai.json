@@ -1,0 +1,778 @@
+{
+  "strategy": "oversold_reversal",
+  "market": "cn",
+  "strategy_version": "1.1",
+  "strategy_category": "reversal",
+  "snapshot_count": 5581,
+  "after_filter_count": 78,
+  "picks": [
+    {
+      "rank": 1,
+      "code": "688002",
+      "name": "睿创微纳",
+      "final_score": 85.039,
+      "screen_score": 80.06506205128206,
+      "llm_score": 83.0,
+      "ranking_reason": "集中竞价回购持续推进，筹码结构良好，成交量能充沛支撑反弹。",
+      "risk_summary": "主力资金短期呈现净流出，防范回调压力。",
+      "price": 121.88,
+      "change_pct": -3.27,
+      "amount": 1732507712.0,
+      "total_mv": 56741199995.0,
+      "turnover_rate": 3.01,
+      "volume_ratio": 1.44,
+      "pe_ratio": 20.87969745,
+      "pb_ratio": 6.6206856,
+      "industry": "电子设备制造",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 36.2244,
+        "liquidity": 92.3077,
+        "momentum": 45.8725,
+        "reversal": 97.01,
+        "activity": 86.863,
+        "stability": 68.19,
+        "size": 87.1795,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.88,
+      "llm_sector": "电子设备",
+      "llm_theme": "持续股份回购",
+      "llm_tags": [
+        "事件",
+        "流动性",
+        "趋势",
+        "sector:电子设备",
+        "theme:持续股份回购",
+        "style_fit:高度契合超跌修复与回购催化策略"
+      ],
+      "llm_catalysts": [
+        "回购进展公告",
+        "三季报业绩反弹"
+      ],
+      "llm_risks": [],
+      "llm_thesis": "公司积极推进回购且前十大机构持仓稳定，具备强抗跌性与修复动力。",
+      "llm_style_fit": "高度契合超跌修复与回购催化策略",
+      "llm_watch_items": [
+        "回购完成进度",
+        "主力资金流向"
+      ],
+      "llm_invalidators": [
+        "回购终止",
+        "核心业务订单不及预期"
+      ],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: controlled_reversal"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 3.8
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "controlled_reversal"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "controlled_reversal"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 2,
+      "code": "600938",
+      "name": "中国海油",
+      "final_score": 84.3178,
+      "screen_score": 78.19639384615385,
+      "llm_score": 78.0,
+      "ranking_reason": "PE 10.2倍，市值与流动性因子极佳，跌幅明显小于同池标的。",
+      "risk_summary": "国际原油价格受地缘政治影响大幅下行。",
+      "price": 29.92,
+      "change_pct": -1.58,
+      "amount": 1235660082.0,
+      "total_mv": 1422096223201.0,
+      "turnover_rate": 1.38,
+      "volume_ratio": 1.36,
+      "pe_ratio": 10.21408057,
+      "pb_ratio": 1.67829857,
+      "industry": "石油天然气",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 79.7692,
+        "liquidity": 88.4615,
+        "momentum": 51.365,
+        "reversal": 75.04,
+        "activity": 80.704,
+        "stability": 73.26,
+        "size": 100.0,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.89,
+      "llm_sector": "石油天然气",
+      "llm_theme": "高股息与特大型央企龙头",
+      "llm_tags": [
+        "价值",
+        "防守",
+        "流动性",
+        "sector:石油天然气",
+        "theme:高股息与特大型央企龙头",
+        "style_fit:极度匹配大盘价值防御策略"
+      ],
+      "llm_catalysts": [
+        "高股息率分红预案",
+        "油价走强"
+      ],
+      "llm_risks": [],
+      "llm_thesis": "市值龙头且流动性充沛，分红派息预期明确，资金避风港。",
+      "llm_style_fit": "极度匹配大盘价值防御策略",
+      "llm_watch_items": [
+        "布伦特原油期货走势"
+      ],
+      "llm_invalidators": [
+        "油价暴跌突破成本线"
+      ],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality、controlled_reversal"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 6.2
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "value_quality",
+            "controlled_reversal"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality",
+        "controlled_reversal"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 3,
+      "code": "603259",
+      "name": "药明康德",
+      "final_score": 79.4572,
+      "screen_score": 75.42859871794872,
+      "llm_score": 76.0,
+      "ranking_reason": "成交额超50亿，资金交投活跃，抗跌性优于同板块。",
+      "risk_summary": "地缘政治法案及海外业务政策风险。",
+      "price": 147.18,
+      "change_pct": -1.66,
+      "amount": 5174876609.0,
+      "total_mv": 446677180434.0,
+      "turnover_rate": 1.42,
+      "volume_ratio": 1.08,
+      "pe_ratio": 16.87269574,
+      "pb_ratio": 4.61227768,
+      "industry": "化学制药",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 47.6122,
+        "liquidity": 100.0,
+        "momentum": 51.105,
+        "reversal": 76.08,
+        "activity": 79.5775,
+        "stability": 73.02,
+        "size": 98.7179,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.85,
+      "llm_sector": "化学制药",
+      "llm_theme": "CXO龙头与流动性极强",
+      "llm_tags": [
+        "流动性",
+        "趋势",
+        "sector:化学制药",
+        "theme:CXO龙头与流动性极强",
+        "style_fit:契合高流动性龙头超跌反弹逻辑"
+      ],
+      "llm_catalysts": [
+        "海外法案落地利空出尽",
+        "新订单签订"
+      ],
+      "llm_risks": [],
+      "llm_thesis": "流动性因子全池第一，估值回调至合理区间，超跌反弹空间充沛。",
+      "llm_style_fit": "契合高流动性龙头超跌反弹逻辑",
+      "llm_watch_items": [
+        "海外立法进展",
+        "在手订单数据"
+      ],
+      "llm_invalidators": [
+        "海外限制政策超预期恶化"
+      ],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: controlled_reversal"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 3.8
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "controlled_reversal"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "controlled_reversal"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 4,
+      "code": "002475",
+      "name": "立讯精密",
+      "final_score": 77.4405,
+      "screen_score": 74.7341467948718,
+      "llm_score": 77.0,
+      "ranking_reason": "跌幅仅1.15%，流动性因子接近满分，资金承接力强。",
+      "risk_summary": "终端消费电子需求复苏不及预期。",
+      "price": 45.66,
+      "change_pct": -1.15,
+      "amount": 3897169837.66,
+      "total_mv": 353708149773.0,
+      "turnover_rate": 1.16,
+      "volume_ratio": 1.34,
+      "pe_ratio": 19.50044931,
+      "pb_ratio": 2.94882925,
+      "industry": "消费电子设备",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 59.2853,
+        "liquidity": 98.7179,
+        "momentum": 52.7625,
+        "reversal": 69.45,
+        "activity": 79.8213,
+        "stability": 74.55,
+        "size": 97.4359,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.84,
+      "llm_sector": "消费电子",
+      "llm_theme": "消费电子龙头与产业共振",
+      "llm_tags": [
+        "趋势",
+        "流动性",
+        "sector:消费电子",
+        "theme:消费电子龙头与产业共振",
+        "style_fit:适合流动性支撑下的白马修复策略"
+      ],
+      "llm_catalysts": [
+        "AI终端新品发布",
+        "大客户订单增加"
+      ],
+      "llm_risks": [],
+      "llm_thesis": "产业链地位稳固，跌幅受控且成交额充沛，修复预期较强。",
+      "llm_style_fit": "适合流动性支撑下的白马修复策略",
+      "llm_watch_items": [
+        "大客户订单动态",
+        "季度出货量"
+      ],
+      "llm_invalidators": [
+        "主要客户供应链份额下滑"
+      ],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: 未发现额外加分项"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 1.8
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": []
+        }
+      },
+      "post_analysis_tags": [],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 5,
+      "code": "600895",
+      "name": "张江高科",
+      "final_score": 77.2464,
+      "screen_score": 75.74398102564103,
+      "llm_score": 70.0,
+      "ranking_reason": "成交超22亿元，高流动性可支撑后续资金修复炒作。",
+      "risk_summary": "PE达到52.6倍，估值偏高。",
+      "price": 29.31,
+      "change_pct": -2.37,
+      "amount": 2253470412.0,
+      "total_mv": 45392090711.0,
+      "turnover_rate": 4.96,
+      "volume_ratio": 0.8,
+      "pe_ratio": 52.59743557,
+      "pb_ratio": 3.30799196,
+      "industry": "房地产开发",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": null,
+      "signal_score": null,
+      "ma_bullish": null,
+      "price_above_ma20": null,
+      "macd_status": "",
+      "rsi_status": "",
+      "breakout_20d_pct": null,
+      "range_20d_pct": null,
+      "volume_ratio_20d": null,
+      "body_pct": null,
+      "pullback_to_ma20_pct": null,
+      "consolidation_days_20d": null,
+      "volatility_20d_pct": null,
+      "max_drawdown_20d_pct": null,
+      "atr_20_pct": null,
+      "daily_quality_score": null,
+      "daily_quality_flags": "",
+      "daily_source": "",
+      "factor_scores": {
+        "value": 37.3718,
+        "liquidity": 93.5897,
+        "momentum": 48.7975,
+        "reversal": 85.31,
+        "activity": 76.939,
+        "stability": 70.89,
+        "size": 82.0513,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.79,
+      "llm_sector": "园区开发",
+      "llm_theme": "创投及高科技园区龙头",
+      "llm_tags": [
+        "流动性",
+        "事件",
+        "sector:园区开发",
+        "theme:创投及高科技园区龙头",
+        "style_fit:契合园区创投题材修复偏好"
+      ],
+      "llm_catalysts": [
+        "园区孵化企业上市利好",
+        "半导体题材升温"
+      ],
+      "llm_risks": [],
+      "llm_thesis": "流动性因子充沛，深度参与半导体产业链投资，弹性较大。",
+      "llm_style_fit": "契合园区创投题材修复偏好",
+      "llm_watch_items": [
+        "园区投资项目IPO进展"
+      ],
+      "llm_invalidators": [
+        "投资项目产生重大亏损"
+      ],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: controlled_reversal"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 3.8
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "controlled_reversal"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "controlled_reversal"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    }
+  ],
+  "run_id": "3da1029fdbc6-ai",
+  "track": "ai",
+  "llm_ranked": true,
+  "llm_market_view": "整体市场普遍回调但流动性充沛，具备基本面支撑和回购等事件催化的标的展现出较强抗跌性。",
+  "llm_selection_logic": "重点考量超跌修复潜力、估值性价比（低PE/PB）、资金活跃度以及是否存在红旗风险与回购利好。",
+  "llm_portfolio_risk": "组合集中于有色金属、电子及汽车零部件行业，若大盘持续回调或大宗商品剧烈波动可能引发共振调整。",
+  "llm_coverage": 1.0,
+  "llm_parse_errors": [],
+  "degradation": [
+    "Candidate context collected rows=12",
+    "LLM context truncated: trimmed=candidate_collected_context",
+    "LLM ranking prompt truncated: trimmed=candidate_details"
+  ],
+  "snapshot_source": "em_datacenter",
+  "source_errors": [],
+  "deep_analysis_requested": false,
+  "post_analyzers": [
+    "scorecard"
+  ],
+  "daily_enriched": false,
+  "daily_enrich_count": 0,
+  "risk_enabled": true,
+  "portfolio_diversity_enabled": true,
+  "portfolio_concentration_notes": [
+    "Portfolio concentration bucket=周期资源: penalized=4, codes=000807:基本金属(-4.5),002532:基本金属(-9.0),000933:基本金属(-13.5),002246:化学制品(-13.5)",
+    "Portfolio concentration bucket=消费: penalized=3, codes=688036:消费电子(-4.5),600619:家电设备(-9.0),002947:电子设备(-13.5)",
+    "Portfolio concentration bucket=科技电子: penalized=2, codes=603236:通信设备(-4.5),300628:通信设备(-9.0)",
+    "Portfolio concentration bucket=半导体: penalized=1, codes=300456:半导体(-4.5)",
+    "Portfolio concentration bucket=汽车零部件: penalized=4, codes=601689:汽车零部件(-4.5),603179:汽车零部件(-9.0),002472:汽车零部件(-13.5),000700:汽车零部件(-13.5)",
+    "Portfolio hard cap bucket=周期资源: max=1, deferred=000807,002532,000933,002246",
+    "Portfolio hard cap bucket=消费: max=1, deferred=688036,600619,002947",
+    "Portfolio hard cap bucket=科技电子: max=1, deferred=603236,300628",
+    "Portfolio hard cap bucket=半导体: max=1, deferred=300456",
+    "Portfolio hard cap bucket=汽车零部件: max=1, deferred=601689,603179,002472,000700"
+  ],
+  "saved_path": "/home/runner/work/quant-platform/quant-platform/track/data/runs/3da1029fdbc6-ai.json",
+  "created_at": "2026-12-10T10:55:12.607485+00:00",
+  "portfolio_topic_exposure": {
+    "医药": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "603259"
+      ],
+      "overconcentrated": false
+    },
+    "周期资源": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600938"
+      ],
+      "overconcentrated": false
+    },
+    "园区开发": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600895"
+      ],
+      "overconcentrated": false
+    },
+    "消费": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "002475"
+      ],
+      "overconcentrated": false
+    },
+    "电子设备": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "688002"
+      ],
+      "overconcentrated": false
+    }
+  },
+  "overconcentrated_topics": [],
+  "replacement_candidates": [
+    {
+      "code": "000062",
+      "name": "深圳华强",
+      "bucket": "科技电子",
+      "sector": "电子元件",
+      "final_score": 73.4268
+    },
+    {
+      "code": "002026",
+      "name": "山东威达",
+      "bucket": "通用设备",
+      "sector": "通用设备",
+      "final_score": 72.6583
+    },
+    {
+      "code": "002065",
+      "name": "东华软件",
+      "bucket": "计算机",
+      "sector": "计算机",
+      "final_score": 71.46
+    },
+    {
+      "code": "603160",
+      "name": "汇顶科技",
+      "bucket": "半导体",
+      "sector": "半导体",
+      "final_score": 69.873
+    },
+    {
+      "code": "600177",
+      "name": "雅戈尔",
+      "bucket": "服装金融",
+      "sector": "服装金融",
+      "final_score": 67.3703
+    }
+  ],
+  "daily_source_counts": {},
+  "daily_quality_flag_counts": {}
+}
