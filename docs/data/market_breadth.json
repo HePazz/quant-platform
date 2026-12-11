@@ -1,40 +1,29 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "complete": true,
-  "source": "eastmoney",
-  "up_count": 4362,
-  "down_count": 747,
-  "flat_count": 114,
-  "limit_up_count": 63,
-  "limit_down_count": 7,
-  "total_amount": 1154030.37,
-  "stocks": 5567,
+  "source": "sina",
+  "up_count": 2923,
+  "down_count": 2479,
+  "flat_count": 180,
+  "limit_up_count": 60,
+  "limit_down_count": 10,
+  "total_amount": 17228.48,
+  "stocks": 5582,
   "cross_check": {
-    "eastmoney": {
-      "up_count": 4362,
-      "down_count": 747,
-      "flat_count": 114,
-      "limit_up_count": 63,
-      "limit_down_count": 7,
-      "total_amount": 1154030.37,
-      "stocks": 5567,
-      "stale": false
-    },
     "sina": {
-      "up_count": 4670,
-      "down_count": 786,
-      "flat_count": 126,
-      "limit_up_count": 68,
-      "limit_down_count": 7,
-      "total_amount": 16775.69,
+      "up_count": 2923,
+      "down_count": 2479,
+      "flat_count": 180,
+      "limit_up_count": 60,
+      "limit_down_count": 10,
+      "total_amount": 17228.48,
       "stocks": 5582,
       "stale": false
     },
-    "common_stocks": 5222,
-    "mismatch": 0,
-    "mismatch_rate": 0.0,
-    "agree": true,
-    "decision": "sources agree (0/5222 mismatch), use eastmoney"
+    "agree": null,
+    "decision": "only sina available"
   },
-  "errors": {}
+  "errors": {
+    "eastmoney": "HTTPError: HTTP Error 502: Bad Gateway"
+  }
 }
