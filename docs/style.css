@@ -337,3 +337,54 @@ dialog label input { display: block; width: 100%; margin-top: 4px; }
   margin-left: 6px;
   vertical-align: 2px;
 }
+
+/* 市场状态行（总览）：平稳绿 / 震荡黄 / 紧张橙 / 暴跌红，左色条区分。 */
+.regime-line {
+  border-left: 3px solid var(--border);
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.regime-line.regime-calm { border-left-color: #1a9e54; }
+.regime-line.regime-ranging { border-left-color: #b7791f; }
+.regime-line.regime-nervous { border-left-color: #e67e22; }
+.regime-line.regime-freefall { border-left-color: #d62728; }
+
+/* 刹车横幅（竞价/仓位）：倍数小于 1 才出现，颜色随状态加深。 */
+.brake-banner {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  overflow-wrap: anywhere;
+}
+.brake-banner.brake-nervous { background: #fdeeda; color: #8a4b00; }
+.brake-banner.brake-freefall { background: var(--error-bg); color: var(--error-text); }
+@media (prefers-color-scheme: dark) {
+  .brake-banner.brake-nervous { background: #3d2a00; color: #ffb86b; }
+}
+
+/* 挑刺者复核（选股页，AI 简报下方）。 */
+.skeptic {
+  border: 1px solid var(--border);
+  border-left: 3px solid #b7791f;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.skeptic h3 { margin: 0 0 6px; }
+.skeptic p { margin: 4px 0; }
+
+/* 顺带修两个既有横向溢出（2026-12-12 截图验证时发现，未改版同样溢出）：
+ * HRP 说明段长文本不许撑宽页面；选股表入选理由列允许任意断行
+ * （数字列仍 nowrap，不会被拦腰折断）。 */
+#hrp-box p { overflow-wrap: anywhere; }
+#picks-list td:nth-child(6) { overflow-wrap: anywhere; }
+#picks-list td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
