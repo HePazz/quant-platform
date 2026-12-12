@@ -130,7 +130,7 @@ def build_messages(candidates: list[dict], ai_brief, trade_date: str) -> list[di
 
 请逐只挑刺，并给一句总评。只输出一个 JSON 对象，不要输出任何其它文字，不要用代码围栏：
 {{"overall": "一句话总评：这批共识股共同的风险或拥挤点", "items": [{{"code": "股票代码", "attack": "最强反驳理由（一两句）", "invalidator": "证伪条件：出现什么可观察的情况就证明选错了（一句，尽量带阈值）"}}]}}
-要求：items 与上面每只股票一一对应，code 原样照抄；attack 要具体（估值、拥挤、逻辑漏洞、数据问题），不要泛泛而谈；不要编造上面没给的数据，不确定就明说不确定。"""
+要求：items 与上面每只股票一一对应，code 原样照抄；attack 要具体（估值、拥挤、逻辑漏洞、数据问题），不要泛泛而谈；不要编造上面没给的数据，不确定就明说不确定。字符串内部引用词句一律用「」，禁止使用英文双引号，否则 JSON 会坏。"""
     return [
         {
             "role": "system",
@@ -152,7 +152,15 @@ def parse_skeptic_json(text: str, candidate_codes: set[str]) -> dict:
     start, end = cleaned.find("{"), cleaned.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("大模型输出里没有 JSON 对象")
-    data = json.loads(cleaned[start:end + 1])
+    blob = cleaned[start:end + 1]
+    try:
+        data = json.loads(blob)
+    except json.JSONDecodeError:
+        # 常见坏法：中文字符串里裸用英文双引号（2026-12-13 实测 char 1112 处断）、
+        # 尾逗号。只做保守修复：汉字/中文标点两侧的裸引号换成单引号，去尾逗号。
+        repaired = re.sub(r"(?<=[\u4e00-\u9fff，。；：、])\"(?=[\u4e00-\u9fff，。；：、])", "'", blob)
+        repaired = re.sub(r",\s*([}\]])", r"\1", repaired)
+        data = json.loads(repaired)
     if not isinstance(data, dict):
         raise ValueError("大模型输出不是 JSON 对象")
     items = []
@@ -249,12 +257,32 @@ def run(data_dir: Path, trade_date: str, complete_fn=None) -> dict:
             report = load_json(data_dir / "picks" / effective_date / "report.json")
         ai_brief = report.get("ai_brief") if isinstance(report, dict) else None
         messages = build_messages(candidates, ai_brief, effective_date)
-        if complete_fn is not None:
-            result = complete_fn(messages)
-            text, model = result if isinstance(result, tuple) else (result, "mock")
-        else:
-            text, model = _call_llm(messages)
-        parsed = parse_skeptic_json(text, {c["code"] for c in candidates})
+
+        def _ask(msgs):
+            if complete_fn is not None:
+                result = complete_fn(msgs)
+                return result if isinstance(result, tuple) else (result, "mock")
+            return _call_llm(msgs)
+
+        text, model = _ask(messages)
+        try:
+            parsed = parse_skeptic_json(text, {c["code"] for c in candidates})
+        except Exception as parse_exc:
+            # 输出 JSON 不合法：带错误信息重试一次，再失败才记 failed（detail 带原文头便于诊断）
+            log.warning("挑刺者输出解析失败，重试一次：%s", parse_exc)
+            retry = messages + [
+                {"role": "assistant", "content": (text or "")[:4000]},
+                {"role": "user", "content": (
+                    f"上次输出不是合法 JSON（错误：{parse_exc}）。"
+                    "请重新只输出一个合法 JSON 对象：字符串内部引用词句用「」，"
+                    "禁止英文双引号，不要代码围栏，不要任何其它文字。")},
+            ]
+            text, model = _ask(retry)
+            try:
+                parsed = parse_skeptic_json(text, {c["code"] for c in candidates})
+            except Exception as parse_exc2:
+                raise ValueError(
+                    f"JSON 解析失败：{parse_exc2}；原文头：{(text or '')[:150]}") from parse_exc2
         record.update({
             "model": model,
             "status": "ok",
