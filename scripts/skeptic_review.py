@@ -222,15 +222,33 @@ def run(data_dir: Path, trade_date: str, complete_fn=None) -> dict:
         "generated_at": now_cst_iso(),
     }
     try:
-        summary = load_json(data_dir / "picks" / trade_date / "summary.json")
+        # 日期口径：传入的是日历日，选股 run 记的是交易日（周末重跑时
+        # 日历日=周六、交易日=周五）。以 summary 里最新 run 日期为准，
+        # 否则周末/节假日重跑会误判"无入选股"（2026-12-12 实测）。
+        summary_dir = data_dir / "picks" / trade_date
+        summary = load_json(summary_dir / "summary.json")
         if not isinstance(summary, dict):
-            raise RuntimeError(f"无当日选股 summary.json（{trade_date}）")
-        candidates = select_candidates(summary, trade_date)
+            dirs = sorted((data_dir / "picks").glob("*/summary.json"))
+            if not dirs:
+                raise RuntimeError(f"无当日选股 summary.json（{trade_date}）")
+            summary_dir = dirs[-1].parent
+            summary = load_json(dirs[-1])
+            if not isinstance(summary, dict):
+                raise RuntimeError(f"无当日选股 summary.json（{trade_date}）")
+        run_dates = [
+            r.get("date") for r in ((summary.get("latest") or {}).get("cn") or [])
+            if isinstance(r, dict) and r.get("date")
+        ]
+        effective_date = max(run_dates) if run_dates else trade_date
+        record["date"] = effective_date
+        candidates = select_candidates(summary, effective_date)
         if not candidates:
             raise RuntimeError("当日无入选股可复核")
-        report = load_json(data_dir / "picks" / trade_date / "report.json")
+        report = load_json(summary_dir / "report.json")
+        if not isinstance(report, dict):
+            report = load_json(data_dir / "picks" / effective_date / "report.json")
         ai_brief = report.get("ai_brief") if isinstance(report, dict) else None
-        messages = build_messages(candidates, ai_brief, trade_date)
+        messages = build_messages(candidates, ai_brief, effective_date)
         if complete_fn is not None:
             result = complete_fn(messages)
             text, model = result if isinstance(result, tuple) else (result, "mock")
