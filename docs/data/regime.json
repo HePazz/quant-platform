@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "state": "calm",
+  "label": "平稳",
+  "reason": "上证收于20日线上方，上涨家数占比52%，涨停60家",
+  "brake_factor": 1.0,
+  "raw_state": "calm",
+  "calm_streak": 1,
+  "status": "ok",
+  "metrics": {
+    "index_date": "2026-12-11",
+    "index_close": 3629.1,
+    "ma20": 3598.44,
+    "above_ma20": true,
+    "chg_1d_pct": -0.65,
+    "chg_5d_pct": 0.29,
+    "vol_20d_pct": 1.19,
+    "breadth_date": "2026-12-11",
+    "advance_ratio_pct": 52.4,
+    "up_count": 2923,
+    "down_count": 2479,
+    "limit_up_count": 60,
+    "limit_down_count": 10,
+    "index_source": "sina",
+    "seal_rate_pct": 73.08
+  },
+  "generated_at": "2026-12-12T23:46:52+08:00",
+  "history": [
+    {
+      "date": "2026-12-11",
+      "state": "calm",
+      "raw_state": "calm",
+      "brake_factor": 1.0,
+      "calm_streak": 1
+    }
+  ]
+}
