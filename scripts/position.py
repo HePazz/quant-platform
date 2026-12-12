@@ -5,6 +5,10 @@
 b = 平均盈利 / 平均亏损（盈亏比）。
 上限：单只 <5%，单笔 ≤2%（占账户比例）。
 
+市场状态刹车（market_regime.py）：平稳 ×1.0 / 震荡 ×0.8 / 紧张 ×0.5 /
+暴跌 ×0（不开新仓）。半凯利算完再乘刹车倍数，note 里写明；
+regime.json 缺失或过期时不刹车，行为与旧版完全一致。
+
 胜率和盈亏比优先用 track-record 里该策略的真实统计；没有历史时用
 config/strategy.yaml 里的先验值，并在结果里写明数据来源。
 Kelly 算出来是负数或零 = 数学上不该下注，返回 0 并写清原因。
@@ -31,6 +35,7 @@ from common import (
     strategy_section,
     today_cst,
 )
+from market_regime import load_brake
 
 log = setup_logging("position")
 
@@ -76,6 +81,9 @@ def compute(data_dir: Path, trade_date: str) -> dict:
     picks = (latest.get("picks") or {}).get("strategies") or []
     track = latest.get("track_record") or {}
     stats = track.get("strategy_stats") or {}
+    # 市场状态刹车：regime.json 新鲜才生效，缺失/过期为 None（不刹车）。
+    brake = load_brake(data_dir, trade_date)
+    factor = brake["factor"] if brake else 1.0
 
     out: dict[str, dict] = {}
     for strat in picks:
@@ -87,25 +95,37 @@ def compute(data_dir: Path, trade_date: str) -> dict:
         source = "track-record 实测" if st else "先验默认值（无历史）"
         frac = half_kelly(float(win_rate), float(payoff), float(kelly["half_kelly"]))
         pct = min(frac * 100, float(kelly["max_single_stock_pct"]), float(kelly["max_single_trade_pct"]))
+        # 刹车：半凯利封顶后再乘市场状态倍数（暴跌归零不开新仓）。
+        braked_pct = round(pct * factor, 2)
+        if pct <= 0:
+            note = "半凯利为 0：期望为负，建议不下注"
+            if brake and factor < 1:
+                note += f"；市场{brake['label']}，刹车×{factor}"
+        elif brake and factor == 0:
+            note = f"暴跌状态，不开新仓（原半凯利建议 {pct:.2f}%）"
+        elif brake and factor < 1:
+            note = (
+                f"半凯利建议仓位 {pct:.2f}%（已按单只<{kelly['max_single_stock_pct']}%、"
+                f"单笔≤{kelly['max_single_trade_pct']}%封顶）；"
+                f"市场{brake['label']}，刹车×{factor}，降至 {braked_pct:.2f}%"
+            )
+        else:
+            note = f"半凯利建议仓位 {pct:.2f}%（已按单只<{kelly['max_single_stock_pct']}%、单笔≤{kelly['max_single_trade_pct']}%封顶）"
         for pick in strat.get("picks") or []:
             code = str(pick.get("code", "")).strip()
             if not code:
                 continue
             out[code] = {
                 "strategy": name,
-                "suggested_pct": round(pct, 2),
+                "suggested_pct": braked_pct,
                 "win_rate": round(float(win_rate), 3),
                 "payoff_ratio": round(float(payoff), 2),
                 "source": source,
                 "stop_loss_pct": risk["stop_loss_pct"],
                 "trailing_take_profit_pct": risk["trailing_take_profit_pct"],
-                "note": (
-                    "半凯利为 0：期望为负，建议不下注"
-                    if pct <= 0
-                    else f"半凯利建议仓位 {pct:.2f}%（已按单只<{kelly['max_single_stock_pct']}%、单笔≤{kelly['max_single_trade_pct']}%封顶）"
-                ),
+                "note": note,
             }
-    return {"trade_date": trade_date, "positions": out}
+    return {"trade_date": trade_date, "brake": brake, "positions": out}
 
 
 def main() -> None:

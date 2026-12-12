@@ -2,8 +2,9 @@
 # 汇总成前端要读的 latest.json / history.json。
 #
 # 这一层不产生新信号，只复盘历史：
+#   - market_regime.py：市场状态分类（平稳/震荡/紧张/暴跌）+ 刹车倍数
 #   - evaluate_track.py：T+5/T+10/T+20 跟踪验收汇总
-#   - position.py：半凯利仓位
+#   - position.py：半凯利仓位（乘市场状态刹车）
 #   - risk.py：风控线（止损价位 + 账户级检查清单）
 #   - factors.py：因子 IC/ICIR 检验（5 日时间隔离，训练/验证不重叠）
 #   - backtest.py：选股历史简单回测（扣 0.96% 往返成本；显著性 + quantstats 风险指标）
@@ -52,6 +53,12 @@ jobs:
       # 装不上也不中断——backtest.py 没它时会写 quantstats: null 段 + exit 0。
       - name: 安装 quantstats（回测风险指标用，可选依赖）
         run: python -m pip install "quantstats==0.0.86" || echo "::warning::quantstats 安装失败，回测风险指标本次跳过"
+
+      # 市场状态必须在仓位之前跑：position.py 读 regime.json 算刹车。
+      # 脚本内部失败隔离（exit 0），抓不到数据就保留旧状态，
+      # 新鲜度由下面的健康检查兜底告警。
+      - name: 市场状态分类（平稳/震荡/紧张/暴跌 + 刹车倍数）
+        run: python scripts/market_regime.py --date "${{ steps.date.outputs.date }}"
 
       - name: 跟踪验收 + 仓位 + 风控 + 因子检验 + 回测
         run: |
@@ -103,6 +110,10 @@ jobs:
             GIT_EDITOR=true git rebase --continue 2>/dev/null || true
             git rebase --abort 2>/dev/null || true
             python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
+            # merge 不动 position 段，冲突重试后 position 还是远程旧值
+            # （刹车可能没生效），补跑一次仓位跟上。risk 段有同样的
+            # 旧问题，本次先只补仓位。
+            python scripts/position.py --date "${{ steps.date.outputs.date }}"
             git add docs/data
             git commit --amend --no-edit
             git push origin "HEAD:${GITHUB_REF_NAME}"

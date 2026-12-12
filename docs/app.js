@@ -136,6 +136,22 @@
       concl.innerHTML = '<div class="conclusion"><div class="big">今日结论：暂无开盘复核</div>'
         + '<div class="muted">开盘复核在交易日 09:21 跑，约 09:23 出结果。</div></div>';
     }
+    // 市场状态行（market_regime.py 定性：平稳/震荡/紧张/暴跌 + 刹车倍数）；
+    // 没有 regime 数据（旧数据/还没跑）就不显示，页面与旧版一致。
+    var regimeBox = $('overview-regime');
+    if (regimeBox) {
+      var regime = data.regime;
+      if (regime && regime.label) {
+        regimeBox.innerHTML = '<div class="regime-line regime-' + esc(regime.state || '') + '">'
+          + '<b>市场状态：' + esc(regime.label) + '</b>'
+          + (regime.brake_factor != null ? ' · 刹车×' + esc(regime.brake_factor) : '')
+          + (regime.reason ? ' · ' + esc(regime.reason) : '')
+          + (regime.date ? ' <span class="muted">（' + esc(regime.date) + '）</span>' : '')
+          + '</div>';
+      } else {
+        regimeBox.innerHTML = '';
+      }
+    }
     // KPI
     $('overview-kpis').innerHTML =
       '<div class="kpi"><div class="num up">' + good + '</div><div class="lbl">值得入（只）</div></div>'
@@ -174,6 +190,16 @@
   function fmtPct(v) {
     if (v == null || isNaN(v)) return '—';
     return (v > 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+  }
+
+  // 刹车横幅：市场状态倍数小于 1 时才显示（震荡×0.8 / 紧张×0.5 /
+  // 暴跌×0）。竞价段自带 note 文案；仓位段只有倍数，文案在这里拼。
+  function brakeBanner(brake) {
+    if (!brake || brake.factor == null || brake.factor >= 1) return '';
+    var text = brake.note || (brake.factor === 0
+      ? '市场' + (brake.label || '') + '，刹车×0：今日不开新仓，建议仓位已归零。'
+      : '市场' + (brake.label || '') + '，刹车×' + brake.factor + '：建议仓位已按倍数下调。');
+    return '<div class="brake-banner brake-' + esc(brake.state || '') + '">' + esc(text) + '</div>';
   }
 
   // AI 理由里的英文是上游策略键名和指标缩写，W-Tao 看不懂英文，页面上
@@ -228,6 +254,34 @@
     } else {
       brief.hidden = true;
       if (srcLabel) srcLabel.hidden = true;
+    }
+    // 挑刺者复核（skeptic_review.py 对抗复核共识股）：status=ok 才显示，
+    // 失败/缺失时整块隐藏，选股页与旧版一致。
+    var skBox = $('skeptic-box');
+    if (skBox) {
+      var sk = picks && picks.skeptic;
+      if (sk && sk.status === 'ok' && ((sk.items || []).length || sk.overall)) {
+        var skNames = {};
+        ((picks && picks.strategies) || []).forEach(function (s) {
+          (s.picks || []).forEach(function (p) {
+            if (p.code && p.name && !skNames[p.code]) skNames[p.code] = p.name;
+          });
+        });
+        skBox.innerHTML = '<div class="skeptic"><h3>挑刺者复核'
+          + (sk.model ? ' <span class="muted">（' + esc(sk.model) + '）</span>' : '') + '</h3>'
+          + (sk.overall ? '<p>' + esc(translateEn(sk.overall)) + '</p>' : '')
+          + (sk.items || []).map(function (it) {
+              return '<div class="report"><h3>' + esc(it.code) + ' ' + esc(skNames[it.code] || '') + '</h3>'
+                + (it.attack ? '<p><b>反驳：</b>' + esc(translateEn(it.attack)) + '</p>' : '')
+                + (it.invalidator ? '<p><b>证伪条件：</b>' + esc(translateEn(it.invalidator)) + '</p>' : '')
+                + '</div>';
+            }).join('')
+          + '</div>';
+        skBox.hidden = false;
+      } else {
+        skBox.innerHTML = '';
+        skBox.hidden = true;
+      }
     }
     var box = $('picks-list');
     var strategies = (picks && picks.strategies) || [];
@@ -308,6 +362,7 @@
     if (auction.market_regime && auction.market_regime.note) {
       html += '<p class="muted">' + esc(auction.market_regime.note) + '</p>';
     }
+    html += brakeBanner(auction.brake);
     var picks = auction.picks || [];
     if (!picks.length) {
       html += '<p class="muted">今日无竞价复核数据。</p>';
@@ -700,7 +755,7 @@
     // 不说明口径会以为仓位是按今天选股算的。
     var basisNote = (picksDate && position && position.trade_date && picksDate !== position.trade_date)
       ? '<p class="muted">仓位按 ' + esc(picksDate) + ' 的选股算（最近交易日）。</p>' : '';
-    box.innerHTML = basisNote + (codes.length
+    box.innerHTML = brakeBanner(position && position.brake) + basisNote + (codes.length
       ? '<table><thead><tr><th>代码</th><th>建议仓位</th><th>止损</th><th>跟随止盈</th><th>依据</th></tr></thead><tbody>' +
         codes.map(function (code) {
           var p = positions[code];

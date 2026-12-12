@@ -59,6 +59,7 @@ from common import (
     setup_logging,
     today_cst,
 )
+from market_regime import FRESH_DAYS as REGIME_FRESH_DAYS
 
 log = setup_logging("health_check")
 
@@ -515,6 +516,35 @@ def _check_auction_pool_stale(
     }
 
 
+def _check_regime_fresh(data_dir: Path, trade_date: str) -> dict:
+    """市场状态（regime.json）是否新鲜：market_regime.py 失败时 exit 0
+    不拖垮重建，靠这里兜底告警。缺失或停更超过 FRESH_DAYS 天算有问题
+    （刹车会静默失效）；单源降级（status=degraded）状态照常产出，
+    只在 detail 里注明，不算问题。"""
+    regime = load_json(data_dir / "regime.json")
+    if not isinstance(regime, dict) or not regime.get("date"):
+        return {
+            "status": "有问题",
+            "regime_date": None,
+            "detail": "市场状态文件缺失（regime.json 不存在），刹车未生效",
+        }
+    regime_date = str(regime["date"])
+    try:
+        gap = (date_cls.fromisoformat(trade_date) - date_cls.fromisoformat(regime_date)).days
+    except ValueError:
+        gap = REGIME_FRESH_DAYS + 1
+    if gap > REGIME_FRESH_DAYS or gap < 0:
+        return {
+            "status": "有问题",
+            "regime_date": regime_date,
+            "detail": f"市场状态停更（最后 {regime_date}，今天 {trade_date}），刹车可能失效",
+        }
+    detail = f"市场状态最新：{regime_date}（{regime.get('label') or regime.get('state') or ''}）"
+    if regime.get("status") == "degraded":
+        detail += "，单源降级判定"
+    return {"status": STATUS_OK, "regime_date": regime_date, "detail": detail}
+
+
 def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     """算出 health 段并写进 latest.json。返回 health。"""
     latest_path = data_dir / "latest.json"
@@ -551,6 +581,7 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     checks["llm_degraded"] = _check_llm_degraded(latest)
     checks["reports_missing"] = _check_reports_missing(latest)
     checks["auction_pool_stale"] = _check_auction_pool_stale(latest, prev_snapshot, trade_date)
+    checks["regime_fresh"] = _check_regime_fresh(data_dir, trade_date)
 
     # 当天 5 趟 run 的结论：API 优先，失败则全写"未知"，不拖垮重建。
     warnings: list[str] = []
@@ -597,6 +628,11 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
         )
     elif pool["status"] == STATUS_UNKNOWN:
         unknowns.append("竞价池未知")
+    regime_check = checks["regime_fresh"]
+    if regime_check["status"] == "有问题":
+        problems.append(regime_check["detail"].split("（")[0])
+    elif regime_check["status"] == STATUS_UNKNOWN:
+        unknowns.append("市场状态未知")
     for key, entry in runs.items():
         if entry["status"] == "失败":
             problems.append(f"{RUN_CN[key]}失败")
@@ -607,7 +643,7 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
 
     data_checks_unknown = all(
         checks[k]["status"] == STATUS_UNKNOWN
-        for k in ("ai_track_stale", "llm_degraded", "reports_missing", "auction_pool_stale")
+        for k in ("ai_track_stale", "llm_degraded", "reports_missing", "auction_pool_stale", "regime_fresh")
     )
     if problems:
         status = STATUS_CONSECUTIVE if prev_status in (STATUS_PROBLEM, STATUS_CONSECUTIVE) else STATUS_PROBLEM

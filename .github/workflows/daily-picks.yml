@@ -170,6 +170,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_GEMINI_MODELS: 'gemini-3.6-flash'
+          LLM_GEMINI_PROTOCOL: 'gemini'
+          # 2026-12-12：缺这行时上游把 Gemini 渠道按 openai 协议拼，
+          # 第一尝试拿 Gemini key 打智谱地址（废请求），靠兜底才没事。
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           LLM_ZHIPU_MODELS: 'glm-5.3-flash'
@@ -180,14 +183,17 @@ jobs:
           OPENAI_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
           LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
-          LLM_MAX_TOKENS: '16384'
+          LLM_MAX_TOKENS: '32768'
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
-          # LLM_MAX_TOKENS 读上限，默认 8192；调到 16384（翻倍留余量）。
+          # LLM_MAX_TOKENS 读上限，默认 8192；调到 32768（2026-12-11 排序在 16384 处仍截断、AI 轨停更，再翻倍）。
           LLM_TIMEOUT_SEC: '300'
           # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
           # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
           # 上游 config.py 从环境变量 LLM_TIMEOUT_SEC 读超时，默认 60；放宽到 300 秒。
+          ALPHASIFT_AI_SCREEN_TIMEOUT_SEC: '420'
+          # 2026-12-12：上游每策略 AI 预算默认 210 秒，12-11 十个策略
+          # 全超预算被跳过、AI 轨停更；放宽到 420 秒。
           LLM_CANDIDATE_CONTEXT_ENABLED: 'true'
           ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
         run: |
@@ -215,6 +221,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_GEMINI_MODELS: 'gemini-3.6-flash'
+          LLM_GEMINI_PROTOCOL: 'gemini'
+          # 2026-12-12：缺这行时上游把 Gemini 渠道按 openai 协议拼，
+          # 第一尝试拿 Gemini key 打智谱地址（废请求），靠兜底才没事。
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
           LLM_ZHIPU_MODELS: 'glm-5.3-flash'
@@ -270,6 +279,39 @@ jobs:
           python scripts/sync_runs.py sync --data-dir docs/data --track-dir track --date "$DATE"
           ls -la "$DEST"
 
+      # 挑刺者复核：共识最高的入选股做一轮对抗复核（最强反驳 + 证伪
+      # 条件），写 docs/data/skeptic.json，merge 时挂进 picks.skeptic。
+      # env 与筛选步骤同一份大模型配置，另加 LLM_GEMINI_PROTOCOL：
+      # 不加的话 gemini 渠道 protocol 默认 openai，上游会拼出一条
+      # "拿 Gemini key 调智谱地址"的废尝试（筛选/日报两步现在就有，
+      # 靠后面的直连尝试兜底才没事）；挑刺者这步先写对。
+      # 脚本内部失败隔离（exit 0），复核失败不影响选股。
+      - name: 挑刺者复核（对抗复核共识股）
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_GEMINI_MODELS: 'gemini-3.6-flash'
+          LLM_GEMINI_PROTOCOL: 'gemini'
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          LLM_ZHIPU_MODELS: 'glm-5.3-flash'
+          LLM_ZHIPU_PROTOCOL: 'openai'
+          LLM_ZHIPU_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
+          LLM_CHANNELS: 'gemini,zhipu'
+          OPENAI_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          OPENAI_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
+          LITELLM_MODEL: 'gemini/gemini-3.6-flash'
+          LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
+          LLM_MAX_TOKENS: '16384'
+          LLM_TIMEOUT_SEC: '300'
+        run: python scripts/skeptic_review.py --date "${{ steps.date.outputs.date }}"
+
+      # 市场状态必须在合并与重算仓位之前跑：merge 把 regime 并进
+      # latest.json，position.py 读 regime.json 算刹车。脚本内部
+      # 失败隔离（exit 0），新鲜度由 19:22 健康检查兜底告警。
+      - name: 市场状态分类（平稳/震荡/紧张/暴跌 + 刹车倍数）
+        run: python scripts/market_regime.py --date "${{ steps.date.outputs.date }}"
+
       - name: 合并前端数据
         run: python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
 
@@ -304,6 +346,10 @@ jobs:
             GIT_EDITOR=true git rebase --continue 2>/dev/null || true
             git rebase --abort 2>/dev/null || true
             python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
+            # merge 不动 position 段，冲突重试后 position 还是远程旧值
+            # （刹车可能没生效），补跑一次仓位跟上。risk 段有同样的
+            # 旧问题，本次先只补仓位。
+            python scripts/position.py --date "${{ steps.date.outputs.date }}"
             git add docs/data
             git commit --amend --no-edit
             git push origin "HEAD:${GITHUB_REF_NAME}"
