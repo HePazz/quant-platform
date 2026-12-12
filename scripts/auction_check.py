@@ -67,6 +67,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from common import load_json, now_cst_hhmm, now_cst_iso, repo_root, save_json, setup_logging, today_cst
+from market_regime import BRAKE_FACTORS, SEVERITY, STATE_LABELS, load_brake
 
 log = setup_logging("auction_check")
 
@@ -558,6 +559,43 @@ def build_reason(
     return verdict, reason
 
 
+def auction_brake(data_dir: Path, date: str, index_pct) -> dict | None:
+    """竞价刹车提示：昨晚市场状态（regime.json）+ 今早指数竞价修正，
+    取更差者——竞价指数 ≤-2% 至少紧张、≤-3.5% 暴跌。只加提示数据，
+    不改 verdict 判定和阈值（保回测口径）。无状态且指数无信号时
+    返回 None，前端不显示横幅，行为与旧版一致。"""
+    brake = load_brake(data_dir, date)
+    state = brake["state"] if brake else None
+    implied = None
+    if isinstance(index_pct, (int, float)):
+        if index_pct <= -3.5:
+            implied = "freefall"
+        elif index_pct <= -2:
+            implied = "nervous"
+    from_index = bool(implied and (state is None or SEVERITY[implied] > SEVERITY[state]))
+    if from_index:
+        state = implied
+    if state is None:
+        return None
+    factor = BRAKE_FACTORS[state]
+    label = STATE_LABELS[state]
+    if factor == 0:
+        note = f"市场{label}，刹车×0：今日不开新仓。"
+    elif factor < 1:
+        note = f"市场{label}，刹车×{factor}：建议仓位按 {factor} 倍下调。"
+    else:
+        note = f"市场{label}，刹车×1.0：建议照常。"
+    if from_index:
+        note = f"指数竞价 {index_pct:.2f}%，" + note
+    return {
+        "state": state,
+        "label": label,
+        "factor": factor,
+        "note": note,
+        "regime_date": brake["regime_date"] if brake else None,
+    }
+
+
 def check(data_dir: Path, date: str) -> dict:
     """跑一次竞价复核，返回要写进 auction/<date>.json 的内容。"""
     trade_date, summary = latest_picks_summary(data_dir)
@@ -570,6 +608,7 @@ def check(data_dir: Path, date: str) -> dict:
             "picks_trade_date": None,
             "market_open": None,
             "market_regime": {"index_change_pct": None, "note": "无选股数据，未复核。"},
+            "brake": auction_brake(data_dir, date, None),
             "picks": [],
             "summary": "没有找到昨晚的选股数据，无法复核。",
         }
@@ -592,6 +631,7 @@ def check(data_dir: Path, date: str) -> dict:
                 "index_change_pct": index_quote.get("change_pct"),
                 "note": "行情拉取失败，无法判断今日盘面。",
             },
+            "brake": auction_brake(data_dir, date, index_quote.get("change_pct")),
             "picks": [
                 {
                     "code": p["code"],
@@ -628,6 +668,7 @@ def check(data_dir: Path, date: str) -> dict:
                 "index_change_pct": None,
                 "note": "今日休市（无交易），无竞价复核。",
             },
+            "brake": auction_brake(data_dir, date, None),
             "picks": [],
             "summary": "今日休市（无交易），无竞价复核。",
         }
@@ -778,6 +819,7 @@ def check(data_dir: Path, date: str) -> dict:
         "picks_trade_date": trade_date,
         "market_open": True,
         "market_regime": {"index_change_pct": index_pct, "note": regime_note},
+        "brake": auction_brake(data_dir, date, index_pct),
         "picks": rows,
         "summary": summary_text,
     }
