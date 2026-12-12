@@ -43,7 +43,9 @@ latest.json 的 schema（schema_version=1）：
       # 涨跌家数/成交额没采到时 DSA 会写明数据缺失、但结论句照样下，
       # 这种情况下 data_missing 为 true，前端加一句提示，不改原文。
     "track_record": {...},         # evaluate_track.py 写的结果（T+5/T+10/T+20）
-    "position": {...},             # position.py 写的结果
+    "position": {...},             # position.py 写的结果（含 brake 刹车段）
+    "regime": {...},               # market_regime.py 写的结果（市场状态+刹车倍数）
+                                   # picks.skeptic 是挑刺者复核（skeptic_review.py）
     "backtest": {...},             # backtest.py 写的结果
     "factors": {...},              # factors.py 写的结果
   }
@@ -445,6 +447,22 @@ def merge(data_dir: Path, trade_date: str) -> tuple[dict, bool]:
     else:
         log.info("当日无选股产物（%s），保留旧值", picks_dir)
 
+    # --- 挑刺者复核（skeptic_review.py 写 skeptic.json）---
+    # 日期与选股 trade_date 对得上才挂进 picks.skeptic，防旧挑刺挂在
+    # 新选股上；对不上或文件缺失就摘掉旧的。status 非 ok 也照挂，
+    # 前端只在 status=ok 时显示。
+    skeptic = load_json(data_dir / "skeptic.json")
+    picks_now = latest.get("picks")
+    if isinstance(picks_now, dict):
+        if (
+            isinstance(skeptic, dict)
+            and skeptic.get("date")
+            and skeptic.get("date") == picks_now.get("trade_date")
+        ):
+            picks_now["skeptic"] = skeptic
+        else:
+            picks_now.pop("skeptic", None)
+
     # 宽度数据文件（DSA 爬虫写）是判断涨跌家数/成交额是否缺失的 ground truth；
     # 日期对不上（陈旧）时不认，退回文字标记判断。
     breadth = load_json(data_dir / "market_breadth.json")
@@ -504,6 +522,15 @@ def merge(data_dir: Path, trade_date: str) -> tuple[dict, bool]:
         # 调 merge 后 latest.json 的 auction 被写成 null）。和上面选股/
         # 研报缺失时保留旧值的做法一致。
         log.info("当日无竞价复核文件（%s），保留旧值", data_dir / "auction" / f"{trade_date}.json")
+
+    # --- 市场状态（market_regime.py 写 regime.json）---
+    # 独立段 latest.regime（平稳/震荡/紧张/暴跌 + 刹车倍数），不要和
+    # picks.market_regime（上游 AlphaSift 的情绪统计）混。history 不进
+    # latest.json（文件已经够大），只留在 regime.json。文件缺失时不写
+    # 这一段，行为与旧版一致。
+    regime = load_json(data_dir / "regime.json")
+    if isinstance(regime, dict) and regime.get("state"):
+        latest["regime"] = {k: v for k, v in regime.items() if k != "history"}
 
     # --- 自选股中文名 ---
     # watchlist 是代码数组（上面由 dsa.watchlist 写入，或保留旧值）；
