@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>量化平台 · 每日选股与研报</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -39,6 +39,7 @@
     <section class="card" id="sec-overview">
       <h2>今日结论</h2>
       <div id="overview-conclusion"><p class="muted">加载中…</p></div>
+      <div id="overview-regime"></div>
       <div class="kpis" id="overview-kpis"></div>
     </section>
     <section class="card" id="sec-stock-check">
@@ -74,6 +75,7 @@
     <p class="muted" id="picks-date-note" hidden></p>
     <div id="ai-brief-source" class="muted" hidden></div>
     <div id="ai-brief" class="brief" hidden></div>
+    <div id="skeptic-box" hidden></div>
     <div id="picks-list"></div>
     <div id="announcement-risks" hidden>
       <h3>公告排雷</h3>
@@ -217,6 +219,6 @@
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.min.js"></script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
