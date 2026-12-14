@@ -108,6 +108,28 @@ def _as_date(value) -> str | None:
     return value
 
 
+def _is_weekend(trade_date: str) -> bool:
+    """trade_date 是周六/周日。周末重建（手动或迟到定时）时多项检查
+    按日历日比会误报：AI 最后日期是周五 < 周六、5 趟 run 今天没跑、
+    竞价池还是周五的。2026-12-13 凌晨的健康提示就是这么来的，
+    一直挂到周一晚上重建才刷新。"""
+    try:
+        return date_cls.fromisoformat(trade_date).weekday() >= 5
+    except ValueError:
+        return False
+
+
+def _last_weekday(trade_date: str) -> str:
+    """trade_date 当天或之前最近的工作日（周六→周五，周日→周五）。"""
+    try:
+        day = date_cls.fromisoformat(trade_date)
+    except ValueError:
+        return trade_date
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
 def _ai_last_date_from_picks(picks: dict | None) -> str | None:
     """picks 当日数据推导：有 AI 复核表的那天就是 AI 跑过的最后日期。"""
     if not isinstance(picks, dict):
@@ -576,8 +598,12 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     prev_health = _prev_health(data_dir, trade_date)
     prev_status = prev_health.get("status") if isinstance(prev_health, dict) else None
 
+    weekend = _is_weekend(trade_date)
+    last_weekday = _last_weekday(trade_date)
+
     checks: dict = {}
-    checks["ai_track_stale"] = _check_ai_track_stale(latest, prev_health, trade_date)
+    # 周末按最近工作日比：AI 最后日期是周五就是正常，不是停更。
+    checks["ai_track_stale"] = _check_ai_track_stale(latest, prev_health, last_weekday)
     checks["llm_degraded"] = _check_llm_degraded(latest)
     checks["reports_missing"] = _check_reports_missing(latest)
     checks["auction_pool_stale"] = _check_auction_pool_stale(latest, prev_snapshot, trade_date)
@@ -612,7 +638,11 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     elif ai["status"] == STATUS_UNKNOWN:
         unknowns.append("AI 轨道未知")
     llm = checks["llm_degraded"]
-    if llm["status"] == "有问题":
+    # 周末看到的降级是周五选股的旧账（周五健康检查已报过），不重复报；
+    # 周末手动 force 跑出的新选股降级（picks 日期晚于最近工作日）照报。
+    picks_date = _as_date((latest.get("picks") or {}).get("trade_date")) if isinstance(latest.get("picks"), dict) else None
+    weekend_old_picks = weekend and (picks_date is None or picks_date <= last_weekday)
+    if llm["status"] == "有问题" and not weekend_old_picks:
         problems.append(llm["detail"].split("（")[0])
     elif llm["status"] == STATUS_UNKNOWN:
         unknowns.append("AI 降级未知")
@@ -622,7 +652,8 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     elif rep["status"] == STATUS_UNKNOWN:
         unknowns.append("研报未知")
     pool = checks["auction_pool_stale"]
-    if pool["status"] == "有问题":
+    # 周末竞价池本来就是周五的，不算过期（工作日已报过的也不重复）。
+    if pool["status"] == "有问题" and not weekend:
         problems.append(
             f"竞价池过期（用的 {pool.get('picks_trade_date')}，昨天最新 {pool.get('expected_picks_date')}）"
         )
@@ -636,7 +667,8 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     for key, entry in runs.items():
         if entry["status"] == "失败":
             problems.append(f"{RUN_CN[key]}失败")
-        elif entry["status"] == "未找到":
+        elif entry["status"] == "未找到" and not weekend:
+            # 周末本来就不跑这 5 趟，没找到是正常；真跑了且失败照报。
             problems.append(f"{RUN_CN[key]}今天没跑")
         elif entry["status"] == STATUS_UNKNOWN:
             unknowns.append(f"{RUN_CN[key]}未知")
