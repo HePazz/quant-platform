@@ -89,32 +89,38 @@ jobs:
         run: python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
 
       - name: 提交数据更新
+        env:
+          GT: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           if git diff --cached --quiet; then echo "没有数据变化"; exit 0; fi
           git commit -m "data(site): ${{ steps.date.outputs.date }} 前端数据重建"
-          # 推送；远程若已领先（另一趟先提交了），变基后重试。冲突的只会
-          # 是 merge 生成的三个文件（days/<日期>.json、history.json、
-          # latest.json），它们由 merge_data.py 从源数据全量生成——取远程
-          # 版、变基完成后再重跑一次 merge，重新生成一份正确的，amend
-          # 进提交后推送。源数据文件（reports/、picks/ 下的各日文件）
-          # 每趟各写各的，不会冲突。（2026-11-27 DSA #8 教训：add 之后
-          # 的 pull --rebase 永远是空操作，兜底 rebase 会在三个 JSON
-          # 上冲突停住，导致分析结果丢了。）
+          # 推送；远程若已领先（选股等另一趟先提交了），不要变基硬解
+          # 冲突——数据文件全是脚本生成的，解冲突只会解错。直接重置
+          # 到远程最新，在新数据上把离线层整套重跑一遍再提交推送。
+          # （2026-12-14 教训：选股跑到 19:30 才推、重建 19:22 已开
+          # 跑，旧的变基重试在 latest/history/regime 三个文件上冲突
+          # 解不开，整趟失败、健康检查没刷新。离线脚本全是幂等的，
+          # 重跑一遍约几分钟，比解冲突可靠。）
           if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git checkout --theirs docs/data/days docs/data/history.json docs/data/latest.json 2>/dev/null || true
-            git add docs/data/days docs/data/history.json docs/data/latest.json 2>/dev/null || true
-            GIT_EDITOR=true git rebase --continue 2>/dev/null || true
-            git rebase --abort 2>/dev/null || true
-            python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
-            # merge 不动 position 段，冲突重试后 position 还是远程旧值
-            # （刹车可能没生效），补跑一次仓位跟上。risk 段有同样的
-            # 旧问题，本次先只补仓位。
+            echo "推送冲突：重置到远程最新，重跑离线层后重试"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            export GITHUB_TOKEN="$GT"
+            python scripts/market_regime.py --date "${{ steps.date.outputs.date }}"
+            python scripts/evaluate_track.py --date "${{ steps.date.outputs.date }}"
             python scripts/position.py --date "${{ steps.date.outputs.date }}"
+            python scripts/risk.py --date "${{ steps.date.outputs.date }}"
+            python scripts/factors.py --date "${{ steps.date.outputs.date }}"
+            python scripts/backtest.py --date "${{ steps.date.outputs.date }}"
+            python scripts/walkforward.py --date "${{ steps.date.outputs.date }}"
+            python scripts/portfolio_hrp.py --date "${{ steps.date.outputs.date }}"
+            python scripts/health_check.py --date "${{ steps.date.outputs.date }}"
+            python scripts/merge_data.py --date "${{ steps.date.outputs.date }}"
             git add docs/data
-            git commit --amend --no-edit
+            if git diff --cached --quiet; then echo "重跑后没有数据变化"; exit 0; fi
+            git commit -m "data(site): ${{ steps.date.outputs.date }} 前端数据重建（冲突重试）"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
