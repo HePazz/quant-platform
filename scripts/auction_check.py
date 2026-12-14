@@ -455,21 +455,29 @@ def latest_picks_summary(data_dir: Path) -> tuple[str | None, dict | None]:
         data = load_json(day_dir / "summary.json")
         if isinstance(data, dict) and isinstance((data.get("latest") or {}).get("cn"), list):
             runs = data["latest"]["cn"]
-            trade_date = None
-            for run in runs:
-                if isinstance(run, dict) and run.get("date"):
-                    trade_date = run["date"]
-                    break
+            # 取各 run 里最新的日期，不能取第一个：部分策略停更时
+            # summary 里混着旧日期的 run，第一个恰好是旧的就会把
+            # 整个竞价池标成过期（2026-12-14 健康检查报竞价池
+            # 过期用的 12-09，实际最新选股是 12-11）。
+            run_dates = [
+                run["date"]
+                for run in runs
+                if isinstance(run, dict) and run.get("date")
+            ]
+            trade_date = max(run_dates) if run_dates else None
             return trade_date or day_dir.name, data
     return None, None
 
 
-def dedup_picks(summary: dict) -> list[dict]:
+def dedup_picks(summary: dict, trade_date: str | None = None) -> list[dict]:
     """把 summary.json 里各策略的选股按代码去重：同一只取最高分，
-    记下选中它的全部策略。返回 [{code, name, industry, final_score, strategies}]。"""
+    记下选中它的全部策略。返回 [{code, name, industry, final_score, strategies}]。
+    给了 trade_date 时只收该日期的 run：停更策略的旧选股不混进竞价池。"""
     best: dict[str, dict] = {}
     for run in (summary.get("latest") or {}).get("cn") or []:
         if not isinstance(run, dict):
+            continue
+        if trade_date and run.get("date") and run["date"] != trade_date:
             continue
         strategy = run.get("strategy", "")
         for p in run.get("picks") or []:
@@ -612,7 +620,7 @@ def check(data_dir: Path, date: str) -> dict:
             "picks": [],
             "summary": "没有找到昨晚的选股数据，无法复核。",
         }
-    picks = dedup_picks(summary)
+    picks = dedup_picks(summary, trade_date)
     log.info("昨晚选股：交易日 %s，去重后 %d 只", trade_date, len(picks))
     codes = [p["code"] for p in picks] + ["000001"]
     quotes = fetch_quotes(codes)
