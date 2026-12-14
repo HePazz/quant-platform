@@ -1,30 +1,24 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "state": "calm",
   "label": "平稳",
-  "reason": "上证收于20日线上方，上涨家数占比52%，涨停60家",
+  "reason": "上证收于20日线上方（数据不全，单源判定）",
   "brake_factor": 1.0,
   "raw_state": "calm",
-  "calm_streak": 1,
-  "status": "ok",
+  "calm_streak": 2,
+  "status": "degraded",
   "metrics": {
-    "index_date": "2026-12-11",
-    "index_close": 3629.1,
-    "ma20": 3598.44,
+    "index_date": "2026-12-14",
+    "index_close": 3632.59,
+    "ma20": 3599.94,
     "above_ma20": true,
-    "chg_1d_pct": -0.65,
-    "chg_5d_pct": 0.29,
-    "vol_20d_pct": 1.19,
-    "breadth_date": "2026-12-11",
-    "advance_ratio_pct": 52.4,
-    "up_count": 2923,
-    "down_count": 2479,
-    "limit_up_count": 60,
-    "limit_down_count": 10,
+    "chg_1d_pct": 0.1,
+    "chg_5d_pct": 0.89,
+    "vol_20d_pct": 1.17,
     "index_source": "sina",
-    "seal_rate_pct": 73.08
+    "seal_rate_pct": 52.04
   },
-  "generated_at": "2026-12-13T00:09:09+08:00",
+  "generated_at": "2026-12-14T19:30:33+08:00",
   "history": [
     {
       "date": "2026-12-11",
@@ -32,6 +26,13 @@
       "raw_state": "calm",
       "brake_factor": 1.0,
       "calm_streak": 1
+    },
+    {
+      "date": "2026-12-14",
+      "state": "calm",
+      "raw_state": "calm",
+      "brake_factor": 1.0,
+      "calm_streak": 2
     }
   ]
 }
