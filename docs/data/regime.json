@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-14",
-  "state": "calm",
-  "label": "平稳",
-  "reason": "上证收于20日线上方，上涨家数占比66%，涨停52家",
-  "brake_factor": 1.0,
-  "raw_state": "calm",
-  "calm_streak": 2,
+  "date": "2026-12-15",
+  "state": "nervous",
+  "label": "紧张",
+  "reason": "上证收于20日线上方，上涨家数占比39%，跌停40家",
+  "brake_factor": 0.5,
+  "raw_state": "nervous",
+  "calm_streak": 0,
   "status": "ok",
   "metrics": {
-    "index_date": "2026-12-14",
-    "index_close": 3632.59,
-    "ma20": 3599.94,
+    "index_date": "2026-12-15",
+    "index_close": 3627.56,
+    "ma20": 3602.09,
     "above_ma20": true,
-    "chg_1d_pct": 0.1,
-    "chg_5d_pct": 0.89,
+    "chg_1d_pct": -0.14,
+    "chg_5d_pct": -0.33,
     "vol_20d_pct": 1.17,
-    "breadth_date": "2026-12-14",
-    "advance_ratio_pct": 66.1,
-    "up_count": 3450,
-    "down_count": 1614,
-    "limit_up_count": 52,
-    "limit_down_count": 13,
+    "breadth_date": "2026-12-15",
+    "advance_ratio_pct": 39.0,
+    "up_count": 2033,
+    "down_count": 3032,
+    "limit_up_count": 42,
+    "limit_down_count": 40,
     "index_source": "sina",
-    "seal_rate_pct": 52.04
+    "seal_rate_pct": 57.75
   },
-  "generated_at": "2026-12-14T20:03:21+08:00",
+  "generated_at": "2026-12-15T16:25:21+08:00",
   "history": [
     {
       "date": "2026-12-11",
@@ -39,6 +39,13 @@
       "raw_state": "calm",
       "brake_factor": 1.0,
       "calm_streak": 2
+    },
+    {
+      "date": "2026-12-15",
+      "state": "nervous",
+      "raw_state": "nervous",
+      "brake_factor": 0.5,
+      "calm_streak": 0
     }
   ]
 }
