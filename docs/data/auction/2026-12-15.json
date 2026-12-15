@@ -23,14 +23,14 @@
       "prev_close": 11.96,
       "auction_price": 11.94,
       "change_pct": -0.17,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 5635,
+      "volume_ratio": 0.09,
       "final_score": 89.2079,
       "strategies": [
         "blue_chip_income"
       ],
       "verdict": "值得入",
-      "reason": "竞价 11.94 元（昨收 11.96 元），-0.17%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 11.94 元（昨收 11.96 元），-0.17%；竞价量 5635 手，量比 0.09。在买入区间内。",
       "error": ""
     },
     {
@@ -40,14 +40,14 @@
       "prev_close": 11.58,
       "auction_price": 11.5,
       "change_pct": -0.69,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 8397,
+      "volume_ratio": 0.11,
       "final_score": 88.9006,
       "strategies": [
         "oversold_reversal"
       ],
       "verdict": "值得入",
-      "reason": "竞价 11.5 元（昨收 11.58 元），-0.69%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 11.5 元（昨收 11.58 元），-0.69%；竞价量 8397 手，量比 0.11。在买入区间内。",
       "error": ""
     },
     {
@@ -57,14 +57,14 @@
       "prev_close": 7.22,
       "auction_price": 7.22,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 4024,
+      "volume_ratio": 0.11,
       "final_score": 86.1851,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 7.22 元（昨收 7.22 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 7.22 元（昨收 7.22 元），+0.00%；竞价量 4024 手，量比 0.11。在买入区间内。",
       "error": ""
     },
     {
@@ -74,14 +74,14 @@
       "prev_close": 19.38,
       "auction_price": 19.38,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3004,
+      "volume_ratio": 0.07,
       "final_score": 85.8278,
       "strategies": [
         "blue_chip_income"
       ],
       "verdict": "值得入",
-      "reason": "竞价 19.38 元（昨收 19.38 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 19.38 元（昨收 19.38 元），+0.00%；竞价量 3004 手，量比 0.07。在买入区间内。",
       "error": ""
     },
     {
@@ -91,14 +91,14 @@
       "prev_close": 5.37,
       "auction_price": 5.38,
       "change_pct": 0.19,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 5396,
+      "volume_ratio": 0.13,
       "final_score": 84.9024,
       "strategies": [
         "oversold_reversal"
       ],
       "verdict": "值得入",
-      "reason": "竞价 5.38 元（昨收 5.37 元），+0.19%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 5.38 元（昨收 5.37 元），+0.19%；竞价量 5396 手，量比 0.13。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -108,14 +108,14 @@
       "prev_close": 6.26,
       "auction_price": 6.26,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3639,
+      "volume_ratio": 0.13,
       "final_score": 84.73,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 6.26 元（昨收 6.26 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 6.26 元（昨收 6.26 元），+0.00%；竞价量 3639 手，量比 0.13。在买入区间内。",
       "error": ""
     },
     {
@@ -125,14 +125,14 @@
       "prev_close": 83.79,
       "auction_price": 83.01,
       "change_pct": -0.93,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 187,
+      "volume_ratio": 0.04,
       "final_score": 84.0011,
       "strategies": [
         "oversold_reversal"
       ],
       "verdict": "值得入",
-      "reason": "竞价 83.01 元（昨收 83.79 元），-0.93%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 83.01 元（昨收 83.79 元），-0.93%；竞价量 187 手，量比 0.04。在买入区间内。",
       "error": ""
     },
     {
@@ -142,14 +142,14 @@
       "prev_close": 15.16,
       "auction_price": 14.8,
       "change_pct": -2.37,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 14058,
+      "volume_ratio": 0.47,
       "final_score": 83.7737,
       "strategies": [
         "oversold_reversal"
       ],
       "verdict": "跳空走弱，谨慎",
-      "reason": "竞价 14.8 元（昨收 15.16 元），-2.37%；竞价量未取到（行情返回 0 手），量比未取到。低开，先查有无利空再决定。",
+      "reason": "竞价 14.8 元（昨收 15.16 元），-2.37%；竞价量 14058 手，量比 0.47。低开，先查有无利空再决定。",
       "error": ""
     },
     {
@@ -159,14 +159,14 @@
       "prev_close": 16.18,
       "auction_price": 16.18,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 345,
+      "volume_ratio": 0.03,
       "final_score": 83.5894,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 16.18 元（昨收 16.18 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 16.18 元（昨收 16.18 元），+0.00%；竞价量 345 手，量比 0.03。在买入区间内。",
       "error": ""
     },
     {
@@ -176,14 +176,14 @@
       "prev_close": 97.77,
       "auction_price": 95.5,
       "change_pct": -2.32,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3288,
+      "volume_ratio": 0.17,
       "final_score": 83.2231,
       "strategies": [
         "oversold_reversal"
       ],
       "verdict": "跳空走弱，谨慎",
-      "reason": "竞价 95.5 元（昨收 97.77 元），-2.32%；竞价量未取到（行情返回 0 手），量比未取到。低开，先查有无利空再决定。",
+      "reason": "竞价 95.5 元（昨收 97.77 元），-2.32%；竞价量 3288 手，量比 0.17。低开，先查有无利空再决定。",
       "error": ""
     },
     {
@@ -193,14 +193,14 @@
       "prev_close": 29.61,
       "auction_price": 29.91,
       "change_pct": 1.01,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 5813,
+      "volume_ratio": 0.56,
       "final_score": 82.9266,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 29.91 元（昨收 29.61 元），+1.01%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 29.91 元（昨收 29.61 元），+1.01%；竞价量 5813 手，量比 0.56。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -210,14 +210,14 @@
       "prev_close": 5.86,
       "auction_price": 5.86,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1430,
+      "volume_ratio": 0.04,
       "final_score": 82.9201,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 5.86 元（昨收 5.86 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 5.86 元（昨收 5.86 元），+0.00%；竞价量 1430 手，量比 0.04。在买入区间内。",
       "error": ""
     },
     {
@@ -227,14 +227,14 @@
       "prev_close": 43.87,
       "auction_price": 43.6,
       "change_pct": -0.62,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1780,
+      "volume_ratio": 0.14,
       "final_score": 82.8444,
       "strategies": [
         "momentum_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 43.6 元（昨收 43.87 元），-0.62%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 43.6 元（昨收 43.87 元），-0.62%；竞价量 1780 手，量比 0.14。在买入区间内。",
       "error": ""
     },
     {
@@ -244,14 +244,14 @@
       "prev_close": 3.07,
       "auction_price": 3.07,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 10328,
+      "volume_ratio": 0.07,
       "final_score": 82.4009,
       "strategies": [
         "shrink_pullback"
       ],
       "verdict": "值得入",
-      "reason": "竞价 3.07 元（昨收 3.07 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 3.07 元（昨收 3.07 元），+0.00%；竞价量 10328 手，量比 0.07。在买入区间内。",
       "error": ""
     },
     {
@@ -261,14 +261,14 @@
       "prev_close": 4.9,
       "auction_price": 4.88,
       "change_pct": -0.41,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 6270,
+      "volume_ratio": 0.06,
       "final_score": 81.5741,
       "strategies": [
         "quality_value"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.88 元（昨收 4.9 元），-0.41%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.88 元（昨收 4.9 元），-0.41%；竞价量 6270 手，量比 0.06。在买入区间内。",
       "error": ""
     },
     {
@@ -278,14 +278,14 @@
       "prev_close": 4.84,
       "auction_price": 4.84,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 11889,
+      "volume_ratio": 0.1,
       "final_score": 81.1971,
       "strategies": [
         "blue_chip_income"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.84 元（昨收 4.84 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.84 元（昨收 4.84 元），+0.00%；竞价量 11889 手，量比 0.10。在买入区间内。",
       "error": ""
     },
     {
@@ -295,15 +295,15 @@
       "prev_close": 4.85,
       "auction_price": 4.86,
       "change_pct": 0.21,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 74704,
+      "volume_ratio": 0.68,
       "final_score": 81.1831,
       "strategies": [
         "capital_heat",
         "volume_breakout"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.86 元（昨收 4.85 元），+0.21%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.86 元（昨收 4.85 元），+0.21%；竞价量 74704 手，量比 0.68。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -313,14 +313,14 @@
       "prev_close": 17.44,
       "auction_price": 17.4,
       "change_pct": -0.23,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 426,
+      "volume_ratio": 0.11,
       "final_score": 80.0125,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 17.4 元（昨收 17.44 元），-0.23%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 17.4 元（昨收 17.44 元），-0.23%；竞价量 426 手，量比 0.11。在买入区间内。",
       "error": ""
     },
     {
@@ -330,14 +330,14 @@
       "prev_close": 11.94,
       "auction_price": 11.9,
       "change_pct": -0.34,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 939,
+      "volume_ratio": 0.08,
       "final_score": 79.9823,
       "strategies": [
         "quality_value"
       ],
       "verdict": "值得入",
-      "reason": "竞价 11.9 元（昨收 11.94 元），-0.34%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 11.9 元（昨收 11.94 元），-0.34%；竞价量 939 手，量比 0.08。在买入区间内。",
       "error": ""
     },
     {
@@ -347,15 +347,15 @@
       "prev_close": 4.27,
       "auction_price": 4.25,
       "change_pct": -0.47,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 10634,
+      "volume_ratio": 0.07,
       "final_score": 79.435,
       "strategies": [
         "low_volatility_quality",
         "shrink_pullback"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.25 元（昨收 4.27 元），-0.47%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.25 元（昨收 4.27 元），-0.47%；竞价量 10634 手，量比 0.07。在买入区间内。",
       "error": ""
     },
     {
@@ -365,14 +365,14 @@
       "prev_close": 4.81,
       "auction_price": 4.81,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3787,
+      "volume_ratio": 0.15,
       "final_score": 79.3325,
       "strategies": [
         "volume_breakout"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.81 元（昨收 4.81 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.81 元（昨收 4.81 元），+0.00%；竞价量 3787 手，量比 0.15。在买入区间内。",
       "error": ""
     },
     {
@@ -382,14 +382,14 @@
       "prev_close": 21.29,
       "auction_price": 21.3,
       "change_pct": 0.05,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 277,
+      "volume_ratio": 0.05,
       "final_score": 79.2389,
       "strategies": [
         "quality_value"
       ],
       "verdict": "值得入",
-      "reason": "竞价 21.3 元（昨收 21.29 元），+0.05%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 21.3 元（昨收 21.29 元），+0.05%；竞价量 277 手，量比 0.05。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -399,14 +399,14 @@
       "prev_close": 95.87,
       "auction_price": 96.35,
       "change_pct": 0.5,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 130,
+      "volume_ratio": 0.07,
       "final_score": 79.0005,
       "strategies": [
         "shrink_pullback"
       ],
       "verdict": "值得入",
-      "reason": "竞价 96.35 元（昨收 95.87 元），+0.50%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 96.35 元（昨收 95.87 元），+0.50%；竞价量 130 手，量比 0.07。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -416,14 +416,14 @@
       "prev_close": 112.92,
       "auction_price": 111.51,
       "change_pct": -1.25,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 149,
+      "volume_ratio": 0.06,
       "final_score": 78.9239,
       "strategies": [
         "shrink_pullback"
       ],
       "verdict": "值得入",
-      "reason": "竞价 111.51 元（昨收 112.92 元），-1.25%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 111.51 元（昨收 112.92 元），-1.25%；竞价量 149 手，量比 0.06。在买入区间内。",
       "error": ""
     },
     {
@@ -433,14 +433,14 @@
       "prev_close": 30.09,
       "auction_price": 29.63,
       "change_pct": -1.53,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 155,
+      "volume_ratio": 0.03,
       "final_score": 78.8683,
       "strategies": [
         "quality_value"
       ],
       "verdict": "值得入",
-      "reason": "竞价 29.63 元（昨收 30.09 元），-1.53%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 29.63 元（昨收 30.09 元），-1.53%；竞价量 155 手，量比 0.03。在买入区间内。",
       "error": ""
     },
     {
@@ -450,15 +450,15 @@
       "prev_close": 30.94,
       "auction_price": 31.09,
       "change_pct": 0.48,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 274,
+      "volume_ratio": 0.04,
       "final_score": 78.1641,
       "strategies": [
         "low_volatility_quality",
         "shrink_pullback"
       ],
       "verdict": "值得入",
-      "reason": "竞价 31.09 元（昨收 30.94 元），+0.48%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 31.09 元（昨收 30.94 元），+0.48%；竞价量 274 手，量比 0.04。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -468,14 +468,14 @@
       "prev_close": 20.04,
       "auction_price": 20.09,
       "change_pct": 0.25,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 461,
+      "volume_ratio": 0.05,
       "final_score": 77.6018,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 20.09 元（昨收 20.04 元），+0.25%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 20.09 元（昨收 20.04 元），+0.25%；竞价量 461 手，量比 0.05。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -485,14 +485,14 @@
       "prev_close": 7.12,
       "auction_price": 7.15,
       "change_pct": 0.42,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 2362,
+      "volume_ratio": 0.06,
       "final_score": 77.256,
       "strategies": [
         "momentum_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 7.15 元（昨收 7.12 元），+0.42%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 7.15 元（昨收 7.12 元），+0.42%；竞价量 2362 手，量比 0.06。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -502,14 +502,14 @@
       "prev_close": 7.41,
       "auction_price": 7.41,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3363,
+      "volume_ratio": 0.05,
       "final_score": 77.0342,
       "strategies": [
         "quality_value"
       ],
       "verdict": "值得入",
-      "reason": "竞价 7.41 元（昨收 7.41 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 7.41 元（昨收 7.41 元），+0.00%；竞价量 3363 手，量比 0.05。在买入区间内。",
       "error": ""
     },
     {
@@ -519,14 +519,14 @@
       "prev_close": 29.26,
       "auction_price": 28.96,
       "change_pct": -1.03,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3254,
+      "volume_ratio": 0.15,
       "final_score": 76.6788,
       "strategies": [
         "blue_chip_income"
       ],
       "verdict": "值得入",
-      "reason": "竞价 28.96 元（昨收 29.26 元），-1.03%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 28.96 元（昨收 29.26 元），-1.03%；竞价量 3254 手，量比 0.15。在买入区间内。",
       "error": ""
     },
     {
@@ -536,14 +536,14 @@
       "prev_close": 4.68,
       "auction_price": 4.68,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 32638,
+      "volume_ratio": 0.57,
       "final_score": 76.4369,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 4.68 元（昨收 4.68 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 4.68 元（昨收 4.68 元），+0.00%；竞价量 32638 手，量比 0.57。在买入区间内。",
       "error": ""
     },
     {
@@ -553,14 +553,14 @@
       "prev_close": 7.97,
       "auction_price": 7.96,
       "change_pct": -0.13,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 2103,
+      "volume_ratio": 0.11,
       "final_score": 76.0222,
       "strategies": [
         "low_volatility_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 7.96 元（昨收 7.97 元），-0.13%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 7.96 元（昨收 7.97 元），-0.13%；竞价量 2103 手，量比 0.11。在买入区间内。",
       "error": ""
     },
     {
@@ -570,14 +570,14 @@
       "prev_close": 39.7,
       "auction_price": 39.65,
       "change_pct": -0.13,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 652,
+      "volume_ratio": 0.03,
       "final_score": 75.3058,
       "strategies": [
         "blue_chip_income"
       ],
       "verdict": "值得入",
-      "reason": "竞价 39.65 元（昨收 39.7 元），-0.13%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 39.65 元（昨收 39.7 元），-0.13%；竞价量 652 手，量比 0.03。在买入区间内。",
       "error": ""
     },
     {
@@ -587,14 +587,14 @@
       "prev_close": 78.69,
       "auction_price": 79.9,
       "change_pct": 1.54,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1962,
+      "volume_ratio": 0.56,
       "final_score": 74.9321,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 79.9 元（昨收 78.69 元），+1.54%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 79.9 元（昨收 78.69 元），+1.54%；竞价量 1962 手，量比 0.56。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -604,14 +604,14 @@
       "prev_close": 11.51,
       "auction_price": 11.52,
       "change_pct": 0.09,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 278,
+      "volume_ratio": 0.05,
       "final_score": 74.8215,
       "strategies": [
         "volume_breakout"
       ],
       "verdict": "值得入",
-      "reason": "竞价 11.52 元（昨收 11.51 元），+0.09%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 11.52 元（昨收 11.51 元），+0.09%；竞价量 278 手，量比 0.05。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -621,14 +621,14 @@
       "prev_close": 16.3,
       "auction_price": 16.19,
       "change_pct": -0.67,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 3717,
+      "volume_ratio": 0.2,
       "final_score": 74.0204,
       "strategies": [
         "balanced_alpha"
       ],
       "verdict": "值得入",
-      "reason": "竞价 16.19 元（昨收 16.3 元），-0.67%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 16.19 元（昨收 16.3 元），-0.67%；竞价量 3717 手，量比 0.20。在买入区间内。",
       "error": ""
     },
     {
@@ -638,14 +638,14 @@
       "prev_close": 77.15,
       "auction_price": 77.15,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 2701,
+      "volume_ratio": 0.17,
       "final_score": 73.8452,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 77.15 元（昨收 77.15 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 77.15 元（昨收 77.15 元），+0.00%；竞价量 2701 手，量比 0.17。在买入区间内。",
       "error": ""
     },
     {
@@ -655,14 +655,14 @@
       "prev_close": 26.67,
       "auction_price": 26.8,
       "change_pct": 0.49,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 2944,
+      "volume_ratio": 0.18,
       "final_score": 73.431,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 26.8 元（昨收 26.67 元），+0.49%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 26.8 元（昨收 26.67 元），+0.49%；竞价量 2944 手，量比 0.18。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -672,14 +672,14 @@
       "prev_close": 33.16,
       "auction_price": 33.13,
       "change_pct": -0.09,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 497,
+      "volume_ratio": 0.06,
       "final_score": 72.873,
       "strategies": [
         "balanced_alpha"
       ],
       "verdict": "值得入",
-      "reason": "竞价 33.13 元（昨收 33.16 元），-0.09%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 33.13 元（昨收 33.16 元），-0.09%；竞价量 497 手，量比 0.06。在买入区间内。",
       "error": ""
     },
     {
@@ -689,14 +689,14 @@
       "prev_close": 59.33,
       "auction_price": 59.33,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 255,
+      "volume_ratio": 0.06,
       "final_score": 72.8301,
       "strategies": [
         "low_volatility_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 59.33 元（昨收 59.33 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 59.33 元（昨收 59.33 元），+0.00%；竞价量 255 手，量比 0.06。在买入区间内。",
       "error": ""
     },
     {
@@ -706,14 +706,14 @@
       "prev_close": 25.35,
       "auction_price": 25.5,
       "change_pct": 0.59,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1091,
+      "volume_ratio": 0.11,
       "final_score": 72.4025,
       "strategies": [
         "momentum_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 25.5 元（昨收 25.35 元），+0.59%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 25.5 元（昨收 25.35 元），+0.59%；竞价量 1091 手，量比 0.11。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -723,14 +723,14 @@
       "prev_close": 32.64,
       "auction_price": 32.5,
       "change_pct": -0.43,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1807,
+      "volume_ratio": 0.22,
       "final_score": 71.4637,
       "strategies": [
         "dual_low"
       ],
       "verdict": "值得入",
-      "reason": "竞价 32.5 元（昨收 32.64 元），-0.43%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 32.5 元（昨收 32.64 元），-0.43%；竞价量 1807 手，量比 0.22。在买入区间内。",
       "error": ""
     },
     {
@@ -740,14 +740,14 @@
       "prev_close": 29.19,
       "auction_price": 29.19,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 1099,
+      "volume_ratio": 0.03,
       "final_score": 70.832,
       "strategies": [
         "momentum_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 29.19 元（昨收 29.19 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 29.19 元（昨收 29.19 元），+0.00%；竞价量 1099 手，量比 0.03。在买入区间内。",
       "error": ""
     },
     {
@@ -757,14 +757,14 @@
       "prev_close": 8.01,
       "auction_price": 7.92,
       "change_pct": -1.12,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 28675,
+      "volume_ratio": 0.77,
       "final_score": 70.8199,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 7.92 元（昨收 8.01 元），-1.12%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 7.92 元（昨收 8.01 元），-1.12%；竞价量 28675 手，量比 0.77。在买入区间内。",
       "error": ""
     },
     {
@@ -774,14 +774,14 @@
       "prev_close": 9.09,
       "auction_price": 9.18,
       "change_pct": 0.99,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 7311,
+      "volume_ratio": 0.71,
       "final_score": 70.3766,
       "strategies": [
         "volume_breakout"
       ],
       "verdict": "值得入",
-      "reason": "竞价 9.18 元（昨收 9.09 元），+0.99%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 9.18 元（昨收 9.09 元），+0.99%；竞价量 7311 手，量比 0.71。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -791,14 +791,14 @@
       "prev_close": 15.34,
       "auction_price": 15.02,
       "change_pct": -2.09,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 5278,
+      "volume_ratio": 0.31,
       "final_score": 70.0429,
       "strategies": [
         "balanced_alpha"
       ],
       "verdict": "跳空走弱，谨慎",
-      "reason": "竞价 15.02 元（昨收 15.34 元），-2.09%；竞价量未取到（行情返回 0 手），量比未取到。低开，先查有无利空再决定。",
+      "reason": "竞价 15.02 元（昨收 15.34 元），-2.09%；竞价量 5278 手，量比 0.31。低开，先查有无利空再决定。",
       "error": ""
     },
     {
@@ -808,14 +808,14 @@
       "prev_close": 6.19,
       "auction_price": 6.15,
       "change_pct": -0.65,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 2855,
+      "volume_ratio": 0.14,
       "final_score": 69.9605,
       "strategies": [
         "balanced_alpha"
       ],
       "verdict": "值得入",
-      "reason": "竞价 6.15 元（昨收 6.19 元），-0.65%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 6.15 元（昨收 6.19 元），-0.65%；竞价量 2855 手，量比 0.14。在买入区间内。",
       "error": ""
     },
     {
@@ -825,14 +825,14 @@
       "prev_close": 19.65,
       "auction_price": 19.37,
       "change_pct": -1.42,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 7969,
+      "volume_ratio": 0.42,
       "final_score": 69.463,
       "strategies": [
         "capital_heat"
       ],
       "verdict": "值得入",
-      "reason": "竞价 19.37 元（昨收 19.65 元），-1.42%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 19.37 元（昨收 19.65 元），-1.42%；竞价量 7969 手，量比 0.42。在买入区间内。",
       "error": ""
     },
     {
@@ -842,14 +842,14 @@
       "prev_close": 15.66,
       "auction_price": 15.35,
       "change_pct": -1.98,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 504,
+      "volume_ratio": 0.05,
       "final_score": 69.4331,
       "strategies": [
         "momentum_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 15.35 元（昨收 15.66 元），-1.98%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 15.35 元（昨收 15.66 元），-1.98%；竞价量 504 手，量比 0.05。在买入区间内。",
       "error": ""
     },
     {
@@ -859,14 +859,14 @@
       "prev_close": 5.45,
       "auction_price": 5.5,
       "change_pct": 0.92,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 13831,
+      "volume_ratio": 0.7,
       "final_score": 69.2807,
       "strategies": [
         "volume_breakout"
       ],
       "verdict": "值得入",
-      "reason": "竞价 5.5 元（昨收 5.45 元），+0.92%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 5.5 元（昨收 5.45 元），+0.92%；竞价量 13831 手，量比 0.70。在买入区间内。量能不足。",
       "error": ""
     },
     {
@@ -876,14 +876,14 @@
       "prev_close": 33.8,
       "auction_price": 33.66,
       "change_pct": -0.41,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 683,
+      "volume_ratio": 0.09,
       "final_score": 69.2532,
       "strategies": [
         "balanced_alpha"
       ],
       "verdict": "值得入",
-      "reason": "竞价 33.66 元（昨收 33.8 元），-0.41%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 33.66 元（昨收 33.8 元），-0.41%；竞价量 683 手，量比 0.09。在买入区间内。",
       "error": ""
     },
     {
@@ -893,16 +893,17 @@
       "prev_close": 23.39,
       "auction_price": 23.39,
       "change_pct": 0.0,
-      "auction_volume": 0,
-      "volume_ratio": null,
+      "auction_volume": 423,
+      "volume_ratio": 0.06,
       "final_score": 69.2306,
       "strategies": [
         "low_volatility_quality"
       ],
       "verdict": "值得入",
-      "reason": "竞价 23.39 元（昨收 23.39 元），+0.00%；竞价量未取到（行情返回 0 手），量比未取到。在买入区间内。",
+      "reason": "竞价 23.39 元（昨收 23.39 元），+0.00%；竞价量 423 手，量比 0.06。在买入区间内。",
       "error": ""
     }
   ],
-  "summary": "昨日 52 只选股（交易日 2026-12-14）；49 只值得入；3 只跳空走弱。"
+  "summary": "昨日 52 只选股（交易日 2026-12-14）；49 只值得入；3 只跳空走弱。",
+  "filled_at": "2026-12-15T09:25:40+08:00"
 }
