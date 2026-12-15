@@ -1,25 +1,15 @@
 {
   "date": "2026-12-15",
   "complete": true,
-  "source": "eastmoney",
-  "up_count": 2033,
-  "down_count": 3032,
-  "flat_count": 154,
-  "limit_up_count": 42,
-  "limit_down_count": 40,
-  "total_amount": 1146024.89,
-  "stocks": 5568,
+  "source": "sina",
+  "up_count": 2146,
+  "down_count": 3260,
+  "flat_count": 175,
+  "limit_up_count": 44,
+  "limit_down_count": 41,
+  "total_amount": 13598.75,
+  "stocks": 5581,
   "cross_check": {
-    "eastmoney": {
-      "up_count": 2033,
-      "down_count": 3032,
-      "flat_count": 154,
-      "limit_up_count": 42,
-      "limit_down_count": 40,
-      "total_amount": 1146024.89,
-      "stocks": 5568,
-      "stale": false
-    },
     "sina": {
       "up_count": 2146,
       "down_count": 3260,
@@ -30,11 +20,10 @@
       "stocks": 5581,
       "stale": false
     },
-    "common_stocks": 5218,
-    "mismatch": 0,
-    "mismatch_rate": 0.0,
-    "agree": true,
-    "decision": "sources agree (0/5218 mismatch), use eastmoney"
+    "agree": null,
+    "decision": "only sina available"
   },
-  "errors": {}
+  "errors": {
+    "eastmoney": "HTTPError: HTTP Error 502: Bad Gateway"
+  }
 }
