@@ -1,0 +1,23 @@
+diff --git a/alphasift/daily_brief.py b/alphasift/daily_brief.py
+--- a/alphasift/daily_brief.py
++++ b/alphasift/daily_brief.py
+@@ -505,14 +505,18 @@
+     )
+ 
+ 
++# [quant-platform 补丁] ai_brief 超时上限 45->240 秒（2026-12-15）：上游
++# eff_timeout=min(timeout_sec, LLM_TIMEOUT_SEC)，默认 45 把 workflow 里
++# 调的 300 秒全部截掉，简报近 5 个交易日 4 天超时降级规则版；挑刺者同类
++# 小 JSON 实测要 47-168 秒。240 与 LLM_TIMEOUT_SEC=300 配合，单渠道最多等 240。
+ def generate_ai_daily_brief(
+     report: dict[str, Any],
+     *,
+     config: Config | None = None,
+     track_comparison: Sequence[dict[str, Any]] | None = None,
+     use_llm: str = "auto",
+     llm_caller: Callable[..., str] | None = None,
+-    timeout_sec: float = 45.0,
++    timeout_sec: float = 240.0,
+ ) -> dict[str, Any]:
+     """Generate structured AI daily brief with grounded deterministic fallback."""
+     mode = (use_llm or "auto").strip().lower()

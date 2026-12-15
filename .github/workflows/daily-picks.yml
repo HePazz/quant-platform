@@ -95,7 +95,7 @@ jobs:
           ref: ${{ env.ALPHASIFT_SHA }}
           path: vendor/alphasift
 
-      - name: 给 AlphaSift 打补丁（同花顺资金流备用）
+      - name: 给 AlphaSift 打补丁（同花顺资金流备用 + ai_brief 超时上限）
         run: |
           # 补丁：东财个股资金流限流/断连时，改走同花顺全市场资金流排行表兜底。
           # 上游 fetch_stock_fund_flow_summary 只走东财 AkShare；一限流就全跳过。
@@ -103,6 +103,10 @@ jobs:
           cd vendor/alphasift
           git apply ../../patches/alphasift-ths-fund-flow-fallback.patch
           grep -q "quant-platform 补丁" alphasift/candidate_context.py
+          # 补丁 2：ai_brief 超时上限 45->240 秒（上游默认 45 把
+          # LLM_TIMEOUT_SEC=300 截掉，简报连日超时降级，2026-12-15 查实）。
+          git apply ../../patches/alphasift-ai-brief-timeout.patch
+          grep -q "ai_brief 超时上限" alphasift/daily_brief.py
 
       - name: 设置 Python 3.12
         uses: actions/setup-python@v5
@@ -187,13 +191,17 @@ jobs:
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
           # LLM_MAX_TOKENS 读上限，默认 8192；调到 32768（2026-12-11 排序在 16384 处仍截断、AI 轨停更，再翻倍）。
-          LLM_TIMEOUT_SEC: '300'
+          LLM_TIMEOUT_SEC: '420'
           # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
           # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
           # 上游 config.py 从环境变量 LLM_TIMEOUT_SEC 读超时，默认 60；放宽到 300 秒。
-          ALPHASIFT_AI_SCREEN_TIMEOUT_SEC: '420'
+          # 2026-12-15：momentum_quality 两趟 ranking 都在 300 秒超时
+          # （策略总耗时 311.9/376.3 秒，含候选上下文约 70 秒），放宽到 420 秒。
+          ALPHASIFT_AI_SCREEN_TIMEOUT_SEC: '540'
           # 2026-12-12：上游每策略 AI 预算默认 210 秒，12-11 十个策略
           # 全超预算被跳过、AI 轨停更；放宽到 420 秒。
+          # 2026-12-15：ranking 超时放宽到 420 后，单策略预算同步放宽到
+          # 540 秒（上下文约 70 秒 + ranking 420 秒 < 540 秒）。
           LLM_CANDIDATE_CONTEXT_ENABLED: 'true'
           ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
         run: |
