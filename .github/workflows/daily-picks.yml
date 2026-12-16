@@ -191,17 +191,22 @@ jobs:
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
           # LLM_MAX_TOKENS 读上限，默认 8192；调到 32768（2026-12-11 排序在 16384 处仍截断、AI 轨停更，再翻倍）。
-          LLM_TIMEOUT_SEC: '420'
+          LLM_TIMEOUT_SEC: '600'
           # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
           # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
           # 上游 config.py 从环境变量 LLM_TIMEOUT_SEC 读超时，默认 60；放宽到 300 秒。
           # 2026-12-15：momentum_quality 两趟 ranking 都在 300 秒超时
           # （策略总耗时 311.9/376.3 秒，含候选上下文约 70 秒），放宽到 420 秒。
-          ALPHASIFT_AI_SCREEN_TIMEOUT_SEC: '540'
+          # 2026-12-16：capital_heat/oversold_reversal 两趟 ranking 在 420 秒
+          # 超时降级（策略总耗时 433.1/430.5 秒；跑通的 blue_chip_income 也用了
+          # 423.1 秒），模型整体变慢，放宽到 600 秒。
+          ALPHASIFT_AI_SCREEN_TIMEOUT_SEC: '720'
           # 2026-12-12：上游每策略 AI 预算默认 210 秒，12-11 十个策略
           # 全超预算被跳过、AI 轨停更；放宽到 420 秒。
           # 2026-12-15：ranking 超时放宽到 420 后，单策略预算同步放宽到
           # 540 秒（上下文约 70 秒 + ranking 420 秒 < 540 秒）。
+          # 2026-12-16：ranking 超时放宽到 600 后，单策略预算同步放宽到
+          # 720 秒（上下文约 70 秒 + ranking 600 秒 < 720 秒）。
           LLM_CANDIDATE_CONTEXT_ENABLED: 'true'
           ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
         run: |
