@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "complete": true,
   "source": "sina",
-  "up_count": 1513,
-  "down_count": 3943,
-  "flat_count": 125,
-  "limit_up_count": 38,
-  "limit_down_count": 33,
-  "total_amount": 14101.63,
+  "up_count": 2725,
+  "down_count": 2613,
+  "flat_count": 243,
+  "limit_up_count": 50,
+  "limit_down_count": 19,
+  "total_amount": 13577.87,
   "stocks": 5581,
   "cross_check": {
     "sina": {
-      "up_count": 1513,
-      "down_count": 3943,
-      "flat_count": 125,
-      "limit_up_count": 38,
-      "limit_down_count": 33,
-      "total_amount": 14101.63,
+      "up_count": 2725,
+      "down_count": 2613,
+      "flat_count": 243,
+      "limit_up_count": 50,
+      "limit_down_count": 19,
+      "total_amount": 13577.87,
       "stocks": 5581,
       "stale": false
     },
@@ -24,6 +24,6 @@
     "decision": "only sina available"
   },
   "errors": {
-    "eastmoney": "HTTPError: HTTP Error 502: Bad Gateway"
+    "eastmoney": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   }
 }
