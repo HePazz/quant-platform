@@ -1,29 +1,29 @@
 {
   "backtest": {
     "trade_date": "2026-12-18",
-    "observations": 1361,
+    "observations": 1553,
     "cost_round_trip_pct": 0.96,
-    "cumulative_net_pct": 0.01,
+    "cumulative_net_pct": -0.14,
     "max_drawdown_pct": 1.62,
-    "sharpe": 0.06,
-    "mean_return_pct": 0.001,
+    "sharpe": -0.4,
+    "mean_return_pct": -0.008,
     "headline_horizon": "t5",
     "horizons": {
       "t5": {
-        "n": 870,
-        "mean_net_pct": 0.35,
-        "win_rate_pct": 51.0,
-        "t_stat": 1.75,
-        "ci95_lower_pct": -0.04,
-        "ci95_upper_pct": 0.75,
-        "n_needed": 1092,
+        "n": 970,
+        "mean_net_pct": 0.28,
+        "win_rate_pct": 49.7,
+        "t_stat": 1.5,
+        "ci95_lower_pct": -0.08,
+        "ci95_upper_pct": 0.64,
+        "n_needed": 1651,
         "n_needed_note": null,
         "significance_note": "注意：T+5 窗口重叠，样本不独立——同一批交易日入选的股票、相邻日期建仓的持仓窗口大量重叠，有效样本远少于样本数，t 值和置信区间会虚高。显著性结论要和时间隔离检验（建议 4）一起看，不能单看这一项。",
-        "cumulative_net_pct": 0.01,
+        "cumulative_net_pct": -0.14,
         "max_drawdown_pct": 1.62,
-        "sharpe": 0.06,
-        "mean_daily_pct": 0.001,
-        "trading_days": 17,
+        "sharpe": -0.4,
+        "mean_daily_pct": -0.008,
+        "trading_days": 18,
         "nav_curve": [
           [
             "2026-11-27",
@@ -91,25 +91,29 @@
           ],
           [
             "2026-12-17",
-            100.01
+            99.94
+          ],
+          [
+            "2026-12-18",
+            99.86
           ]
         ]
       },
       "t10": {
-        "n": 491,
-        "mean_net_pct": 0.81,
-        "win_rate_pct": 53.6,
-        "t_stat": 2.59,
-        "ci95_lower_pct": 0.2,
-        "ci95_upper_pct": 1.42,
-        "n_needed": 281,
+        "n": 583,
+        "mean_net_pct": 1.15,
+        "win_rate_pct": 55.6,
+        "t_stat": 4.02,
+        "ci95_lower_pct": 0.59,
+        "ci95_upper_pct": 1.71,
+        "n_needed": 139,
         "n_needed_note": null,
         "significance_note": "注意：T+5 窗口重叠，样本不独立——同一批交易日入选的股票、相邻日期建仓的持仓窗口大量重叠，有效样本远少于样本数，t 值和置信区间会虚高。显著性结论要和时间隔离检验（建议 4）一起看，不能单看这一项。",
-        "cumulative_net_pct": 0.11,
+        "cumulative_net_pct": 0.41,
         "max_drawdown_pct": 0.27,
-        "sharpe": 1.11,
-        "mean_daily_pct": 0.007,
-        "trading_days": 17,
+        "sharpe": 3.24,
+        "mean_daily_pct": 0.024,
+        "trading_days": 18,
         "nav_curve": [
           [
             "2026-11-27",
@@ -177,7 +181,11 @@
           ],
           [
             "2026-12-17",
-            100.11
+            100.41
+          ],
+          [
+            "2026-12-18",
+            100.41
           ]
         ]
       },
@@ -195,17 +203,17 @@
         "max_drawdown_pct": null,
         "sharpe": null,
         "mean_daily_pct": null,
-        "trading_days": 17,
+        "trading_days": 18,
         "nav_curve": []
       }
     },
     "realized": null,
     "significance_note": "注意：T+5 窗口重叠，样本不独立——同一批交易日入选的股票、相邻日期建仓的持仓窗口大量重叠，有效样本远少于样本数，t 值和置信区间会虚高。显著性结论要和时间隔离检验（建议 4）一起看，不能单看这一项。",
     "quantstats": {
-      "sortino": 0.07,
-      "calmar": 0.1,
-      "var_95_pct": 0.53,
-      "cvar_95_pct": 0.67,
+      "sortino": -0.52,
+      "calmar": -1.26,
+      "var_95_pct": 0.52,
+      "cvar_95_pct": 0.66,
       "cvar_95_hist_pct": 0.85,
       "max_drawdown_pct": 1.62,
       "drawdown_series": [
@@ -271,10 +279,14 @@
         ],
         [
           "2026-12-17",
-          0.28
+          0.35
+        ],
+        [
+          "2026-12-18",
+          0.43
         ]
       ],
-      "longest_drawdown_days": 11,
+      "longest_drawdown_days": 12,
       "periods_per_year": 250,
       "library": "quantstats 0.0.86",
       "note": "净值只在到期结算日变动，quantstats 指标继承这个局限（持有期内浮亏不可见）；月度收益按结算日归属月份。"
@@ -282,27 +294,27 @@
     "quantstats_note": "净值只在到期结算日变动，quantstats 指标继承这个局限（持有期内浮亏不可见）；月度收益按结算日归属月份。",
     "monthly_returns": {
       "2026-11": 0.0,
-      "2026-12": 0.01
+      "2026-12": -0.14
     },
-    "note": "三档分开统计（t5 870 只、t10 491 只），已扣往返成本 0.96%；净值按 t5 档 N 份等权子资金池滚动建仓，未到期子池按成本计、只算已结算收益（持有期内浮亏不可见）；AlphaSift 口径为 next_open 并扣除一字涨停。显著性见各档 t_stat / 95% 置信区间 / n_needed；风险指标见 quantstats（headline 档，年化 250 天）。"
+    "note": "三档分开统计（t5 970 只、t10 583 只），已扣往返成本 0.96%；净值按 t5 档 N 份等权子资金池滚动建仓，未到期子池按成本计、只算已结算收益（持有期内浮亏不可见）；AlphaSift 口径为 next_open 并扣除一字涨停。显著性见各档 t_stat / 95% 置信区间 / n_needed；风险指标见 quantstats（headline 档，年化 250 天）。"
   },
   "factors": {
     "trade_date": "2026-12-18",
-    "observations": 870,
-    "ic": 0.0764,
-    "icir": 1.0002,
+    "observations": 970,
+    "ic": 0.0756,
+    "icir": 1.1636,
     "verdict": "可用且可靠",
-    "note": "验证段 4 个交易日的 IC 汇总（训练段 2 天对照，训练段 IC None）；已做 5 日时间隔离，训练/验证不重叠，有效样本更少是预期的、尺子变准了，不是因子变差了。",
+    "note": "验证段 5 个交易日的 IC 汇总（训练段 3 天对照，训练段 IC 0.0677）；已做 5 日时间隔离，训练/验证不重叠，有效样本更少是预期的、尺子变准了，不是因子变差了。",
     "embargo_days": 5,
     "embargo_dropped_days": 5,
-    "train_days": 2,
-    "validation_days": 4,
-    "train_observations": 124,
-    "validation_observations": 287,
-    "train_ic": null,
-    "train_icir": null
+    "train_days": 3,
+    "validation_days": 5,
+    "train_observations": 218,
+    "validation_observations": 327,
+    "train_ic": 0.0677,
+    "train_icir": 1.4086
   },
-  "generated_at": "2026-12-18T19:17:45+08:00",
+  "generated_at": "2026-12-18T19:35:01+08:00",
   "market": {
     "review": "🎯 大盘复盘\n📊 2026-12-18 大盘复盘\n沪指受权重与防御板块托底收微涨，深成指与创业板指承压回调，市场呈现“指数分化、个股普跌”格局；明日优先观察创业板指企稳信号与成交额维系情况。\n一、盘面总览\n今日A股市场呈现明显的结构性分化行情，大盘整体归于偏弱震荡态势。受沪深大盘权重股及部分防御性板块支撑，上证指数微幅收涨；而深证成指与创业板指走势疲软，其中创业板指跌超1%。全市场个股跌多涨少（近3700只个股下跌），亏钱效应显现。两市成交额维持在1.35万亿元的活跃水平，情绪温度有所回落。\n- 盘面信号：45/100（震荡，需观察）\n- 信号依据：上涨家数占比 30%，亏钱效应较强；主要指数平均涨跌幅 -0.22%；涨跌停差 +38\n- 操作建议：信号分化，控制仓位并等待量价确认。\n指标 数值 观察\n上涨/下跌/平盘 1631 / 3725 / 226 上涨占比(不含平盘) 30.5%\n涨停/跌停 54 / 16 涨跌停差 +38\n两市成交额 13560 亿 中等活跃\n二、指数结构\n指数层面分化显著：\n- 护盘主力：上证50（+0.37%）、科创50（+0.28%）与上证指数（+0.10%）维持红盘，显现出大盘蓝筹与部分科创权重的托底韧性，沪指收于3619.74点。\n- 拖累主力：创业板指（-1.19%）与深证成指（-0.84%）明显走弱，创业板指回落至2338.39点，反映出成长赛道资金逢高兑现压力较大。\n- 关键位置：当前沪指在3600点整数关口具备一定支撑，但创业板指短期需寻找下沿支撑位以巩固情绪。\n指数 最新 涨跌幅 开盘 最高 最低 振幅 成交额(亿)\n上证指数 3619.74 🟢 +0.10% 3625.95 3641.24 3603.73 1.04% 6204\n深证成指 10722.55 🔴 -0.84% 10909.47 10917.91 10692.83 2.08% 7262\n创业板指 2338.39 🔴 -1.19% 2397.66 2397.76 2330.01 2.86% 3329\n科创50 1343.90 🟢 +0.28% 1355.61 1365.13 1336.54 2.13% 853\n上证50 2782.57 🟢 +0.37% 2773.21 2783.76 2767.33 0.59% 1014\n沪深300 3990.70 🔴 -0.05% 4008.44 4018.04 3974.10 1.10% 3657\n三、板块主线\n行业板块呈现“高低切换、防守优先”的轮动特征：\n- 领涨方向：餐饮业（+3.88%）、建筑安装业（+2.45%）、装卸搬运和运输代理业（+2.21%）表现亮眼，资金向具有稳定现金流的消费防御类板块及基建物流方向抱团。\n- 领跌方向：食品制造业（-3.14%）、房屋建筑业（-2.88%）及修理业（-3.17%）回调幅度较大，显示出消费细分与部分传统建筑板块内部分化剧烈。\n- 题材持续性：今日缺乏明确的概念题材暴动数据，市场博弈集中在行业板块的结构性调仓，缺乏具备强共振效应对全场有带动力度的绝对主线。\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 餐饮业 +3.88%\n2 建筑安装业 +2.45%\n3 装卸搬运和运输代理业 +2.21%\n4 公共设施管理业 +1.82%\n5 水上运输业 +1.25%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 机动车、电子产品和日用产品修理业 -3.17%\n2 食品制造业 -3.14%\n3 房屋建筑业 -2.88%\n4 文教、工美、体育和娱乐用品制造业 -2.84%\n5 汽车制造业 -2.71%\n四、资金与情绪\n- 成交量能：两市今日合计成交13560亿元，成交额保持在1.3万亿上方，流动性底座依然坚实，但资金交易意愿偏向避险与结构性调仓。\n- 情绪指标：上涨1631家 vs 下跌3725家，涨跌家数比约为1:2.3，市场宽度较差；涨停54家、跌停16家，高位分歧股依然面临一定杀跌风险，整体风险偏好受压制。\n五、消息催化\n今日盘面暂无重大突发宏观或行业新闻注入，大盘走势主要由内部资金结构性调仓及技术面博弈所驱动。\n六、明日交易计划\n- 策略判断：均衡防守。指数背离严重且个股普跌，不宜盲目追高。\n- 仓位区间：建议控制在 4-5 成左右。\n- 关注方向：沪指3600点关口稳固度、低估值高股息及防御性行业（如餐饮、物流）的持续性，以及创业板指止跌信号。\n- 回避方向：高位缺乏业绩支撑的题材股及加速下行阶段的成长股。\n- 触发失效条件：若创业板指放量拉升反弹且全场上涨家数恢复至3000家以上，可适度转为进攻；若沪指失守3600点且跌停家数显著扩大，则需降低仓位防守。\n七、风险提示\n1. 创业板指持续下寻支撑拖累整体市场偏好；\n2. 两市赚钱效应较差可能引致短期抛压进一步释放；\n3. 权重板块若停止护盘导致指数共振回调风险。\n建议仅供参考，不构成投资建议。",
     "data_missing": false
@@ -2160,561 +2172,581 @@
   "position": {
     "trade_date": "2026-12-18",
     "brake": {
-      "state": "ranging",
-      "label": "震荡",
-      "factor": 0.8,
-      "regime_date": "2026-12-17"
+      "state": "nervous",
+      "label": "紧张",
+      "factor": 0.5,
+      "regime_date": "2026-12-18"
     },
     "positions": {
-      "002738": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
+      "600256": {
+        "strategy": "quality_value",
+        "suggested_pct": 1.0,
+        "win_rate": 0.8,
+        "payoff_ratio": 2.07,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "002008": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "300223": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600699": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "300450": {
-        "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "600933": {
         "strategy": "balanced_alpha",
-        "suggested_pct": 1.6,
-        "win_rate": 0.547,
-        "payoff_ratio": 2.0,
+        "suggested_pct": 1.0,
+        "win_rate": 0.533,
+        "payoff_ratio": 2.11,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "300244": {
+        "strategy": "balanced_alpha",
+        "suggested_pct": 1.0,
+        "win_rate": 0.533,
+        "payoff_ratio": 2.11,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002245": {
+        "strategy": "balanced_alpha",
+        "suggested_pct": 1.0,
+        "win_rate": 0.533,
+        "payoff_ratio": 2.11,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002959": {
+        "strategy": "balanced_alpha",
+        "suggested_pct": 1.0,
+        "win_rate": 0.533,
+        "payoff_ratio": 2.11,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "300415": {
+        "strategy": "balanced_alpha",
+        "suggested_pct": 1.0,
+        "win_rate": 0.533,
+        "payoff_ratio": 2.11,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "000001": {
         "strategy": "blue_chip_income",
-        "suggested_pct": 1.28,
-        "win_rate": 0.474,
-        "payoff_ratio": 1.19,
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.60%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.28%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "601668": {
+        "strategy": "blue_chip_income",
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "000651": {
         "strategy": "blue_chip_income",
-        "suggested_pct": 1.28,
-        "win_rate": 0.474,
-        "payoff_ratio": 1.19,
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.60%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.28%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "000100": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600938": {
+      "000338": {
         "strategy": "blue_chip_income",
-        "suggested_pct": 1.28,
-        "win_rate": 0.474,
-        "payoff_ratio": 1.19,
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.60%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.28%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "601766": {
+      "600309": {
         "strategy": "blue_chip_income",
-        "suggested_pct": 1.28,
-        "win_rate": 0.474,
-        "payoff_ratio": 1.19,
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.60%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.28%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "600941": {
+      "601919": {
         "strategy": "blue_chip_income",
-        "suggested_pct": 1.28,
-        "win_rate": 0.474,
-        "payoff_ratio": 1.19,
+        "suggested_pct": 1.0,
+        "win_rate": 0.495,
+        "payoff_ratio": 1.25,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.60%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.28%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "688183": {
-        "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
-      },
-      "603997": {
-        "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
-      },
-      "000811": {
-        "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
-      },
-      "300602": {
-        "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
-      },
-      "002463": {
-        "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
-      },
-      "000810": {
+      "002139": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       },
-      "688332": {
+      "600776": {
         "strategy": "capital_heat",
-        "suggested_pct": 1.03,
-        "win_rate": 0.43,
-        "payoff_ratio": 1.41,
+        "suggested_pct": 0.59,
+        "win_rate": 0.427,
+        "payoff_ratio": 1.42,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 1.29%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.03%"
+        "note": "半凯利建议仓位 1.17%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 0.59%"
       },
-      "601128": {
-        "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+      "600903": {
+        "strategy": "capital_heat",
+        "suggested_pct": 0.59,
+        "win_rate": 0.427,
+        "payoff_ratio": 1.42,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 1.17%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 0.59%"
+      },
+      "300456": {
+        "strategy": "capital_heat",
+        "suggested_pct": 0.59,
+        "win_rate": 0.427,
+        "payoff_ratio": 1.42,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 1.17%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 0.59%"
+      },
+      "002149": {
+        "strategy": "capital_heat",
+        "suggested_pct": 0.59,
+        "win_rate": 0.427,
+        "payoff_ratio": 1.42,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 1.17%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 0.59%"
+      },
+      "002145": {
+        "strategy": "volume_breakout",
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
+      },
+      "600428": {
+        "strategy": "quality_value",
+        "suggested_pct": 1.0,
+        "win_rate": 0.8,
+        "payoff_ratio": 2.07,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "601997": {
+        "strategy": "dual_low",
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "601117": {
         "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "600741": {
         "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "601233": {
         "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "002466": {
         "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "601577": {
+        "strategy": "dual_low",
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "601607": {
         "strategy": "dual_low",
-        "suggested_pct": 1.6,
-        "win_rate": 0.684,
-        "payoff_ratio": 2.01,
+        "suggested_pct": 1.0,
+        "win_rate": 0.705,
+        "payoff_ratio": 1.91,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "002352": {
-        "strategy": "low_volatility_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.787,
-        "payoff_ratio": 1.89,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600415": {
-        "strategy": "quality_value",
-        "suggested_pct": 1.6,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.05,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "000792": {
-        "strategy": "low_volatility_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.787,
-        "payoff_ratio": 1.89,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "600930": {
         "strategy": "low_volatility_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.787,
-        "payoff_ratio": 1.89,
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "600901": {
+      "000792": {
         "strategy": "low_volatility_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.787,
-        "payoff_ratio": 1.89,
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "600009": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "300012": {
+        "strategy": "shrink_pullback",
+        "suggested_pct": 1.0,
+        "win_rate": 0.629,
+        "payoff_ratio": 1.69,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "603338": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002352": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002078": {
+        "strategy": "low_volatility_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.756,
+        "payoff_ratio": 2.13,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "688018": {
         "strategy": "momentum_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.512,
-        "payoff_ratio": 1.11,
+        "suggested_pct": 1.0,
+        "win_rate": 0.521,
+        "payoff_ratio": 1.1,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "688169": {
+      "601886": {
         "strategy": "momentum_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.512,
-        "payoff_ratio": 1.11,
+        "suggested_pct": 1.0,
+        "win_rate": 0.521,
+        "payoff_ratio": 1.1,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "002351": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.512,
-        "payoff_ratio": 1.11,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "300017": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.512,
-        "payoff_ratio": 1.11,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "603112": {
-        "strategy": "momentum_quality",
-        "suggested_pct": 1.6,
-        "win_rate": 0.512,
-        "payoff_ratio": 1.11,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "002602": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600499": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "601058": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "601689": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "000786": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "300390": {
-        "strategy": "oversold_reversal",
-        "suggested_pct": 1.6,
-        "win_rate": 0.579,
-        "payoff_ratio": 1.29,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600256": {
-        "strategy": "quality_value",
-        "suggested_pct": 1.6,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.05,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600060": {
-        "strategy": "quality_value",
-        "suggested_pct": 1.6,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.05,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "600398": {
-        "strategy": "quality_value",
-        "suggested_pct": 1.6,
-        "win_rate": 0.822,
-        "payoff_ratio": 2.05,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "000729": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
-      },
-      "000690": {
-        "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
-        "source": "track-record 实测",
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
       "600312": {
         "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
+        "suggested_pct": 1.0,
+        "win_rate": 0.629,
+        "payoff_ratio": 1.69,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "600583": {
+      "002351": {
+        "strategy": "momentum_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.521,
+        "payoff_ratio": 1.1,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "688169": {
+        "strategy": "momentum_quality",
+        "suggested_pct": 1.0,
+        "win_rate": 0.521,
+        "payoff_ratio": 1.1,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002048": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "688332": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002008": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "002815": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "688778": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "603799": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "300390": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "600487": {
+        "strategy": "oversold_reversal",
+        "suggested_pct": 1.0,
+        "win_rate": 0.562,
+        "payoff_ratio": 1.36,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "600060": {
+        "strategy": "quality_value",
+        "suggested_pct": 1.0,
+        "win_rate": 0.8,
+        "payoff_ratio": 2.07,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "688187": {
+        "strategy": "quality_value",
+        "suggested_pct": 1.0,
+        "win_rate": 0.8,
+        "payoff_ratio": 2.07,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "600901": {
+        "strategy": "quality_value",
+        "suggested_pct": 1.0,
+        "win_rate": 0.8,
+        "payoff_ratio": 2.07,
+        "source": "track-record 实测",
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
+      },
+      "601717": {
         "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
+        "suggested_pct": 1.0,
+        "win_rate": 0.629,
+        "payoff_ratio": 1.69,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "002727": {
+      "601888": {
         "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
+        "suggested_pct": 1.0,
+        "win_rate": 0.629,
+        "payoff_ratio": 1.69,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "300124": {
+      "603939": {
         "strategy": "shrink_pullback",
-        "suggested_pct": 1.6,
-        "win_rate": 0.642,
-        "payoff_ratio": 1.63,
+        "suggested_pct": 1.0,
+        "win_rate": 0.629,
+        "payoff_ratio": 1.69,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场紧张，刹车×0.5，降至 1.00%"
       },
-      "600335": {
+      "601330": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       },
-      "300415": {
+      "600785": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       },
-      "600860": {
+      "603712": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       },
-      "000710": {
+      "000777": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       },
-      "603276": {
+      "000886": {
         "strategy": "volume_breakout",
-        "suggested_pct": 1.6,
-        "win_rate": 0.463,
-        "payoff_ratio": 1.45,
+        "suggested_pct": 0.0,
+        "win_rate": 0.412,
+        "payoff_ratio": 1.26,
         "source": "track-record 实测",
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
-        "note": "半凯利建议仓位 2.00%（已按单只<5.0%、单笔≤2.0%封顶）；市场震荡，刹车×0.8，降至 1.60%"
+        "note": "半凯利为 0：期望为负，建议不下注；市场紧张，刹车×0.5"
       }
     }
   },
@@ -2755,35 +2787,7 @@
   "risk": {
     "trade_date": "2026-12-18",
     "per_stock": {
-      "002738": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002008": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300223": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600699": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300450": {
+      "600256": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2797,7 +2801,42 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
+      "300244": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002245": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002959": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300415": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
       "000001": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601668": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2811,84 +2850,77 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000100": {
+      "000338": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600938": {
+      "600309": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "601766": {
+      "601919": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600941": {
+      "002139": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "688183": {
+      "600776": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603997": {
+      "600903": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000811": {
+      "300456": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300602": {
+      "002149": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002463": {
+      "002145": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000810": {
+      "600428": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "688332": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "601128": {
+      "601997": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2923,28 +2955,14 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
+      "601577": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
       "601607": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002352": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600415": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000792": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2958,7 +2976,42 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600901": {
+      "000792": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600009": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300012": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "603338": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002352": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "002078": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -2972,105 +3025,7 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "688169": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002351": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300017": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "603112": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "002602": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600499": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "601058": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "601689": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000786": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "300390": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600256": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600060": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "600398": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000729": {
-        "stop_loss_pct": 8.0,
-        "trailing_take_profit_pct": 5.0,
-        "reference_price": null,
-        "stop_loss_price": null,
-        "take_profit_trigger_price": null
-      },
-      "000690": {
+      "601886": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -3084,56 +3039,147 @@
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600583": {
+      "002351": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "002727": {
+      "688169": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300124": {
+      "002048": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600335": {
+      "688332": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "300415": {
+      "002008": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "600860": {
+      "002815": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "000710": {
+      "688778": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
         "stop_loss_price": null,
         "take_profit_trigger_price": null
       },
-      "603276": {
+      "603799": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "300390": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600487": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600060": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "688187": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600901": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601717": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601888": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "603939": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "601330": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "600785": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "603712": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "000777": {
+        "stop_loss_pct": 8.0,
+        "trailing_take_profit_pct": 5.0,
+        "reference_price": null,
+        "stop_loss_price": null,
+        "take_profit_trigger_price": null
+      },
+      "000886": {
         "stop_loss_pct": 8.0,
         "trailing_take_profit_pct": 5.0,
         "reference_price": null,
@@ -3164,7 +3210,7 @@
   "schema_version": 1,
   "track_record": {
     "trade_date": "2026-12-18",
-    "days": 19,
+    "days": 20,
     "history": [
       {
         "date": "2026-11-27",
@@ -26697,246 +26743,2303 @@
             "reason": null
           }
         }
+      },
+      {
+        "date": "2026-12-18",
+        "track_comparison": [
+          {
+            "market": "cn",
+            "strategy": "balanced_alpha",
+            "rules_runs": 17,
+            "ai_runs": 13,
+            "common_days": 13,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 3,
+            "ai_missing_rate_pct": 18.8,
+            "avg_pick_overlap_pct": 44.1,
+            "windows": {
+              "5": {
+                "paired_days": 9,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 45,
+                "ai_matched": 45,
+                "rules_excess_pct": 1.6671,
+                "ai_excess_pct": 2.1769,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 9 < 10 天",
+                "ai_win_days": 5,
+                "ai_win_day_rate": 0.556,
+                "ai_unique_count": 23,
+                "ai_unique_excess_pct": 1.4654,
+                "rules_dropped_count": 23,
+                "rules_dropped_excess_pct": 0.4679,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-09",
+                      "code": "689009",
+                      "name": "九号公司",
+                      "return_pct": 11.83,
+                      "excess_return_pct": 12.17
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "688169",
+                      "name": "石头科技",
+                      "return_pct": 9.11,
+                      "excess_return_pct": 10.65
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "002011",
+                      "name": "盾安环境",
+                      "return_pct": 5.64,
+                      "excess_return_pct": 7.18
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "688308",
+                      "name": "欧科亿",
+                      "return_pct": -9.28,
+                      "excess_return_pct": -7.59
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "688388",
+                      "name": "嘉元科技",
+                      "return_pct": -6.25,
+                      "excess_return_pct": -4.61
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "002008",
+                      "name": "大族激光",
+                      "return_pct": -6.12,
+                      "excess_return_pct": -4.43
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300910",
+                      "name": "瑞丰新材",
+                      "return_pct": -5.63,
+                      "excess_return_pct": -4.09
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "002738",
+                      "name": "中矿资源",
+                      "return_pct": -5.32,
+                      "excess_return_pct": -3.32
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-09",
+                      "code": "600256",
+                      "name": "广汇能源",
+                      "return_pct": 8.29,
+                      "excess_return_pct": 8.63
+                    },
+                    {
+                      "date": "2026-12-08",
+                      "code": "603883",
+                      "name": "老百姓",
+                      "return_pct": 6.77,
+                      "excess_return_pct": 6.96
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 3.8318,
+                "ai_excess_pct": 4.2808,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 4,
+                "ai_win_day_rate": 0.667,
+                "ai_unique_count": 15,
+                "ai_unique_excess_pct": 3.4807,
+                "rules_dropped_count": 15,
+                "rules_dropped_excess_pct": 2.5827,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "688169",
+                      "name": "石头科技",
+                      "return_pct": 20.32,
+                      "excess_return_pct": 21.88
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "601058",
+                      "name": "赛轮轮胎",
+                      "return_pct": 8.16,
+                      "excess_return_pct": 10.06
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "002011",
+                      "name": "盾安环境",
+                      "return_pct": 8.13,
+                      "excess_return_pct": 9.68
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "688308",
+                      "name": "欧科亿",
+                      "return_pct": -9.46,
+                      "excess_return_pct": -7.17
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "002226",
+                      "name": "江南化工",
+                      "return_pct": -9.0,
+                      "excess_return_pct": -6.81
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "002008",
+                      "name": "大族激光",
+                      "return_pct": -9.34,
+                      "excess_return_pct": -7.06
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "000960",
+                      "name": "锡业股份",
+                      "return_pct": -4.31,
+                      "excess_return_pct": -2.03
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "002812",
+                      "name": "恩捷股份",
+                      "return_pct": -3.04,
+                      "excess_return_pct": -0.84
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 13.32,
+                      "excess_return_pct": 15.21
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "603160",
+                      "name": "汇顶科技",
+                      "return_pct": 8.37,
+                      "excess_return_pct": 8.47
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "blue_chip_income",
+            "rules_runs": 17,
+            "ai_runs": 14,
+            "common_days": 14,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 2,
+            "ai_missing_rate_pct": 12.5,
+            "avg_pick_overlap_pct": 73.9,
+            "windows": {
+              "5": {
+                "paired_days": 9,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 45,
+                "ai_matched": 45,
+                "rules_excess_pct": 1.0924,
+                "ai_excess_pct": 1.2038,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 9 < 10 天",
+                "ai_win_days": 4,
+                "ai_win_day_rate": 0.444,
+                "ai_unique_count": 7,
+                "ai_unique_excess_pct": 0.37,
+                "rules_dropped_count": 7,
+                "rules_dropped_excess_pct": -0.3462,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600941",
+                      "name": "中国移动",
+                      "return_pct": 2.21,
+                      "excess_return_pct": 3.76
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "601318",
+                      "name": "中国平安",
+                      "return_pct": 0.46,
+                      "excess_return_pct": 1.59
+                    },
+                    {
+                      "date": "2026-12-07",
+                      "code": "600036",
+                      "name": "招商银行",
+                      "return_pct": 0.97,
+                      "excess_return_pct": 0.87
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-09",
+                      "code": "600938",
+                      "name": "中国海油",
+                      "return_pct": -2.65,
+                      "excess_return_pct": -2.3
+                    },
+                    {
+                      "date": "2026-12-09",
+                      "code": "600941",
+                      "name": "中国移动",
+                      "return_pct": -1.75,
+                      "excess_return_pct": -1.4
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-09",
+                      "code": "600150",
+                      "name": "中国船舶",
+                      "return_pct": -2.93,
+                      "excess_return_pct": -2.59
+                    },
+                    {
+                      "date": "2026-12-07",
+                      "code": "000001",
+                      "name": "平安银行",
+                      "return_pct": -1.64,
+                      "excess_return_pct": -1.74
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "601166",
+                      "name": "兴业银行",
+                      "return_pct": -2.5,
+                      "excess_return_pct": -1.36
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600150",
+                      "name": "中国船舶",
+                      "return_pct": 4.77,
+                      "excess_return_pct": 6.31
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 1.6057,
+                "ai_excess_pct": 1.646,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 1,
+                "ai_win_day_rate": 0.167,
+                "ai_unique_count": 2,
+                "ai_unique_excess_pct": 1.8494,
+                "rules_dropped_count": 2,
+                "rules_dropped_excess_pct": 1.2455,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600941",
+                      "name": "中国移动",
+                      "return_pct": 0.43,
+                      "excess_return_pct": 1.98
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "601318",
+                      "name": "中国平安",
+                      "return_pct": 0.18,
+                      "excess_return_pct": 1.72
+                    }
+                  ],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-11-27",
+                      "code": "601166",
+                      "name": "兴业银行",
+                      "return_pct": -2.8,
+                      "excess_return_pct": -1.27
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600150",
+                      "name": "中国船舶",
+                      "return_pct": 2.2,
+                      "excess_return_pct": 3.76
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "capital_heat",
+            "rules_runs": 17,
+            "ai_runs": 14,
+            "common_days": 14,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 2,
+            "ai_missing_rate_pct": 12.5,
+            "avg_pick_overlap_pct": 56.5,
+            "windows": {
+              "5": {
+                "paired_days": 10,
+                "min_paired_days": 10,
+                "sample_sufficient": true,
+                "rules_matched": 50,
+                "ai_matched": 50,
+                "rules_excess_pct": 0.1226,
+                "ai_excess_pct": -0.3961,
+                "ai_minus_rules_pct": -0.5186,
+                "delta_hidden_reason": null,
+                "ai_win_days": 2,
+                "ai_win_day_rate": 0.2,
+                "ai_unique_count": 14,
+                "ai_unique_excess_pct": 0.8706,
+                "rules_dropped_count": 14,
+                "rules_dropped_excess_pct": 2.7229,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "000062",
+                      "name": "深圳华强",
+                      "return_pct": 29.78,
+                      "excess_return_pct": 31.42
+                    },
+                    {
+                      "date": "2026-12-09",
+                      "code": "603112",
+                      "name": "华翔股份",
+                      "return_pct": 18.04,
+                      "excess_return_pct": 18.39
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300454",
+                      "name": "深信服",
+                      "return_pct": 0.21,
+                      "excess_return_pct": 1.75
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "300821",
+                      "name": "东岳硅材",
+                      "return_pct": -11.23,
+                      "excess_return_pct": -9.69
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "002241",
+                      "name": "歌尔股份",
+                      "return_pct": -8.55,
+                      "excess_return_pct": -6.55
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "603256",
+                      "name": "宏和科技",
+                      "return_pct": -12.72,
+                      "excess_return_pct": -11.18
+                    },
+                    {
+                      "date": "2026-12-11",
+                      "code": "300144",
+                      "name": "宋城演艺",
+                      "return_pct": -4.29,
+                      "excess_return_pct": -4.23
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "688146",
+                      "name": "中船特气",
+                      "return_pct": -4.68,
+                      "excess_return_pct": -2.69
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-27",
+                      "code": "002226",
+                      "name": "江南化工",
+                      "return_pct": 28.84,
+                      "excess_return_pct": 29.98
+                    },
+                    {
+                      "date": "2026-12-10",
+                      "code": "300567",
+                      "name": "精测电子",
+                      "return_pct": 8.82,
+                      "excess_return_pct": 8.41
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": -1.9693,
+                "ai_excess_pct": -1.489,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 3,
+                "ai_win_day_rate": 0.5,
+                "ai_unique_count": 8,
+                "ai_unique_excess_pct": -0.301,
+                "rules_dropped_count": 8,
+                "rules_dropped_excess_pct": -2.1021,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "300454",
+                      "name": "深信服",
+                      "return_pct": 4.86,
+                      "excess_return_pct": 6.42
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "000062",
+                      "name": "深圳华强",
+                      "return_pct": 3.1,
+                      "excess_return_pct": 5.29
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "600160",
+                      "name": "巨化股份",
+                      "return_pct": 1.82,
+                      "excess_return_pct": 4.11
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "300821",
+                      "name": "东岳硅材",
+                      "return_pct": -10.05,
+                      "excess_return_pct": -8.49
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "002241",
+                      "name": "歌尔股份",
+                      "return_pct": -9.27,
+                      "excess_return_pct": -7.38
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "603256",
+                      "name": "宏和科技",
+                      "return_pct": -14.66,
+                      "excess_return_pct": -13.1
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "688146",
+                      "name": "中船特气",
+                      "return_pct": -8.43,
+                      "excess_return_pct": -6.54
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "002008",
+                      "name": "大族激光",
+                      "return_pct": -6.83,
+                      "excess_return_pct": -4.63
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-27",
+                      "code": "002226",
+                      "name": "江南化工",
+                      "return_pct": 4.84,
+                      "excess_return_pct": 6.37
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300017",
+                      "name": "网宿科技",
+                      "return_pct": 0.69,
+                      "excess_return_pct": 2.25
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "dual_low",
+            "rules_runs": 17,
+            "ai_runs": 14,
+            "common_days": 14,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 2,
+            "ai_missing_rate_pct": 12.5,
+            "avg_pick_overlap_pct": 53.1,
+            "windows": {
+              "5": {
+                "paired_days": 9,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 45,
+                "ai_matched": 45,
+                "rules_excess_pct": 2.1339,
+                "ai_excess_pct": 2.0635,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 9 < 10 天",
+                "ai_win_days": 5,
+                "ai_win_day_rate": 0.556,
+                "ai_unique_count": 13,
+                "ai_unique_excess_pct": 1.2143,
+                "rules_dropped_count": 13,
+                "rules_dropped_excess_pct": 1.4579,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "601577",
+                      "name": "长沙银行",
+                      "return_pct": 1.39,
+                      "excess_return_pct": 3.08
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "601577",
+                      "name": "长沙银行",
+                      "return_pct": 0.7,
+                      "excess_return_pct": 2.34
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "600595",
+                      "name": "中孚实业",
+                      "return_pct": 0.22,
+                      "excess_return_pct": 1.76
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-10",
+                      "code": "601128",
+                      "name": "常熟银行",
+                      "return_pct": -0.96,
+                      "excess_return_pct": -1.37
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-10",
+                      "code": "601997",
+                      "name": "贵阳银行",
+                      "return_pct": -0.34,
+                      "excess_return_pct": -0.75
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "600741",
+                      "name": "华域汽车",
+                      "return_pct": -2.17,
+                      "excess_return_pct": -0.53
+                    },
+                    {
+                      "date": "2026-12-09",
+                      "code": "601997",
+                      "name": "贵阳银行",
+                      "return_pct": -0.51,
+                      "excess_return_pct": -0.16
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "601233",
+                      "name": "桐昆股份",
+                      "return_pct": 3.08,
+                      "excess_return_pct": 4.62
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "601577",
+                      "name": "长沙银行",
+                      "return_pct": 2.33,
+                      "excess_return_pct": 3.47
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 5.7211,
+                "ai_excess_pct": 5.1669,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 1,
+                "ai_win_day_rate": 0.167,
+                "ai_unique_count": 9,
+                "ai_unique_excess_pct": 2.219,
+                "rules_dropped_count": 9,
+                "rules_dropped_excess_pct": 4.0665,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "601577",
+                      "name": "长沙银行",
+                      "return_pct": 2.5,
+                      "excess_return_pct": 4.7
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "601677",
+                      "name": "明泰铝业",
+                      "return_pct": 1.55,
+                      "excess_return_pct": 3.44
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "601577",
+                      "name": "长沙银行",
+                      "return_pct": 0.9,
+                      "excess_return_pct": 3.18
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "601128",
+                      "name": "常熟银行",
+                      "return_pct": -0.48,
+                      "excess_return_pct": -0.38
+                    }
+                  ],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "601233",
+                      "name": "桐昆股份",
+                      "return_pct": 6.73,
+                      "excess_return_pct": 8.29
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "600741",
+                      "name": "华域汽车",
+                      "return_pct": 5.36,
+                      "excess_return_pct": 7.55
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "low_volatility_quality",
+            "rules_runs": 17,
+            "ai_runs": 10,
+            "common_days": 10,
+            "first_ai_date": "2026-11-30",
+            "ai_missing_days": 5,
+            "ai_missing_rate_pct": 33.3,
+            "avg_pick_overlap_pct": 51.5,
+            "windows": {
+              "5": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 3.2746,
+                "ai_excess_pct": 2.9866,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 2,
+                "ai_win_day_rate": 0.333,
+                "ai_unique_count": 11,
+                "ai_unique_excess_pct": 2.1656,
+                "rules_dropped_count": 11,
+                "rules_dropped_excess_pct": 2.951,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "600930",
+                      "name": "华电新能",
+                      "return_pct": 5.21,
+                      "excess_return_pct": 5.34
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "601298",
+                      "name": "青岛港",
+                      "return_pct": 3.45,
+                      "excess_return_pct": 5.09
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "600233",
+                      "name": "圆通速递",
+                      "return_pct": 3.32,
+                      "excess_return_pct": 5.0
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "600483",
+                      "name": "福能股份",
+                      "return_pct": -4.44,
+                      "excess_return_pct": -2.8
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "601298",
+                      "name": "青岛港",
+                      "return_pct": -0.77,
+                      "excess_return_pct": -0.65
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-11",
+                      "code": "600600",
+                      "name": "青岛啤酒",
+                      "return_pct": -2.49,
+                      "excess_return_pct": -2.43
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "600089",
+                      "name": "特变电工",
+                      "return_pct": -2.75,
+                      "excess_return_pct": -0.75
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "600233",
+                      "name": "圆通速递",
+                      "return_pct": -0.21,
+                      "excess_return_pct": -0.08
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "600809",
+                      "name": "山西汾酒",
+                      "return_pct": 9.78,
+                      "excess_return_pct": 11.47
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 9.71,
+                      "excess_return_pct": 9.84
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 4,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 20,
+                "ai_matched": 20,
+                "rules_excess_pct": 5.8135,
+                "ai_excess_pct": 5.8002,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 4 < 10 天",
+                "ai_win_days": 3,
+                "ai_win_day_rate": 0.75,
+                "ai_unique_count": 7,
+                "ai_unique_excess_pct": 4.0531,
+                "rules_dropped_count": 7,
+                "rules_dropped_excess_pct": 4.0911,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "601298",
+                      "name": "青岛港",
+                      "return_pct": 5.71,
+                      "excess_return_pct": 7.91
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "601216",
+                      "name": "君正集团",
+                      "return_pct": 4.41,
+                      "excess_return_pct": 6.3
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "600323",
+                      "name": "瀚蓝环境",
+                      "return_pct": 3.85,
+                      "excess_return_pct": 6.14
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "600483",
+                      "name": "福能股份",
+                      "return_pct": -3.04,
+                      "excess_return_pct": -0.84
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "600233",
+                      "name": "圆通速递",
+                      "return_pct": -1.4,
+                      "excess_return_pct": -1.3
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "600233",
+                      "name": "圆通速递",
+                      "return_pct": 6.35,
+                      "excess_return_pct": 8.54
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 7.23,
+                      "excess_return_pct": 7.33
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "momentum_quality",
+            "rules_runs": 17,
+            "ai_runs": 10,
+            "common_days": 10,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 6,
+            "ai_missing_rate_pct": 37.5,
+            "avg_pick_overlap_pct": 68.6,
+            "windows": {
+              "5": {
+                "paired_days": 8,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 39,
+                "ai_matched": 39,
+                "rules_excess_pct": 1.2404,
+                "ai_excess_pct": 0.9258,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 8 < 10 天",
+                "ai_win_days": 2,
+                "ai_win_day_rate": 0.25,
+                "ai_unique_count": 9,
+                "ai_unique_excess_pct": -1.97,
+                "rules_dropped_count": 9,
+                "rules_dropped_excess_pct": -0.5719,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 7.1,
+                      "excess_return_pct": 8.78
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 4.56,
+                      "excess_return_pct": 6.55
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "600993",
+                      "name": "马应龙",
+                      "return_pct": 0.4,
+                      "excess_return_pct": 0.53
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "300307",
+                      "name": "慈星股份",
+                      "return_pct": -11.43,
+                      "excess_return_pct": -9.79
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300007",
+                      "name": "汉威科技",
+                      "return_pct": -7.46,
+                      "excess_return_pct": -5.91
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "301261",
+                      "name": "恒工精密",
+                      "return_pct": -10.72,
+                      "excess_return_pct": -9.03
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "301261",
+                      "name": "恒工精密",
+                      "return_pct": -10.49,
+                      "excess_return_pct": -8.95
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "600619",
+                      "name": "海立股份",
+                      "return_pct": -5.39,
+                      "excess_return_pct": -3.7
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "603233",
+                      "name": "大参林",
+                      "return_pct": 7.14,
+                      "excess_return_pct": 7.27
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "000700",
+                      "name": "模塑科技",
+                      "return_pct": 4.97,
+                      "excess_return_pct": 6.51
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 29,
+                "ai_matched": 29,
+                "rules_excess_pct": 1.6988,
+                "ai_excess_pct": 2.3739,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 2,
+                "ai_win_day_rate": 0.333,
+                "ai_unique_count": 7,
+                "ai_unique_excess_pct": 3.3609,
+                "rules_dropped_count": 7,
+                "rules_dropped_excess_pct": 0.4675,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 13.32,
+                      "excess_return_pct": 15.21
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 5.02,
+                      "excess_return_pct": 7.31
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300007",
+                      "name": "汉威科技",
+                      "return_pct": 0.82,
+                      "excess_return_pct": 2.37
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "301101",
+                      "name": "明月镜片",
+                      "return_pct": -2.76,
+                      "excess_return_pct": -1.21
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "300307",
+                      "name": "慈星股份",
+                      "return_pct": -3.09,
+                      "excess_return_pct": -0.89
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "600619",
+                      "name": "海立股份",
+                      "return_pct": -12.41,
+                      "excess_return_pct": -10.12
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "301261",
+                      "name": "恒工精密",
+                      "return_pct": -6.11,
+                      "excess_return_pct": -4.55
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "301261",
+                      "name": "恒工精密",
+                      "return_pct": -4.63,
+                      "excess_return_pct": -2.35
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "000700",
+                      "name": "模塑科技",
+                      "return_pct": 6.83,
+                      "excess_return_pct": 8.38
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "603233",
+                      "name": "大参林",
+                      "return_pct": 5.82,
+                      "excess_return_pct": 5.92
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "oversold_reversal",
+            "rules_runs": 17,
+            "ai_runs": 12,
+            "common_days": 12,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 4,
+            "ai_missing_rate_pct": 25.0,
+            "avg_pick_overlap_pct": 48.6,
+            "windows": {
+              "5": {
+                "paired_days": 9,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 45,
+                "ai_matched": 45,
+                "rules_excess_pct": 1.4258,
+                "ai_excess_pct": 0.9748,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 9 < 10 天",
+                "ai_win_days": 3,
+                "ai_win_day_rate": 0.333,
+                "ai_unique_count": 15,
+                "ai_unique_excess_pct": 0.9387,
+                "rules_dropped_count": 15,
+                "rules_dropped_excess_pct": 2.2916,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-10",
+                      "code": "002475",
+                      "name": "立讯精密",
+                      "return_pct": 9.37,
+                      "excess_return_pct": 8.96
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "002236",
+                      "name": "大华股份",
+                      "return_pct": 5.31,
+                      "excess_return_pct": 6.95
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "601233",
+                      "name": "桐昆股份",
+                      "return_pct": 6.56,
+                      "excess_return_pct": 6.68
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "600487",
+                      "name": "亨通光电",
+                      "return_pct": -9.14,
+                      "excess_return_pct": -7.45
+                    },
+                    {
+                      "date": "2026-12-10",
+                      "code": "600895",
+                      "name": "张江高科",
+                      "return_pct": -6.55,
+                      "excess_return_pct": -6.96
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-10",
+                      "code": "002226",
+                      "name": "江南化工",
+                      "return_pct": -5.27,
+                      "excess_return_pct": -5.68
+                    },
+                    {
+                      "date": "2026-12-10",
+                      "code": "600120",
+                      "name": "浙江东方",
+                      "return_pct": -2.81,
+                      "excess_return_pct": -3.22
+                    },
+                    {
+                      "date": "2026-12-11",
+                      "code": "300223",
+                      "name": "君正股份",
+                      "return_pct": -3.24,
+                      "excess_return_pct": -3.18
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-10",
+                      "code": "000700",
+                      "name": "模塑科技",
+                      "return_pct": 15.7,
+                      "excess_return_pct": 15.29
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "002602",
+                      "name": "世纪华通",
+                      "return_pct": 9.0,
+                      "excess_return_pct": 9.12
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 3.498,
+                "ai_excess_pct": 2.8328,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 3,
+                "ai_win_day_rate": 0.5,
+                "ai_unique_count": 11,
+                "ai_unique_excess_pct": 3.501,
+                "rules_dropped_count": 11,
+                "rules_dropped_excess_pct": 5.315,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "002432",
+                      "name": "九安医疗",
+                      "return_pct": 12.65,
+                      "excess_return_pct": 14.84
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "002048",
+                      "name": "宁波华翔",
+                      "return_pct": 8.45,
+                      "excess_return_pct": 10.73
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "601233",
+                      "name": "桐昆股份",
+                      "return_pct": 7.92,
+                      "excess_return_pct": 8.03
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "600487",
+                      "name": "亨通光电",
+                      "return_pct": -9.12,
+                      "excess_return_pct": -6.83
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "300014",
+                      "name": "亿纬锂能",
+                      "return_pct": -6.54,
+                      "excess_return_pct": -4.98
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "601939",
+                      "name": "建设银行",
+                      "return_pct": -3.79,
+                      "excess_return_pct": -1.5
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-12-03",
+                      "code": "603667",
+                      "name": "五洲新春",
+                      "return_pct": 21.55,
+                      "excess_return_pct": 23.83
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "600188",
+                      "name": "兖矿能源",
+                      "return_pct": 10.15,
+                      "excess_return_pct": 11.7
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "quality_value",
+            "rules_runs": 17,
+            "ai_runs": 12,
+            "common_days": 12,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 4,
+            "ai_missing_rate_pct": 25.0,
+            "avg_pick_overlap_pct": 66.9,
+            "windows": {
+              "5": {
+                "paired_days": 8,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 40,
+                "ai_matched": 40,
+                "rules_excess_pct": 4.4049,
+                "ai_excess_pct": 4.7475,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 8 < 10 天",
+                "ai_win_days": 4,
+                "ai_win_day_rate": 0.5,
+                "ai_unique_count": 12,
+                "ai_unique_excess_pct": 6.501,
+                "rules_dropped_count": 12,
+                "rules_dropped_excess_pct": 5.359,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "002011",
+                      "name": "盾安环境",
+                      "return_pct": 10.24,
+                      "excess_return_pct": 12.24
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 9.71,
+                      "excess_return_pct": 9.84
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "603345",
+                      "name": "安井食品",
+                      "return_pct": 7.33,
+                      "excess_return_pct": 9.33
+                    }
+                  ],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "603369",
+                      "name": "今世缘",
+                      "return_pct": -2.99,
+                      "excess_return_pct": -2.86
+                    },
+                    {
+                      "date": "2026-12-09",
+                      "code": "601216",
+                      "name": "君正集团",
+                      "return_pct": -1.6,
+                      "excess_return_pct": -1.25
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "688169",
+                      "name": "石头科技",
+                      "return_pct": 11.15,
+                      "excess_return_pct": 13.14
+                    },
+                    {
+                      "date": "2026-12-11",
+                      "code": "600256",
+                      "name": "广汇能源",
+                      "return_pct": 10.04,
+                      "excess_return_pct": 10.1
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 7.7287,
+                "ai_excess_pct": 7.3854,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 1,
+                "ai_win_day_rate": 0.167,
+                "ai_unique_count": 10,
+                "ai_unique_excess_pct": 6.6436,
+                "rules_dropped_count": 10,
+                "rules_dropped_excess_pct": 7.6736,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-01",
+                      "code": "600754",
+                      "name": "锦江酒店",
+                      "return_pct": 10.31,
+                      "excess_return_pct": 12.5
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "002011",
+                      "name": "盾安环境",
+                      "return_pct": 10.33,
+                      "excess_return_pct": 12.22
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "600398",
+                      "name": "海澜之家",
+                      "return_pct": 9.88,
+                      "excess_return_pct": 11.77
+                    }
+                  ],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "603369",
+                      "name": "今世缘",
+                      "return_pct": -6.35,
+                      "excess_return_pct": -6.25
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "688169",
+                      "name": "石头科技",
+                      "return_pct": 19.45,
+                      "excess_return_pct": 21.34
+                    },
+                    {
+                      "date": "2026-12-01",
+                      "code": "600398",
+                      "name": "海澜之家",
+                      "return_pct": 9.8,
+                      "excess_return_pct": 12.0
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "shrink_pullback",
+            "rules_runs": 17,
+            "ai_runs": 13,
+            "common_days": 13,
+            "first_ai_date": "2026-11-27",
+            "ai_missing_days": 3,
+            "ai_missing_rate_pct": 18.8,
+            "avg_pick_overlap_pct": 48.7,
+            "windows": {
+              "5": {
+                "paired_days": 9,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 45,
+                "ai_matched": 45,
+                "rules_excess_pct": 1.9966,
+                "ai_excess_pct": 2.4588,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 9 < 10 天",
+                "ai_win_days": 5,
+                "ai_win_day_rate": 0.556,
+                "ai_unique_count": 19,
+                "ai_unique_excess_pct": 2.8466,
+                "rules_dropped_count": 19,
+                "rules_dropped_excess_pct": 1.7519,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 6.51,
+                      "excess_return_pct": 8.05
+                    },
+                    {
+                      "date": "2026-12-03",
+                      "code": "300012",
+                      "name": "华测检测",
+                      "return_pct": 4.95,
+                      "excess_return_pct": 6.64
+                    },
+                    {
+                      "date": "2026-12-09",
+                      "code": "300124",
+                      "name": "汇川技术",
+                      "return_pct": 5.81,
+                      "excess_return_pct": 6.16
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-11-27",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": -1.65,
+                      "excess_return_pct": -0.51
+                    },
+                    {
+                      "date": "2026-12-10",
+                      "code": "300012",
+                      "name": "华测检测",
+                      "return_pct": 0.0,
+                      "excess_return_pct": -0.41
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-09",
+                      "code": "603369",
+                      "name": "今世缘",
+                      "return_pct": -5.03,
+                      "excess_return_pct": -4.68
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "000100",
+                      "name": "TCL科技",
+                      "return_pct": -5.0,
+                      "excess_return_pct": -3.86
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "603369",
+                      "name": "今世缘",
+                      "return_pct": -2.99,
+                      "excess_return_pct": -2.86
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "600887",
+                      "name": "伊利股份",
+                      "return_pct": 7.74,
+                      "excess_return_pct": 9.73
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "600600",
+                      "name": "青岛啤酒",
+                      "return_pct": 7.12,
+                      "excess_return_pct": 9.11
+                    }
+                  ]
+                }
+              },
+              "10": {
+                "paired_days": 6,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 30,
+                "ai_matched": 30,
+                "rules_excess_pct": 2.9663,
+                "ai_excess_pct": 3.9904,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 6 < 10 天",
+                "ai_win_days": 5,
+                "ai_win_day_rate": 0.833,
+                "ai_unique_count": 12,
+                "ai_unique_excess_pct": 5.2317,
+                "rules_dropped_count": 12,
+                "rules_dropped_excess_pct": 2.6716,
+                "ai_case_studies": {
+                  "best_ai_adds": [
+                    {
+                      "date": "2026-12-02",
+                      "code": "600312",
+                      "name": "平高电气",
+                      "return_pct": 8.82,
+                      "excess_return_pct": 10.38
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "002223",
+                      "name": "鱼跃医疗",
+                      "return_pct": 8.41,
+                      "excess_return_pct": 10.3
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "601717",
+                      "name": "中创智领",
+                      "return_pct": 7.9,
+                      "excess_return_pct": 9.79
+                    }
+                  ],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "002422",
+                      "name": "科伦药业",
+                      "return_pct": -1.85,
+                      "excess_return_pct": -1.75
+                    },
+                    {
+                      "date": "2026-12-04",
+                      "code": "002948",
+                      "name": "青岛银行",
+                      "return_pct": -1.34,
+                      "excess_return_pct": -1.23
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-04",
+                      "code": "603369",
+                      "name": "今世缘",
+                      "return_pct": -6.35,
+                      "excess_return_pct": -6.25
+                    },
+                    {
+                      "date": "2026-12-02",
+                      "code": "601939",
+                      "name": "建设银行",
+                      "return_pct": -4.45,
+                      "excess_return_pct": -2.9
+                    },
+                    {
+                      "date": "2026-11-27",
+                      "code": "000100",
+                      "name": "TCL科技",
+                      "return_pct": -1.6,
+                      "excess_return_pct": -0.07
+                    }
+                  ],
+                  "missed_by_ai": [
+                    {
+                      "date": "2026-11-30",
+                      "code": "600600",
+                      "name": "青岛啤酒",
+                      "return_pct": 8.27,
+                      "excess_return_pct": 10.16
+                    },
+                    {
+                      "date": "2026-11-30",
+                      "code": "600887",
+                      "name": "伊利股份",
+                      "return_pct": 7.03,
+                      "excess_return_pct": 8.92
+                    }
+                  ]
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          },
+          {
+            "market": "cn",
+            "strategy": "volume_breakout",
+            "rules_runs": 17,
+            "ai_runs": 12,
+            "common_days": 12,
+            "first_ai_date": "2026-11-30",
+            "ai_missing_days": 3,
+            "ai_missing_rate_pct": 20.0,
+            "avg_pick_overlap_pct": 89.7,
+            "windows": {
+              "5": {
+                "paired_days": 7,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 23,
+                "ai_matched": 23,
+                "rules_excess_pct": -0.4817,
+                "ai_excess_pct": -0.2782,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 7 < 10 天",
+                "ai_win_days": 1,
+                "ai_win_day_rate": 0.143,
+                "ai_unique_count": 1,
+                "ai_unique_excess_pct": -1.863,
+                "rules_dropped_count": 1,
+                "rules_dropped_excess_pct": -8.9834,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [
+                    {
+                      "date": "2026-12-11",
+                      "code": "600918",
+                      "name": "中泰证券",
+                      "return_pct": -1.92,
+                      "excess_return_pct": -1.86
+                    }
+                  ],
+                  "best_ai_avoids": [
+                    {
+                      "date": "2026-12-11",
+                      "code": "300146",
+                      "name": "汤臣倍健",
+                      "return_pct": -9.04,
+                      "excess_return_pct": -8.98
+                    }
+                  ],
+                  "missed_by_ai": []
+                }
+              },
+              "10": {
+                "paired_days": 3,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 7,
+                "ai_matched": 7,
+                "rules_excess_pct": -0.4211,
+                "ai_excess_pct": -0.4211,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 3 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": 0.0,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              },
+              "20": {
+                "paired_days": 0,
+                "min_paired_days": 10,
+                "sample_sufficient": false,
+                "rules_matched": 0,
+                "ai_matched": 0,
+                "rules_excess_pct": null,
+                "ai_excess_pct": null,
+                "ai_minus_rules_pct": null,
+                "delta_hidden_reason": "同日配对 0 < 10 天",
+                "ai_win_days": 0,
+                "ai_win_day_rate": null,
+                "ai_unique_count": 0,
+                "ai_unique_excess_pct": null,
+                "rules_dropped_count": 0,
+                "rules_dropped_excess_pct": null,
+                "ai_case_studies": {
+                  "best_ai_adds": [],
+                  "worst_ai_adds": [],
+                  "best_ai_avoids": [],
+                  "missed_by_ai": []
+                }
+              }
+            }
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "runs_count": 294,
+          "runs_sha256": "47a528935d9c9a8677ede3640ed62e83deeae27e14c41191289760e778b62165",
+          "files": {
+            "evaluation.json": "117ddb5f73dd12a7f4889492b882cb6a02e8ee7d31332b834970ab1c34eaaa85",
+            "patterns.json": "de5a182957e3cc9bcbaedc027650c363c287be860e1df5e4c83ebe2a8ad4cb73",
+            "report.json": "bb24da0a84b9984b612f58867f659dd25e3f23e7543466ab97e1edd29690a943",
+            "daily_report.html": "5813def01d91690ea8e6684bd0a15eb9e18e68b3f286f995b0ec6c48229fda1d",
+            "days/2026-11-26.json": "d9ee26dcb915d36761ed95444d1679612dfd65017d72025a4ed13ae1a41952a8",
+            "days/2026-11-27.json": "28990672789ddedc40e0b547bf137bb0cd43cc2c1215b023b40747844aa5e0bb",
+            "days/2026-11-30.json": "6ae813dc4f38e467cb1d4bf00cfc0a70446b81802127f6404a870be8665602a9",
+            "days/2026-12-01.json": "e84fd53ae0c23a59ce882f8039dd52dbf2b515c55d4fb35e1fe5050afe4b1c8b",
+            "days/2026-12-02.json": "070e8c5b456dab1d4949be722f25bc970132e8eaa3a276d4be7825a28f0e10db",
+            "days/2026-12-03.json": "301da6b4c79e3e56e9a73d5be8a6d2eae19cd1033418cfe49a6dcf693d81c7a3",
+            "days/2026-12-04.json": "29c8a8bda9bc7e70ec6331c4e30d1dfdf13c474be85e1f447df7db01152f1426",
+            "days/2026-12-07.json": "a7547c7bd47c89adb42747beb47c70bb8d46345ddce4ae94c9c5c765a0d8e893",
+            "days/2026-12-08.json": "29c4ec92f2a3997b03ddd7f8d341286a1f9d58309197adb728a598f3dbe2b922",
+            "days/2026-12-09.json": "f08c79da22ca91c3358b2f98ddda4d9cc88fd7bf6807e29e7595ff03a9afc839",
+            "days/2026-12-10.json": "530fa49e8c8f89f0959e5e2686242dad6b5da529bf027ebfc7e84e89c38648a8",
+            "days/2026-12-11.json": "a7ce99302bdbd438e9a12f5620ef644a1ac58ac5a880c04f5b201071e24cd76c",
+            "days/2026-12-14.json": "3a2c45b0f7a45ea063d0be8a60e8b7a941b7514df92562d127c3794823b6a05d",
+            "days/2026-12-15.json": "faeccae0ab21fc828e2fa6c64da111e84184ff4dad9f97b89a0834e52c9898b9",
+            "days/2026-12-16.json": "e9f5afb29fead00326fa1e12adf2efcaadf086d6a05109c41889ff0c729850d2",
+            "days/2026-12-17.json": "a7fc9f82885e378a22d27e16dea25e42d01f86a59e4712d3cb39010fec29fe9a",
+            "days/2026-12-18.json": "22d74f968d14c8e5593e67e0087a3b88c3acfe7fc1ceaa0e6feb719f40b59acc"
+          },
+          "manifest_path": "site/manifest.sha256"
+        },
+        "artifacts": {
+          "patterns": {
+            "exists": true,
+            "path": "site/patterns.json",
+            "trade_date": "2026-12-18",
+            "expected_trade_date": "2026-12-18",
+            "pack_is_stale": false,
+            "has_replay": false,
+            "reason": null
+          },
+          "report": {
+            "exists": true,
+            "path": "site/report.json",
+            "trade_date": "2026-12-18",
+            "expected_trade_date": "2026-12-18",
+            "pack_is_stale": false,
+            "reason": null
+          },
+          "daily_report_html": {
+            "exists": true,
+            "path": "site/daily_report.html",
+            "trade_date": "2026-12-18",
+            "expected_trade_date": "2026-12-18",
+            "pack_is_stale": false,
+            "reason": null
+          }
+        }
       }
     ],
     "strategy_stats": {
       "balanced_alpha": {
-        "observations": 95,
-        "win_rate": 0.547,
+        "observations": 105,
+        "win_rate": 0.533,
         "avg_win_pct": 6.51,
-        "avg_loss_pct": 3.25,
-        "payoff_ratio": 2.0,
+        "avg_loss_pct": 3.09,
+        "payoff_ratio": 2.11,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.618,
-            "avg_win_pct": 6.11,
-            "avg_loss_pct": 3.77,
-            "payoff_ratio": 1.62
+            "observations": 65,
+            "win_rate": 0.646,
+            "avg_win_pct": 6.59,
+            "avg_loss_pct": 3.48,
+            "payoff_ratio": 1.89
           },
           "t5": {
-            "observations": 95,
-            "win_rate": 0.547,
+            "observations": 105,
+            "win_rate": 0.533,
             "avg_win_pct": 6.51,
-            "avg_loss_pct": 3.25,
-            "payoff_ratio": 2.0
+            "avg_loss_pct": 3.09,
+            "payoff_ratio": 2.11
           }
         }
       },
       "blue_chip_income": {
-        "observations": 95,
-        "win_rate": 0.474,
-        "avg_win_pct": 1.88,
-        "avg_loss_pct": 1.58,
-        "payoff_ratio": 1.19,
+        "observations": 105,
+        "win_rate": 0.495,
+        "avg_win_pct": 1.95,
+        "avg_loss_pct": 1.55,
+        "payoff_ratio": 1.25,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.473,
+            "observations": 65,
+            "win_rate": 0.431,
             "avg_win_pct": 2.83,
-            "avg_loss_pct": 2.26,
-            "payoff_ratio": 1.25
+            "avg_loss_pct": 1.96,
+            "payoff_ratio": 1.44
           },
           "t5": {
-            "observations": 95,
-            "win_rate": 0.474,
-            "avg_win_pct": 1.88,
-            "avg_loss_pct": 1.58,
-            "payoff_ratio": 1.19
+            "observations": 105,
+            "win_rate": 0.495,
+            "avg_win_pct": 1.95,
+            "avg_loss_pct": 1.55,
+            "payoff_ratio": 1.25
           }
         }
       },
       "capital_heat": {
-        "observations": 100,
-        "win_rate": 0.43,
-        "avg_win_pct": 8.57,
-        "avg_loss_pct": 6.08,
-        "payoff_ratio": 1.41,
+        "observations": 110,
+        "win_rate": 0.427,
+        "avg_win_pct": 8.12,
+        "avg_loss_pct": 5.71,
+        "payoff_ratio": 1.42,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.291,
-            "avg_win_pct": 8.98,
-            "avg_loss_pct": 7.69,
-            "payoff_ratio": 1.17
+            "observations": 65,
+            "win_rate": 0.369,
+            "avg_win_pct": 9.41,
+            "avg_loss_pct": 7.53,
+            "payoff_ratio": 1.25
           },
           "t5": {
-            "observations": 100,
-            "win_rate": 0.43,
-            "avg_win_pct": 8.57,
-            "avg_loss_pct": 6.08,
-            "payoff_ratio": 1.41
+            "observations": 110,
+            "win_rate": 0.427,
+            "avg_win_pct": 8.12,
+            "avg_loss_pct": 5.71,
+            "payoff_ratio": 1.42
           }
         }
       },
       "dual_low": {
-        "observations": 95,
-        "win_rate": 0.684,
-        "avg_win_pct": 3.61,
-        "avg_loss_pct": 1.8,
-        "payoff_ratio": 2.01,
+        "observations": 105,
+        "win_rate": 0.705,
+        "avg_win_pct": 3.33,
+        "avg_loss_pct": 1.74,
+        "payoff_ratio": 1.91,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.836,
-            "avg_win_pct": 4.88,
-            "avg_loss_pct": 1.15,
-            "payoff_ratio": 4.25
+            "observations": 65,
+            "win_rate": 0.846,
+            "avg_win_pct": 4.73,
+            "avg_loss_pct": 1.08,
+            "payoff_ratio": 4.38
           },
           "t5": {
-            "observations": 95,
-            "win_rate": 0.684,
-            "avg_win_pct": 3.61,
-            "avg_loss_pct": 1.8,
-            "payoff_ratio": 2.01
+            "observations": 105,
+            "win_rate": 0.705,
+            "avg_win_pct": 3.33,
+            "avg_loss_pct": 1.74,
+            "payoff_ratio": 1.91
           }
         }
       },
       "low_volatility_quality": {
-        "observations": 80,
-        "win_rate": 0.787,
-        "avg_win_pct": 3.37,
-        "avg_loss_pct": 1.78,
-        "payoff_ratio": 1.89,
+        "observations": 90,
+        "win_rate": 0.756,
+        "avg_win_pct": 3.24,
+        "avg_loss_pct": 1.52,
+        "payoff_ratio": 2.13,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 45,
-            "win_rate": 0.756,
-            "avg_win_pct": 6.15,
-            "avg_loss_pct": 1.58,
-            "payoff_ratio": 3.88
+            "observations": 55,
+            "win_rate": 0.782,
+            "avg_win_pct": 5.57,
+            "avg_loss_pct": 1.57,
+            "payoff_ratio": 3.55
           },
           "t5": {
-            "observations": 80,
-            "win_rate": 0.787,
-            "avg_win_pct": 3.37,
-            "avg_loss_pct": 1.78,
-            "payoff_ratio": 1.89
+            "observations": 90,
+            "win_rate": 0.756,
+            "avg_win_pct": 3.24,
+            "avg_loss_pct": 1.52,
+            "payoff_ratio": 2.13
           }
         }
       },
       "momentum_quality": {
-        "observations": 84,
-        "win_rate": 0.512,
-        "avg_win_pct": 6.92,
-        "avg_loss_pct": 6.24,
-        "payoff_ratio": 1.11,
+        "observations": 94,
+        "win_rate": 0.521,
+        "avg_win_pct": 6.48,
+        "avg_loss_pct": 5.89,
+        "payoff_ratio": 1.1,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 49,
-            "win_rate": 0.49,
-            "avg_win_pct": 6.38,
-            "avg_loss_pct": 6.9,
-            "payoff_ratio": 0.92
+            "observations": 59,
+            "win_rate": 0.492,
+            "avg_win_pct": 7.87,
+            "avg_loss_pct": 6.4,
+            "payoff_ratio": 1.23
           },
           "t5": {
-            "observations": 84,
-            "win_rate": 0.512,
-            "avg_win_pct": 6.92,
-            "avg_loss_pct": 6.24,
-            "payoff_ratio": 1.11
+            "observations": 94,
+            "win_rate": 0.521,
+            "avg_win_pct": 6.48,
+            "avg_loss_pct": 5.89,
+            "payoff_ratio": 1.1
           }
         }
       },
       "oversold_reversal": {
-        "observations": 95,
-        "win_rate": 0.579,
-        "avg_win_pct": 4.09,
-        "avg_loss_pct": 3.18,
-        "payoff_ratio": 1.29,
+        "observations": 105,
+        "win_rate": 0.562,
+        "avg_win_pct": 4.16,
+        "avg_loss_pct": 3.06,
+        "payoff_ratio": 1.36,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.673,
-            "avg_win_pct": 4.95,
-            "avg_loss_pct": 4.29,
-            "payoff_ratio": 1.15
+            "observations": 65,
+            "win_rate": 0.692,
+            "avg_win_pct": 4.67,
+            "avg_loss_pct": 4.12,
+            "payoff_ratio": 1.13
           },
           "t5": {
-            "observations": 95,
-            "win_rate": 0.579,
-            "avg_win_pct": 4.09,
-            "avg_loss_pct": 3.18,
-            "payoff_ratio": 1.29
+            "observations": 105,
+            "win_rate": 0.562,
+            "avg_win_pct": 4.16,
+            "avg_loss_pct": 3.06,
+            "payoff_ratio": 1.36
           }
         }
       },
       "quality_value": {
-        "observations": 90,
-        "win_rate": 0.822,
-        "avg_win_pct": 4.26,
-        "avg_loss_pct": 2.08,
-        "payoff_ratio": 2.05,
+        "observations": 100,
+        "win_rate": 0.8,
+        "avg_win_pct": 4.29,
+        "avg_loss_pct": 2.07,
+        "payoff_ratio": 2.07,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.873,
-            "avg_win_pct": 6.86,
-            "avg_loss_pct": 1.47,
-            "payoff_ratio": 4.66
+            "observations": 65,
+            "win_rate": 0.877,
+            "avg_win_pct": 6.97,
+            "avg_loss_pct": 2.08,
+            "payoff_ratio": 3.34
           },
           "t5": {
-            "observations": 90,
-            "win_rate": 0.822,
-            "avg_win_pct": 4.26,
-            "avg_loss_pct": 2.08,
-            "payoff_ratio": 2.05
+            "observations": 100,
+            "win_rate": 0.8,
+            "avg_win_pct": 4.29,
+            "avg_loss_pct": 2.07,
+            "payoff_ratio": 2.07
           }
         }
       },
       "shrink_pullback": {
-        "observations": 95,
-        "win_rate": 0.642,
-        "avg_win_pct": 2.9,
-        "avg_loss_pct": 1.78,
-        "payoff_ratio": 1.63,
+        "observations": 105,
+        "win_rate": 0.629,
+        "avg_win_pct": 2.79,
+        "avg_loss_pct": 1.65,
+        "payoff_ratio": 1.69,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 55,
-            "win_rate": 0.636,
-            "avg_win_pct": 4.02,
-            "avg_loss_pct": 2.27,
-            "payoff_ratio": 1.77
+            "observations": 65,
+            "win_rate": 0.646,
+            "avg_win_pct": 4.08,
+            "avg_loss_pct": 2.39,
+            "payoff_ratio": 1.71
           },
           "t5": {
-            "observations": 95,
-            "win_rate": 0.642,
-            "avg_win_pct": 2.9,
-            "avg_loss_pct": 1.78,
-            "payoff_ratio": 1.63
+            "observations": 105,
+            "win_rate": 0.629,
+            "avg_win_pct": 2.79,
+            "avg_loss_pct": 1.65,
+            "payoff_ratio": 1.69
           }
         }
       },
       "volume_breakout": {
-        "observations": 41,
-        "win_rate": 0.463,
-        "avg_win_pct": 4.29,
-        "avg_loss_pct": 2.97,
-        "payoff_ratio": 1.45,
+        "observations": 51,
+        "win_rate": 0.412,
+        "avg_win_pct": 4.07,
+        "avg_loss_pct": 3.22,
+        "payoff_ratio": 1.26,
         "horizon": "t5",
         "horizons": {
           "t10": {
-            "observations": 12,
-            "win_rate": 0.333,
+            "observations": 14,
+            "win_rate": 0.286,
             "avg_win_pct": 3.7,
-            "avg_loss_pct": 4.33,
-            "payoff_ratio": 0.85
+            "avg_loss_pct": 3.58,
+            "payoff_ratio": 1.03
           },
           "t5": {
-            "observations": 41,
-            "win_rate": 0.463,
-            "avg_win_pct": 4.29,
-            "avg_loss_pct": 2.97,
-            "payoff_ratio": 1.45
+            "observations": 51,
+            "win_rate": 0.412,
+            "avg_win_pct": 4.07,
+            "avg_loss_pct": 3.22,
+            "payoff_ratio": 1.26
           }
         }
       }
@@ -27985,281 +30088,287 @@
     "trade_date": "2026-12-18",
     "horizon": "t5",
     "window_days": 20,
-    "observations": 870,
+    "observations": 970,
     "cost_round_trip_pct": 0.96,
     "windows": [],
     "bootstrap": {
       "n_resamples": 1000,
-      "p_win_rate_gt_50": 0.711,
+      "p_win_rate_gt_50": 0.39,
       "mean_ci_95": [
-        -0.04,
-        0.74
+        -0.08,
+        0.64
       ]
     },
-    "note": "T+5 已实现收益 870 条，但只有 11 个交易日，凑不满 20 个交易日的滚动窗口，暂无分段结果；自助法 1000 次重抽样：胜率高于 50% 的概率 0.711，均值 95% 置信区间 [-0.04, 0.74]。"
+    "note": "T+5 已实现收益 970 条，但只有 13 个交易日，凑不满 20 个交易日的滚动窗口，暂无分段结果；自助法 1000 次重抽样：胜率高于 50% 的概率 0.39，均值 95% 置信区间 [-0.08, 0.64]。"
   },
   "hrp": {
     "trade_date": "2026-12-18",
     "status": "试验中",
     "method": "HRP（分层风险平价，skfolio；Ledoit-Wolf 收缩协方差）",
     "weights": {
-      "000001": 0.0689,
-      "000100": 0.0263,
-      "000625": 0.0242,
-      "000651": 0.0493,
-      "000690": 0.0305,
-      "000710": 0.0034,
-      "000729": 0.0142,
-      "000786": 0.014,
-      "000792": 0.0247,
-      "000810": 0.0029,
-      "000811": 0.0013,
-      "002008": 0.0014,
-      "002242": 0.0048,
-      "002351": 0.0081,
-      "002352": 0.0305,
-      "002463": 0.001,
-      "002466": 0.0114,
-      "002602": 0.0077,
-      "002727": 0.0147,
-      "002738": 0.0127,
-      "300017": 0.0021,
-      "300124": 0.0096,
-      "300223": 0.0012,
-      "300390": 0.0055,
-      "300415": 0.004,
-      "300450": 0.0077,
-      "300602": 0.0012,
-      "600060": 0.0342,
-      "600176": 0.0019,
-      "600256": 0.0096,
-      "600312": 0.019,
-      "600335": 0.0157,
-      "600398": 0.0317,
-      "600415": 0.0154,
-      "600499": 0.0185,
-      "600583": 0.0167,
-      "600699": 0.0016,
-      "600741": 0.0228,
-      "600860": 0.0044,
-      "600901": 0.0449,
-      "600930": 0.0279,
-      "600933": 0.0027,
-      "600938": 0.0151,
-      "600941": 0.0391,
-      "601058": 0.0172,
-      "601117": 0.0513,
-      "601128": 0.0923,
-      "601233": 0.008,
-      "601607": 0.0393,
-      "601689": 0.002,
-      "601727": 0.0137,
-      "601766": 0.0543,
-      "603112": 0.0023,
-      "603276": 0.004,
-      "603997": 0.0023,
-      "688018": 0.0014,
-      "688169": 0.0049,
-      "688183": 0.0008,
-      "688332": 0.0017
+      "000001": 0.0478,
+      "000338": 0.0034,
+      "000625": 0.0306,
+      "000651": 0.0352,
+      "000777": 0.0066,
+      "000792": 0.0123,
+      "000886": 0.0091,
+      "002008": 0.0027,
+      "002048": 0.0017,
+      "002078": 0.024,
+      "002139": 0.0049,
+      "002145": 0.0075,
+      "002149": 0.0017,
+      "002242": 0.002,
+      "002245": 0.0029,
+      "002351": 0.0059,
+      "002352": 0.0328,
+      "002466": 0.0052,
+      "002815": 0.0016,
+      "002959": 0.0048,
+      "300012": 0.0179,
+      "300244": 0.0017,
+      "300390": 0.0024,
+      "300415": 0.0042,
+      "300456": 0.0016,
+      "600009": 0.0357,
+      "600060": 0.0183,
+      "600176": 0.0021,
+      "600256": 0.0128,
+      "600309": 0.0292,
+      "600312": 0.0103,
+      "600428": 0.0133,
+      "600487": 0.0015,
+      "600741": 0.0264,
+      "600776": 0.0024,
+      "600785": 0.0033,
+      "600901": 0.0467,
+      "600903": 0.0061,
+      "600930": 0.0329,
+      "600933": 0.0079,
+      "601117": 0.044,
+      "601233": 0.01,
+      "601330": 0.0319,
+      "601577": 0.0533,
+      "601607": 0.0411,
+      "601668": 0.0435,
+      "601717": 0.0235,
+      "601727": 0.017,
+      "601886": 0.0108,
+      "601888": 0.0239,
+      "601919": 0.034,
+      "601997": 0.0664,
+      "603338": 0.0206,
+      "603712": 0.0058,
+      "603799": 0.0045,
+      "603939": 0.0198,
+      "688018": 0.001,
+      "688169": 0.0091,
+      "688187": 0.0167,
+      "688332": 0.0012,
+      "688778": 0.0025
     },
     "codes": [
       "000001",
-      "000100",
+      "000338",
       "000625",
       "000651",
-      "000690",
-      "000710",
-      "000729",
-      "000786",
+      "000777",
       "000792",
-      "000810",
-      "000811",
+      "000886",
       "002008",
+      "002048",
+      "002078",
+      "002139",
+      "002145",
+      "002149",
       "002242",
+      "002245",
       "002351",
       "002352",
-      "002463",
       "002466",
-      "002602",
-      "002727",
-      "002738",
-      "300017",
-      "300124",
-      "300223",
+      "002815",
+      "002959",
+      "300012",
+      "300244",
       "300390",
       "300415",
-      "300450",
-      "300602",
+      "300456",
+      "600009",
       "600060",
       "600176",
       "600256",
+      "600309",
       "600312",
-      "600335",
-      "600398",
-      "600415",
-      "600499",
-      "600583",
-      "600699",
+      "600428",
+      "600487",
       "600741",
-      "600860",
+      "600776",
+      "600785",
       "600901",
+      "600903",
       "600930",
       "600933",
-      "600938",
-      "600941",
-      "601058",
       "601117",
-      "601128",
       "601233",
+      "601330",
+      "601577",
       "601607",
-      "601689",
+      "601668",
+      "601717",
       "601727",
-      "601766",
-      "603112",
-      "603276",
-      "603997",
+      "601886",
+      "601888",
+      "601919",
+      "601997",
+      "603338",
+      "603712",
+      "603799",
+      "603939",
       "688018",
       "688169",
-      "688183",
-      "688332"
+      "688187",
+      "688332",
+      "688778"
     ],
     "lookback_days": 60,
     "n_trading_days": 60,
-    "max_weight_pct": 9.23,
+    "max_weight_pct": 6.64,
     "capped": false,
     "dropped_codes": [
-      "东财失败改走新浪备用：000001, 000100, 000625, 000651, 000690, 000710, 000729, 000786, 000792, 000810, 000811, 002008, 002242, 002351, 002352, 002463, 002466, 002602, 002727, 002738, 300017, 300124, 300223, 300390, 300415, 300450, 300602, 600060, 600176, 600256, 600312, 600335, 600398, 600415, 600499, 600583, 600699, 600741, 600860, 600901, 600930, 600933, 600938, 600941, 601058, 601117, 601128, 601233, 601607, 601689, 601727, 601766, 603112, 603276, 603997, 688018, 688169, 688183, 688332"
+      "东财失败改走新浪备用：000001, 000338, 000625, 000651, 000777, 000792, 000886, 002008, 002048, 002078, 002139, 002145, 002149, 002242, 002245, 002351, 002352, 002466, 002815, 002959, 300012, 300244, 300390, 300415, 300456, 600009, 600060, 600176, 600256, 600309, 600312, 600428, 600487, 600741, 600776, 600785, 600901, 600903, 600930, 600933, 601117, 601233, 601330, 601577, 601607, 601668, 601717, 601727, 601886, 601888, 601919, 601997, 603338, 603712, 603799, 603939, 688018, 688169, 688187, 688332, 688778"
     ],
     "data_source": "东财 push2his 日线（前复权）；新浪日线备用（不复权，仅东财失败时）",
     "sina_codes": [
       "000001",
-      "000100",
+      "000338",
       "000625",
       "000651",
-      "000690",
-      "000710",
-      "000729",
-      "000786",
+      "000777",
       "000792",
-      "000810",
-      "000811",
+      "000886",
       "002008",
+      "002048",
+      "002078",
+      "002139",
+      "002145",
+      "002149",
       "002242",
+      "002245",
       "002351",
       "002352",
-      "002463",
       "002466",
-      "002602",
-      "002727",
-      "002738",
-      "300017",
-      "300124",
-      "300223",
+      "002815",
+      "002959",
+      "300012",
+      "300244",
       "300390",
       "300415",
-      "300450",
-      "300602",
+      "300456",
+      "600009",
       "600060",
       "600176",
       "600256",
+      "600309",
       "600312",
-      "600335",
-      "600398",
-      "600415",
-      "600499",
-      "600583",
-      "600699",
+      "600428",
+      "600487",
       "600741",
-      "600860",
+      "600776",
+      "600785",
       "600901",
+      "600903",
       "600930",
       "600933",
-      "600938",
-      "600941",
-      "601058",
       "601117",
-      "601128",
       "601233",
+      "601330",
+      "601577",
       "601607",
-      "601689",
+      "601668",
+      "601717",
       "601727",
-      "601766",
-      "603112",
-      "603276",
-      "603997",
+      "601886",
+      "601888",
+      "601919",
+      "601997",
+      "603338",
+      "603712",
+      "603799",
+      "603939",
       "688018",
       "688169",
-      "688183",
-      "688332"
+      "688187",
+      "688332",
+      "688778"
     ],
     "cache_reused": false,
-    "note": "试验中：HRP 权重是组合内占比（篮子里各占百分之几），不是账户仓位；半凯利（仓位页另一张卡）是逐只占账户比例、单只 <5%、单笔 ≤2% 封顶，两者口径不同，不能直接对比、不能相加。只用过去收益的协方差、不预测收益；权重只是建议，绝不自动交易。过去 60 个交易日（目标 60 天）日收益，Ledoit-Wolf 收缩协方差，单只权重封顶 25%（篮子内占比口径）。没有权重触及 25% 封顶。其中 000001,000100,000625,000651,000690,000710,000729,000786,000792,000810,000811,002008,002242,002351,002352,002463,002466,002602,002727,002738,300017,300124,300223,300390,300415,300450,300602,600060,600176,600256,600312,600335,600398,600415,600499,600583,600699,600741,600860,600901,600930,600933,600938,600941,601058,601117,601128,601233,601607,601689,601727,601766,603112,603276,603997,688018,688169,688183,688332 因东财失败改走新浪日线（不复权，仅备用）。剔除：东财失败改走新浪备用：000001, 000100, 000625, 000651, 000690, 000710, 000729, 000786, 000792, 000810, 000811, 002008, 002242, 002351, 002352, 002463, 002466, 002602, 002727, 002738, 300017, 300124, 300223, 300390, 300415, 300450, 300602, 600060, 600176, 600256, 600312, 600335, 600398, 600415, 600499, 600583, 600699, 600741, 600860, 600901, 600930, 600933, 600938, 600941, 601058, 601117, 601128, 601233, 601607, 601689, 601727, 601766, 603112, 603276, 603997, 688018, 688169, 688183, 688332"
+    "note": "试验中：HRP 权重是组合内占比（篮子里各占百分之几），不是账户仓位；半凯利（仓位页另一张卡）是逐只占账户比例、单只 <5%、单笔 ≤2% 封顶，两者口径不同，不能直接对比、不能相加。只用过去收益的协方差、不预测收益；权重只是建议，绝不自动交易。过去 60 个交易日（目标 60 天）日收益，Ledoit-Wolf 收缩协方差，单只权重封顶 25%（篮子内占比口径）。没有权重触及 25% 封顶。其中 000001,000338,000625,000651,000777,000792,000886,002008,002048,002078,002139,002145,002149,002242,002245,002351,002352,002466,002815,002959,300012,300244,300390,300415,300456,600009,600060,600176,600256,600309,600312,600428,600487,600741,600776,600785,600901,600903,600930,600933,601117,601233,601330,601577,601607,601668,601717,601727,601886,601888,601919,601997,603338,603712,603799,603939,688018,688169,688187,688332,688778 因东财失败改走新浪日线（不复权，仅备用）。剔除：东财失败改走新浪备用：000001, 000338, 000625, 000651, 000777, 000792, 000886, 002008, 002048, 002078, 002139, 002145, 002149, 002242, 002245, 002351, 002352, 002466, 002815, 002959, 300012, 300244, 300390, 300415, 300456, 600009, 600060, 600176, 600256, 600309, 600312, 600428, 600487, 600741, 600776, 600785, 600901, 600903, 600930, 600933, 601117, 601233, 601330, 601577, 601607, 601668, 601717, 601727, 601886, 601888, 601919, 601997, 603338, 603712, 603799, 603939, 688018, 688169, 688187, 688332, 688778"
   },
   "health": {
     "trade_date": "2026-12-18",
-    "generated_at": "2026-12-18T01:25:33+08:00",
-    "status": "今天有问题",
+    "generated_at": "2026-12-18T19:35:01+08:00",
+    "status": "正常",
     "checks": {
       "ai_track_stale": {
-        "status": "有问题",
-        "ai_last_date": "2026-12-17",
-        "detail": "AI 轨道最后更新 2026-12-17（今天 2026-12-18），已停更 1 天"
+        "status": "正常",
+        "ai_last_date": "2026-12-18",
+        "detail": "AI 轨道最新：2026-12-18"
       },
       "llm_degraded": {
         "status": "正常",
         "mode": "llm",
-        "ai_strategies": 9,
+        "ai_strategies": 10,
         "rules_strategies": 10,
         "stale_pack": false,
-        "detail": "AI 复核正常（mode=llm，AI 复核 9/19 个策略，模型 glm-5.3-flash）"
+        "detail": "AI 复核正常（mode=llm，AI 复核 10/20 个策略，模型 glm-5.3-flash）"
       },
       "reports_missing": {
         "status": "正常",
         "missing": [],
-        "reports_date": "2026-12-17",
-        "detail": "研报齐全：4 只自选股都有（研报日期 2026-12-17）"
+        "reports_date": "2026-12-18",
+        "detail": "研报齐全：4 只自选股都有（研报日期 2026-12-18）"
       },
       "auction_pool_stale": {
-        "status": "有问题",
-        "picks_trade_date": "2026-12-16",
+        "status": "正常",
+        "picks_trade_date": "2026-12-17",
         "expected_picks_date": "2026-12-17",
-        "detail": "竞价池过期：用的是 2026-12-16 的选股，昨天最新是 2026-12-17"
+        "detail": "竞价池最新：用的 2026-12-17 的选股，与昨天最新一致"
       },
       "regime_fresh": {
         "status": "正常",
-        "regime_date": "2026-12-17",
-        "detail": "市场状态最新：2026-12-17（震荡）"
+        "regime_date": "2026-12-18",
+        "detail": "市场状态最新：2026-12-18（紧张）"
       },
       "runs": {
         "auction": {
-          "status": "未找到",
-          "conclusion": null,
-          "detail": "今天没有找到这趟 run（定时可能没触发）；本地无当日产物"
+          "status": "成功",
+          "conclusion": "success",
+          "detail": "本地有当日产物"
         },
         "fill": {
-          "status": "未找到",
-          "conclusion": null,
-          "detail": "今天没有找到这趟 run（定时可能没触发）；本地无当日产物"
+          "status": "成功",
+          "conclusion": "success",
+          "detail": "本地有当日产物"
         },
         "intraday": {
-          "status": "未找到",
-          "conclusion": null,
-          "detail": "今天没有找到这趟 run（定时可能没触发）；本地无当日产物"
+          "status": "成功",
+          "conclusion": "success",
+          "detail": "本地有当日产物"
         },
         "analysis": {
           "status": "成功",
           "conclusion": "success",
-          "detail": "本地无当日产物"
+          "detail": "本地有当日产物"
         },
         "picks": {
           "status": "成功",
           "conclusion": "success",
-          "detail": "本地无当日产物"
+          "detail": "本地有当日产物"
         }
       }
     },
-    "note": "AI 轨道停更（最后 AI 日期 2026-12-17）；竞价池过期（用的 2026-12-16，昨天最新 2026-12-17）；09:21 竞价今天没跑；09:25 补量今天没跑；14:30 尾盘今天没跑。",
+    "note": "各项检查均正常。",
     "warnings": [],
     "yesterday_status": "正常"
   },
@@ -28289,6 +30398,6 @@
       "index_source": "sina",
       "seal_rate_pct": 71.43
     },
-    "generated_at": "2026-12-18T19:17:45+08:00"
+    "generated_at": "2026-12-18T19:23:24+08:00"
   }
 }
