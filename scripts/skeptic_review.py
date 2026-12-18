@@ -167,7 +167,11 @@ def parse_skeptic_json(text: str, candidate_codes: set[str]) -> dict:
     for item in data.get("items") or []:
         if not isinstance(item, dict):
             continue
-        code = str(item.get("code") or "").strip()
+        # 2026-12-18：智谱兜底把 code 写成「600256 广汇能源」（代码+名称），
+        # 纯代码校验把条目全过滤掉、挑刺整块失败。先提取 6 位数字代码再校验，
+        # 提取不到就保留原样（仍会被候选集过滤，不放行编造代码）。
+        m = re.search(r"\d{6}", str(item.get("code") or ""))
+        code = m.group(0) if m else str(item.get("code") or "").strip()
         attack = str(item.get("attack") or "").strip()
         invalidator = str(item.get("invalidator") or "").strip()
         if code in candidate_codes and (attack or invalidator):
