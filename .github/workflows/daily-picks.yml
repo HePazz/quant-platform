@@ -187,10 +187,13 @@ jobs:
           OPENAI_BASE_URL: 'https://open.bigmodel.cn/api/paas/v4'
           LITELLM_MODEL: 'gemini/gemini-3.6-flash'
           LITELLM_FALLBACK_MODELS: 'openai/glm-5.3-flash'
-          LLM_MAX_TOKENS: '32768'
+          LLM_MAX_TOKENS: '65536'
           # 2026-12-09：上游默认 8192 不够——12-08 选股 3 次排序输出 1.2 万多字
           # 被截掉丢弃（finish_reason=length）。上游 config.py 从环境变量
           # LLM_MAX_TOKENS 读上限，默认 8192；调到 32768（2026-12-11 排序在 16384 处仍截断、AI 轨停更，再翻倍）。
+          # 2026-12-17：momentum_quality 排序思考+回答用满 32768 仍截断丢弃
+          # （总耗时 496.4 秒、未超时），再翻倍到 65536；与 600 秒单请求超时
+          # 一起观察，输出变长可能更贴近超时线。
           LLM_TIMEOUT_SEC: '600'
           # 2026-12-10：上游默认单次请求超时 60 秒；排序回答约 1.2 万多字，
           # 生成要 80 秒以上，60 秒没回就判超时（缩量回踩连续两晚超时：94.1 秒、152.7 秒）。
