@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "state": "nervous",
   "label": "紧张",
-  "reason": "上证收于20日线下方，上涨家数占比19%",
+  "reason": "上证收于20日线下方，上涨家数占比13%",
   "brake_factor": 0.5,
   "raw_state": "nervous",
   "calm_streak": 0,
   "status": "ok",
   "metrics": {
-    "index_date": "2026-12-22",
-    "index_close": 3603.06,
-    "ma20": 3617.03,
+    "index_date": "2026-12-23",
+    "index_close": 3578.63,
+    "ma20": 3622.13,
     "above_ma20": false,
-    "chg_1d_pct": -0.59,
-    "chg_5d_pct": -0.68,
-    "vol_20d_pct": 1.14,
-    "breadth_date": "2026-12-22",
-    "advance_ratio_pct": 19.3,
-    "up_count": 1080,
-    "down_count": 4404,
+    "chg_1d_pct": -0.68,
+    "chg_5d_pct": -1.2,
+    "vol_20d_pct": 1.05,
+    "breadth_date": "2026-12-23",
+    "advance_ratio_pct": 12.8,
+    "up_count": 717,
+    "down_count": 4814,
     "limit_up_count": 36,
     "limit_down_count": 26,
     "index_source": "sina",
-    "seal_rate_pct": 50.79
+    "seal_rate_pct": 58.18
   },
-  "generated_at": "2026-12-23T02:00:36+08:00",
+  "generated_at": "2026-12-23T19:25:55+08:00",
   "history": [
     {
       "date": "2026-12-11",
@@ -77,6 +77,13 @@
     },
     {
       "date": "2026-12-22",
+      "state": "nervous",
+      "raw_state": "nervous",
+      "brake_factor": 0.5,
+      "calm_streak": 0
+    },
+    {
+      "date": "2026-12-23",
       "state": "nervous",
       "raw_state": "nervous",
       "brake_factor": 0.5,
