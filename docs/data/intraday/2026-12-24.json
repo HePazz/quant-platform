@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T14:26:04+08:00",
+  "market_open": true,
+  "report_date": "2026-12-23",
+  "stocks": [
+    {
+      "code": "002242",
+      "name": "九阳股份",
+      "price": 33.34,
+      "change_pct": -9.96,
+      "quote_time": "14:26",
+      "last_advice": "减仓/震荡",
+      "last_score": 27,
+      "last_summary": "涨停但趋势仍空头，严禁追高，持仓者逢高减仓。",
+      "reminder": "昨晚研报：减仓/震荡（27 分）；今日下跌-9.96%，现价 33.34 元。下跌中，减仓等反抽。今日下跌超 3%，注意波动。",
+      "flags": [
+        "今日下跌超 3%"
+      ],
+      "error": ""
+    },
+    {
+      "code": "000625",
+      "name": "长安汽车",
+      "price": 6.31,
+      "change_pct": -0.16,
+      "quote_time": "14:26",
+      "last_advice": "观望/震荡",
+      "last_score": 43,
+      "last_summary": "弱势空头排列，大盘退潮，观望为主，回踩企稳再考虑",
+      "reminder": "昨晚研报：观望/震荡（43 分）；今日下跌-0.16%，现价 6.31 元。",
+      "flags": [],
+      "error": ""
+    },
+    {
+      "code": "600176",
+      "name": "中国巨石",
+      "price": 26.1,
+      "change_pct": -0.76,
+      "quote_time": "14:25",
+      "last_advice": "减仓/看空",
+      "last_score": 27,
+      "last_summary": "空头排列破位下行，持仓者减仓防守，空仓者观望不抄底。",
+      "reminder": "昨晚研报：减仓/看空（27 分）；今日下跌-0.76%，现价 26.1 元。下跌中，减仓等反抽。",
+      "flags": [],
+      "error": ""
+    },
+    {
+      "code": "601727",
+      "name": "上海电气",
+      "price": 6.11,
+      "change_pct": -1.29,
+      "quote_time": "14:26",
+      "last_advice": "观望/震荡",
+      "last_score": 51,
+      "last_summary": "弱势整理未确认趋势，空仓观望、持仓轻持，等回踩MA20确认。",
+      "reminder": "昨晚研报：观望/震荡（51 分）；今日下跌-1.29%，现价 6.11 元。",
+      "flags": [],
+      "error": ""
+    }
+  ],
+  "summary": "今日 4 只自选股；1 只波动超 3%。"
+}
