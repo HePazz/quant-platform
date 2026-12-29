@@ -1,0 +1,631 @@
+{
+  "strategy": "volume_breakout",
+  "market": "cn",
+  "strategy_version": "1.2",
+  "strategy_category": "trend",
+  "snapshot_count": 5578,
+  "after_filter_count": 4,
+  "picks": [
+    {
+      "rank": 1,
+      "code": "603927",
+      "name": "中科软",
+      "final_score": 83.4678,
+      "screen_score": 80.4463538,
+      "llm_score": 88.0,
+      "ranking_reason": "自身主力净流入6565万叠加概念板块双日净流入，信号分89.2与突破幅度均居首",
+      "risk_summary": "PE62偏高且单日涨6%后短线乖离放大，需防概念退潮引发回落",
+      "price": 14.84,
+      "change_pct": 6.0,
+      "amount": 435588324.0,
+      "total_mv": 12332633600.0,
+      "turnover_rate": 3.58,
+      "volume_ratio": 2.63,
+      "pe_ratio": 62.03873165,
+      "pb_ratio": 3.99330842,
+      "industry": "计算机软件",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 9.0375,
+      "signal_score": 89.1631,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "neutral",
+      "breakout_20d_pct": 2.2743,
+      "range_20d_pct": 16.306,
+      "volume_ratio_20d": 2.5613,
+      "body_pct": 5.3229,
+      "pullback_to_ma20_pct": 6.9742,
+      "consolidation_days_20d": 18,
+      "volatility_20d_pct": 35.0271,
+      "max_drawdown_20d_pct": -2.6573,
+      "atr_20_pct": 3.1435,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 47.6875,
+        "liquidity": 100.0,
+        "momentum": 82.3464,
+        "reversal": 5.0,
+        "activity": 77.2341,
+        "stability": 64.6996,
+        "size": 100.0,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.85,
+      "llm_sector": "计算机软件",
+      "llm_theme": "数字货币+华为鲲鹏双概念资金共振",
+      "llm_tags": [
+        "趋势",
+        "流动性",
+        "sector:计算机软件",
+        "theme:数字货币+华为鲲鹏双概念资金共振",
+        "style_fit:横盘18日+量比2.63+站上MA20且RSI中性，最贴合突破策略"
+      ],
+      "llm_catalysts": [
+        "数字货币概念资金延续流入",
+        "华为鲲鹏产业催化"
+      ],
+      "llm_risks": [
+        "估值偏高",
+        "单日大涨后短线过热"
+      ],
+      "llm_thesis": "18日横盘后放量突破20日新高2.27%，流动性与市值容量全场最优",
+      "llm_style_fit": "横盘18日+量比2.63+站上MA20且RSI中性，最贴合突破策略",
+      "llm_watch_items": [
+        "数字货币概念量能持续性",
+        "主力资金净流入能否延续"
+      ],
+      "llm_invalidators": [
+        "跌破MA20或缩量滞涨",
+        "概念资金转为净流出"
+      ],
+      "risk_score": 20.0,
+      "risk_level": "low",
+      "risk_penalty": 2.4,
+      "risk_flags": [
+        "估值偏高",
+        "单日大涨后短线过热"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed；风险: 估值偏高、单日大涨后短线过热"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 2.4
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "估值偏高",
+            "单日大涨后短线过热"
+          ],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 2,
+      "code": "002649",
+      "name": "博彦科技",
+      "final_score": 71.4343,
+      "screen_score": 77.390565808,
+      "llm_score": 77.0,
+      "ranking_reason": "技术形态强但关联概念小红书/语音资金净流出，板块联动弱于前两名",
+      "risk_summary": "PE149全场最贵，新闻仅单源低置信且缺自身资金流佐证",
+      "price": 9.93,
+      "change_pct": 6.2,
+      "amount": 345059188.53,
+      "total_mv": 5872944903.0,
+      "turnover_rate": 6.02,
+      "volume_ratio": 2.72,
+      "pe_ratio": 149.02324569,
+      "pb_ratio": 1.41148589,
+      "industry": "计算机软件",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 8.0522,
+      "signal_score": 88.8183,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "neutral",
+      "breakout_20d_pct": 1.1202,
+      "range_20d_pct": 15.2174,
+      "volume_ratio_20d": 2.2145,
+      "body_pct": 5.9765,
+      "pullback_to_ma20_pct": 5.6945,
+      "consolidation_days_20d": 18,
+      "volatility_20d_pct": 39.7985,
+      "max_drawdown_20d_pct": -4.8319,
+      "atr_20_pct": 3.9376,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 63.5625,
+        "liquidity": 75.0,
+        "momentum": 82.2676,
+        "reversal": 5.0,
+        "activity": 86.2825,
+        "stability": 64.0582,
+        "size": 75.0,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.65,
+      "llm_sector": "计算机软件",
+      "llm_theme": "数字货币概念扩散+软件服务修复",
+      "llm_tags": [
+        "趋势",
+        "流动性",
+        "sector:计算机软件",
+        "theme:数字货币概念扩散+软件服务修复",
+        "style_fit:横盘18日量价齐动符合形态，但概念背离与估值拉低匹配度"
+      ],
+      "llm_catalysts": [
+        "数字货币行情向软件扩散",
+        "PB1.41低估值修复"
+      ],
+      "llm_risks": [
+        "PE149估值压力",
+        "关联概念资金净流出"
+      ],
+      "llm_thesis": "换手6.02%活跃度最高，18日横盘后放量长阳(实体5.98%)突破",
+      "llm_style_fit": "横盘18日量价齐动符合形态，但概念背离与估值拉低匹配度",
+      "llm_watch_items": [
+        "自身主力资金能否转净流入",
+        "业绩对PE149的消化进度"
+      ],
+      "llm_invalidators": [
+        "高位放量长上影滞涨",
+        "关联概念资金持续流出"
+      ],
+      "risk_score": 20.0,
+      "risk_level": "low",
+      "risk_penalty": 2.4,
+      "risk_flags": [
+        "PE149估值压力",
+        "关联概念资金净流出",
+        "portfolio_sector_concentration:科技电子"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 5.0,
+      "portfolio_flags": [
+        "portfolio_sector_concentration:科技电子",
+        "portfolio_sector_cap:科技电子"
+      ],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed；风险: PE149估值压力、关联概念资金净流出"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 1.6
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "PE149估值压力",
+            "关联概念资金净流出"
+          ],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 3,
+      "code": "300248",
+      "name": "新开普",
+      "final_score": 63.0917,
+      "screen_score": 69.152878296,
+      "llm_score": 81.0,
+      "ranking_reason": "概念共振有双源确认加自有资金流入，联动质量优于博彦的概念流出",
+      "risk_summary": "市值容量仅25分且PE100偏高，突破幅度0.84%尚浅不够扎实",
+      "price": 8.38,
+      "change_pct": 4.62,
+      "amount": 199470608.35,
+      "total_mv": 3991799533.0,
+      "turnover_rate": 5.95,
+      "volume_ratio": 2.61,
+      "pe_ratio": 100.68169542,
+      "pb_ratio": 1.87938019,
+      "industry": "计算机软件",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 0.9639,
+      "signal_score": 72.3373,
+      "ma_bullish": false,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "neutral",
+      "breakout_20d_pct": 0.8424,
+      "range_20d_pct": 13.1544,
+      "volume_ratio_20d": 3.0504,
+      "body_pct": 5.6747,
+      "pullback_to_ma20_pct": 6.5074,
+      "consolidation_days_20d": 20,
+      "volatility_20d_pct": 39.4072,
+      "max_drawdown_20d_pct": -6.2731,
+      "atr_20_pct": 3.8544,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 61.25,
+        "liquidity": 50.0,
+        "momentum": 73.3804,
+        "reversal": 5.0,
+        "activity": 85.6754,
+        "stability": 66.8205,
+        "size": 25.0,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.72,
+      "llm_sector": "计算机软件",
+      "llm_theme": "数字货币/鲲鹏联动+站上半年线走稳",
+      "llm_tags": [
+        "趋势",
+        "事件",
+        "sector:计算机软件",
+        "theme:数字货币/鲲鹏联动+站上半年线走稳",
+        "style_fit:横盘20日+MACD多头+RSI中性符合策略，但盘口容量偏小"
+      ],
+      "llm_catalysts": [
+        "数字货币概念热度延续",
+        "半年线企稳吸引趋势资金"
+      ],
+      "llm_risks": [
+        "小盘流动性偏弱",
+        "突破幅度较浅"
+      ],
+      "llm_thesis": "20日横盘期最长，量比20日3.05放量突破且自身净流入3154万",
+      "llm_style_fit": "横盘20日+MACD多头+RSI中性符合策略，但盘口容量偏小",
+      "llm_watch_items": [
+        "能否站稳突破位不放量回落",
+        "数字货币概念资金流向"
+      ],
+      "llm_invalidators": [
+        "缩量跌回20日箱体",
+        "概念退潮资金转流出"
+      ],
+      "risk_score": 20.0,
+      "risk_level": "low",
+      "risk_penalty": 2.4,
+      "risk_flags": [
+        "小盘流动性偏弱",
+        "突破幅度较浅",
+        "portfolio_sector_concentration:科技电子"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 10.0,
+      "portfolio_flags": [
+        "portfolio_sector_concentration:科技电子",
+        "portfolio_sector_cap:科技电子"
+      ],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed；风险: 小盘流动性偏弱、突破幅度较浅"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 1.6
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "小盘流动性偏弱",
+            "突破幅度较浅"
+          ],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 4,
+      "code": "300847",
+      "name": "中船汉光",
+      "final_score": 57.8364,
+      "screen_score": 59.89397019200001,
+      "llm_score": 66.0,
+      "ranking_reason": "信号分66最低且RSI超买、突破日实体仅1.34%放量滞涨迹象，居末位",
+      "risk_summary": "RSI超买叠加偏离MA20达8.2%最延伸，60日动量-5.67%属反弹非趋势",
+      "price": 13.63,
+      "change_pct": 3.81,
+      "amount": 151667899.6,
+      "total_mv": 4034616300.0,
+      "turnover_rate": 3.73,
+      "volume_ratio": 2.46,
+      "pe_ratio": 36.01117102,
+      "pb_ratio": 2.61378405,
+      "industry": "计算机硬件",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": -5.6747,
+      "signal_score": 66.0,
+      "ma_bullish": false,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "overbought",
+      "breakout_20d_pct": 0.7391,
+      "range_20d_pct": 16.9967,
+      "volume_ratio_20d": 3.6441,
+      "body_pct": 1.3383,
+      "pullback_to_ma20_pct": 8.2133,
+      "consolidation_days_20d": 20,
+      "volatility_20d_pct": 38.1124,
+      "max_drawdown_20d_pct": -4.613,
+      "atr_20_pct": 3.3712,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 67.875,
+        "liquidity": 25.0,
+        "momentum": 68.7006,
+        "reversal": 5.0,
+        "activity": 77.0028,
+        "stability": 68.49,
+        "size": 50.0,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": 0.6,
+      "llm_sector": "计算机硬件",
+      "llm_theme": "中船系军工电子+机构调研关注",
+      "llm_tags": [
+        "价值",
+        "防守",
+        "sector:计算机硬件",
+        "theme:中船系军工电子+机构调研关注",
+        "style_fit:估值与稳因子占优，但动量与K线健康度不符突破策略首选"
+      ],
+      "llm_catalysts": [
+        "机构调研后预期改善",
+        "中船系资产整合催化"
+      ],
+      "llm_risks": [
+        "RSI超买",
+        "放量滞涨K线偏弱"
+      ],
+      "llm_thesis": "PE36估值与稳定性最优，20日横盘后突破获中船系概念小幅流入",
+      "llm_style_fit": "估值与稳因子占优，但动量与K线健康度不符突破策略首选",
+      "llm_watch_items": [
+        "调研纪要是否释放订单信息",
+        "超买RSI能否时间换空间消化"
+      ],
+      "llm_invalidators": [
+        "冲高回落跌破MA20",
+        "中船系概念资金转流出"
+      ],
+      "risk_score": 32.5,
+      "risk_level": "low",
+      "risk_penalty": 3.9,
+      "risk_flags": [
+        "rsi_overbought",
+        "RSI超买",
+        "放量滞涨K线偏弱"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: 未发现额外加分项；风险: RSI超买、放量滞涨K线偏弱"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": -0.6
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [
+            "RSI超买",
+            "放量滞涨K线偏弱"
+          ],
+          "tags": []
+        }
+      },
+      "post_analysis_tags": [],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    }
+  ],
+  "run_id": "472f372a3539-ai",
+  "track": "ai",
+  "llm_ranked": true,
+  "llm_market_view": "全市场62%个股上涨偏暖，候选池4只同日放量突破且数字货币/鲲鹏概念多日净流入，适配突破策略但需防单日过热",
+  "llm_selection_logic": "①突破质量：突破20日高点幅度、K线实体与RSI健康度；②资金与概念联动：数字货币/鲲鹏连续净流入共振优先；③估值与情报排雷：PE/PB叠加新闻源置信度交叉验证",
+  "llm_portfolio_risk": "四只全为计算机软硬件且同日齐涨4-6%，概念与板块集中度高，若数字货币/鲲鹏退潮易同步回撤；DSA公告面缺失，业绩与公告风险未核验",
+  "llm_coverage": 1.0,
+  "llm_parse_errors": [],
+  "degradation": [
+    "Candidate context collected rows=4",
+    "Candidate context row errors: 603927 announcement: Expecting value: line 1 column 1 (char 0) | 002649 announcement: Expecting value: line 1 column 1 (char 0) | 002649 fund_flow: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 | 300248 announcement: Expecting value: line 1 column 1 (char 0) | 300847 announcement: Expecting value: line 1 column 1 (char 0) | +1 more"
+  ],
+  "snapshot_source": "em_datacenter",
+  "source_errors": [],
+  "deep_analysis_requested": false,
+  "post_analyzers": [
+    "scorecard"
+  ],
+  "daily_enriched": true,
+  "daily_enrich_count": 37,
+  "risk_enabled": true,
+  "portfolio_diversity_enabled": true,
+  "portfolio_concentration_notes": [
+    "Portfolio concentration bucket=科技电子: penalized=2, codes=002649:计算机软件(-5.0),300248:计算机软件(-10.0)",
+    "Portfolio hard cap bucket=科技电子: max=1, deferred=002649,300248"
+  ],
+  "saved_path": "/home/runner/work/quant-platform/quant-platform/track/data/runs/472f372a3539-ai.json",
+  "created_at": "2026-12-29T11:32:40.113219+00:00",
+  "portfolio_topic_exposure": {
+    "科技电子": {
+      "count": 3,
+      "share_pct": 75.0,
+      "codes": [
+        "603927",
+        "002649",
+        "300248"
+      ],
+      "overconcentrated": true
+    },
+    "计算机硬件": {
+      "count": 1,
+      "share_pct": 25.0,
+      "codes": [
+        "300847"
+      ],
+      "overconcentrated": false
+    }
+  },
+  "overconcentrated_topics": [
+    "科技电子"
+  ],
+  "replacement_candidates": [],
+  "daily_source_counts": {
+    "pack": 37
+  },
+  "daily_quality_flag_counts": {}
+}
