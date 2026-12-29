@@ -81,6 +81,16 @@ RUN_CN = {
     "analysis": "18:07 研报",
     "picks": "18:37 选股",
 }
+# 每趟到点后多久才算"该有 run 了"（含看门狗补触发窗口）。
+# 健康检查若在凌晨被迟到定时带起来（2026-12-29 05:45 实测），
+# 没到点的趟次报"今天没跑"是时点误报，按此表抑制。
+RUN_DUE = {
+    "auction": (9, 40),
+    "fill": (9, 40),
+    "intraday": (14, 50),
+    "analysis": (18, 30),
+    "picks": (19, 0),
+}
 # 本地产物佐证（API 查不到时只写进 detail，不改变结论）：
 # key -> (相对 data_dir 的路径模板，{date} 为当日)
 RUN_ARTIFACTS = {
@@ -125,6 +135,14 @@ def _last_weekday(trade_date: str) -> str:
         day = date_cls.fromisoformat(trade_date)
     except ValueError:
         return trade_date
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def _prev_weekday(trade_date: str) -> str:
+    """trade_date 之前最近的工作日（周一→上周五）。"""
+    day = date_cls.fromisoformat(trade_date) - timedelta(days=1)
     while day.weekday() >= 5:
         day -= timedelta(days=1)
     return day.isoformat()
@@ -567,7 +585,7 @@ def _check_regime_fresh(data_dir: Path, trade_date: str) -> dict:
     return {"status": STATUS_OK, "regime_date": regime_date, "detail": detail}
 
 
-def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
+def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetime | None = None) -> dict:
     """算出 health 段并写进 latest.json。返回 health。"""
     latest_path = data_dir / "latest.json"
     if latest_path.is_file():
@@ -601,9 +619,26 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     weekend = _is_weekend(trade_date)
     last_weekday = _last_weekday(trade_date)
 
+    # 时点判断（2026-12-29 修）：健康检查正常在 19:22 重建里跑，但
+    # GitHub 迟到定时凌晨也能把它带起来（05:45 实测）。那时今天的
+    # 竞价/选股还没到点，拿"今天"当基准必然误报停更/过期/没跑。
+    # 只在检查日就是今天时按钟点抑制；查历史日期照旧全查。
+    now = now or datetime.now(BEIJING)
+    is_today = trade_date == now.date().isoformat()
+    minutes = now.hour * 60 + now.minute
+
+    def not_due(key: str) -> bool:
+        if not is_today or weekend:
+            return False
+        due_h, due_m = RUN_DUE[key]
+        return minutes < due_h * 60 + due_m
+
     checks: dict = {}
     # 周末按最近工作日比：AI 最后日期是周五就是正常，不是停更。
-    checks["ai_track_stale"] = _check_ai_track_stale(latest, prev_health, last_weekday)
+    # 工作日选股到点（19:00）之前，AI 最新只能是上一个工作日的，
+    # 基准同样退到上一个工作日；真停更昨晚已报过，不重复误报。
+    ai_expected = _prev_weekday(trade_date) if not_due("picks") else last_weekday
+    checks["ai_track_stale"] = _check_ai_track_stale(latest, prev_health, ai_expected)
     checks["llm_degraded"] = _check_llm_degraded(latest)
     checks["reports_missing"] = _check_reports_missing(latest)
     checks["auction_pool_stale"] = _check_auction_pool_stale(latest, prev_snapshot, trade_date)
@@ -653,7 +688,8 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
         unknowns.append("研报未知")
     pool = checks["auction_pool_stale"]
     # 周末竞价池本来就是周五的，不算过期（工作日已报过的也不重复）。
-    if pool["status"] == "有问题" and not weekend:
+    # 今天竞价到点前，池子还是昨天的竞价，昨晚已查过，不重复报。
+    if pool["status"] == "有问题" and not weekend and not not_due("auction"):
         problems.append(
             f"竞价池过期（用的 {pool.get('picks_trade_date')}，昨天最新 {pool.get('expected_picks_date')}）"
         )
@@ -667,8 +703,9 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None) -> dict:
     for key, entry in runs.items():
         if entry["status"] == "失败":
             problems.append(f"{RUN_CN[key]}失败")
-        elif entry["status"] == "未找到" and not weekend:
+        elif entry["status"] == "未找到" and not weekend and not not_due(key):
             # 周末本来就不跑这 5 趟，没找到是正常；真跑了且失败照报。
+            # 没到点的趟次没找到同样正常（凌晨误报就是这么来的）。
             problems.append(f"{RUN_CN[key]}今天没跑")
         elif entry["status"] == STATUS_UNKNOWN:
             unknowns.append(f"{RUN_CN[key]}未知")
