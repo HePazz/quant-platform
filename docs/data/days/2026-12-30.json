@@ -499,78 +499,81 @@
     "train_ic": 0.0416,
     "train_icir": 0.3152
   },
-  "generated_at": "2026-12-30T18:21:08+08:00",
+  "generated_at": "2026-12-30T19:07:27+08:00",
   "market": {
     "review": "🎯 大盘复盘\n📊 2026-12-30 大盘复盘\n今日大盘呈典型“权重护盘、杀个股”撕裂格局，大盘蓝筹挺立带动沪指收涨，但个股呈现普跌与跌停潮；明日重点观察大盘权重护盘持续性及中小盘亏钱效应是否边际收敛。\n📈 一、盘面总览\n今日A股市场呈现高度分化的偏弱撕裂状态。尽管上证指数与大盘权重指数收涨，但市场整体赚钱效应极其惨淡，下跌家数高达4130家（占比超75%），且跌停家数（54家）超过涨停家数（48家），表明市场内部抛压沉重、极化严重。两市成交额维持在1.25万亿元以上，资金在流出高位题材与消费股的同时，向大盘蓝筹及防御性板块集中。综合评估今日盘面状态为“指数强但个股弱”。\n🏛️ 二、指数结构\n指数层面呈现明确的“大强小弱”分化特征。上证50（+1.40%）和沪深300（+0.98%）表现最为强劲，是拉升上证指数（+0.59%）保住3500点关口之上的绝对主力；深证成指与科创50仅微涨，而创业板指（-0.19%）受权重成长股震荡压制收跌。从结构来看，大盘权重股承担了防守和托底功能，形成了关键支撑；但由于缺乏成长板块与小盘股的共振，上行空间受阻，指数走势难以代表大多数个股的真实体感。\n🧱 三、板块主线\n行业板块呈现“基建/周期避险、消费/农业重挫”的轮动特征：\n- 领涨主线：以水利管理业（+3.36%）、煤炭开采和洗选业（+2.45%）及水上运输业（+2.36%）为代表的基建与红利周期板块全天领涨。这类板块兼具政策预期与低估值防御属性，在市场避险情绪升温时成为了大资金的避风港。\n- 领跌杀跌：食品制造业（-6.67%）、渔业（-5.32%）和林业（-4.56%）出现剧烈下挫，消费与农业板块内部出现补跌和杀情绪的扩散现象，是造成今日跌停家数扩大的主要来源。由于缺乏概念题材数据注入，今日主线主要体现为行业层面的防守切换，而非科技或高β题材的爆发。\n💰 四、资金与情绪\n两市成交额为12574亿元，资金处于高位交投状态，但流动性分布极不均衡。涨跌停结构（48家涨停 vs 54家跌停）出现严重倒挂，高位股与部分弱势板块资金加速出逃，引发情绪冰点；资金偏好大幅向大盘蓝筹靠拢，对高估值、非主线题材进行无差别杀跌。市场整体情绪温度较低，短线风险偏好受到明显抑制。\n📰 五、消息催化\n今日暂无突发宏观或行业消息数据注入。从盘面反向印证来看，在缺乏明确外部事件催化的背景下，市场完全由内部结构性流动性博弈主导。后续需密切关注是否有水利基建投资、能源保障等相关的政策细则落地，以验证领涨板块的持续性。\n🛠️ 六、明日交易计划\n根据“指数撕裂、个股普跌”的现状，交易策略应保持均衡偏防守，严控仓位，切忌盲目追高指数拉升的方向。\n- 整体策略：均衡防守\n- 仓位建议：4-5成\n- 关注方向：具备避险属性的大盘红利股（煤炭、航运等）及有政策支撑的水利基建龙头，关注小盘股超跌反弹的修复节点。\n- 回避方向：处于筹码松动杀跌段的消费（食品制造等）、农业板块及缺少业绩支撑的高位微盘股。\n- 失效条件：若上证50指数快速补跌转弱，且两市跌停家数进一步扩大至80家以上，则策略需全面转入防守并降仓。\n⚠️ 七、风险提示\n1. 消费与超跌板块跌停潮蔓延引发流动性踩踏风险；\n2. 权重股独木难支，若护盘资金力竭导致指数补跌；\n3. 盘中缺乏主线领涨题材，市场交易意愿进一步下滑。\n（建议仅供参考，不构成投资建议。）\n三、板块主线\n行业板块领涨 Top 5\n排名 行业板块 涨跌幅\n1 水利管理业 +3.36%\n2 煤炭开采和洗选业 +2.45%\n3 水上运输业 +2.36%\n4 铁路运输业 +2.01%\n5 酒、饮料和精制茶制造业 +1.53%\n行业板块领跌 Top 5\n排名 行业板块 涨跌幅\n1 食品制造业 -6.67%\n2 渔业 -5.32%\n3 林业 -4.56%\n4 专用设备制造业 -3.65%\n5 仪器仪表制造业 -3.63%",
     "data_missing": false
   },
   "picks": {
-    "trade_date": "2026-12-29",
+    "trade_date": "2026-12-30",
     "stale": false,
     "stale_reason": null,
     "ai_brief": {
       "mode": "llm",
       "model": "glm-5.3-flash",
-      "headline": "市场处启动阶段、温和普涨：62.27%个股上涨，成交1.17万亿元，涨停60家封板率75.95%；策略共识偏向计算机软件与低估值银行，AI提示动量拥挤。",
-      "regime_interpretation": "盘面处于启动阶段、温和普涨：62.27%个股上涨，中位涨幅0.55%，正收益集中于0-3%区间（2770家），跌幅达7%以上仅54家。涨停60家对跌停15家，封板率75.95%，最高连板高度4，前日涨停股今日平均涨2.87%，短线情绪偏暖但未至亢奋。两市成交1.17万亿元。快讯催化：生益科技子公司拟68.8亿元投建高性能覆铜板项目；3天2板的启明星辰提示AI安全业务收入占比较小；松炀资源实控人因涉嫌操纵证券市场被证监会立案；心玮医疗科创板IPO获受理。整体情绪修复与题材分化并存。",
-      "consensus_and_ai_edge": "共识标的均为双策略共振：贵阳银行（双低选股+缩量回踩，PB0.32且入主力5日净流入名单）、时代电气（低波质量+稳健价值，子公司中车电驱获小米智造3亿元认购）、恒生电子（趋势质量+缩量回踩）。行业集中于计算机软件（9.7%）与银行（8.1%）。AI层面：均衡多因子补入盐田港作低PB稳态补充，蓝筹收益质量换入中国移动；资金热度提示候选池11/30集中于计算机软件、动量拥挤；双低选股规则重合度仅42.9%，换入贵阳银行、物产中大。",
+      "headline": "冰点格局：仅24.48%个股上涨、中位数收益-1.79%，跌停家数反超涨停；跨策略共识聚焦低估值防御与超跌修复，AI层红利倾斜明显",
+      "regime_interpretation": "盘面处于冰点阶段：上涨个股占比仅24.48%，收益中位数-1.79%，下跌家数超4100家；非ST涨停41家、跌停45家，跌停反超涨停。封板率67.21%，最高连板3板，前日涨停股今日平均收跌1.25%，短线接力赚钱效应偏弱。两市成交约1.26万亿元。盘后快讯以个股事项为主：*ST易录重整实施完毕12月31日复牌、佰维存储拟1.6亿元增资控股子公司、华昌达拟收购上海启津测试控制权、皖通高速终止收费、云铝股份拟不超百亿元委托理财，缺乏宏观级催化，情绪修复信号尚未出现。",
+      "consensus_and_ai_edge": "跨策略共识标的均为两策略共振：九安医疗（双低选股+超跌反转）、爱柯迪（均衡多因子+趋势质量）、宁波华翔（超跌反转+稳健价值）、广汇能源（趋势质量+稳健价值）、海信视像（低波质量+稳健价值）。行业集中度上银行与汽车各占9.1%、稀有金属7.6%，防御与周期修复并重。AI层四策略与规则重合度均42.9%：蓝筹收益质量调入招商银行、中国海油强化红利防守，双低选股剔除九安医疗、调入常熟银行，资金热度青睐天华新能、盛和资源。当升科技、盛和资源的箱体突破等形态信号属实验性，宁波华翔存在放量下跌与板块资金流出提示。",
       "risk_warnings": [
-        "银行持仓高度集中且板块资金面转弱：蓝筹收益质量池内银行占15席、双低选股占13席，AI观察提示银行板块近日两度现主力资金流出，息差与资产质量为共同风险点",
-        "科技主线拥挤与个股信号偏弱并存：计算机软件为第一大集中行业，资金热度候选池11/30集中于该板块、单日中位涨5.29%；博彦科技PE149估值压力、中船汉光与中国重汽RSI超买、君正股份主力资金流出线索、新开普突破幅度较浅"
+        "情绪冰点下短线连板溢价为负（前日涨停股平均收跌1.25%），追涨类信号有效性承压",
+        "个股风险信号：宁波华翔放量下跌且板块资金流出，亿联网络、华新建材RSI超买，京东方A周期景气待验证",
+        "多策略与AI持仓向银行/金融及新能源资源板块集中，存在板块同步回撤的集中度风险"
       ],
       "watch_points": [
-        "市场宽度与情绪：两市成交能否维持约1.17万亿元量级、上涨占比能否站稳六成，涨停封板率（75.95%）与最高连板高度（4板）是否延续",
-        "资金与热度持续性：银行板块主力资金是否延续流出、贵阳银行所在的5日净流入名单是否保持；计算机软件方向放量突破标的（如中科软、博彦科技）次日量价配合情况"
+        "次日非ST涨停与跌停家数对比、封板率及前日涨停股平均收益能否止跌转正",
+        "两市成交额相对1.26万亿元的增减，以及上涨家数占比能否自24.48%回升脱离冰点区",
+        "*ST易录12月31日复牌表现及重整类个股情绪传导",
+        "共识标的分化：爱柯迪逆势上涨1.38%能否延续，九安医疗、宁波华翔跌幅是否收敛"
       ],
       "disclaimer": "仅供量化研究与复盘观察，不构成投资建议。",
       "fallback_reason": null
     },
     "market_regime": {
-      "trade_date": "2026-12-29",
-      "traded_count": 5576,
-      "advancing_count": 3472,
-      "declining_count": 1954,
-      "flat_count": 150,
-      "advance_ratio_pct": 62.27,
-      "limit_up_count": 62,
-      "non_st_limit_up_count": 60,
-      "one_price_limit_up_count": 1,
-      "broken_board_count": 24,
-      "non_st_broken_board_count": 19,
-      "seal_rate_pct": 75.95,
-      "limit_down_count": 15,
-      "non_st_limit_down_count": 15,
-      "one_price_limit_down_count": 7,
-      "max_consecutive_limit_up": 4,
+      "trade_date": "2026-12-30",
+      "traded_count": 5577,
+      "advancing_count": 1365,
+      "declining_count": 4131,
+      "flat_count": 81,
+      "advance_ratio_pct": 24.48,
+      "limit_up_count": 44,
+      "non_st_limit_up_count": 41,
+      "one_price_limit_up_count": 3,
+      "broken_board_count": 26,
+      "non_st_broken_board_count": 20,
+      "seal_rate_pct": 67.21,
+      "limit_down_count": 51,
+      "non_st_limit_down_count": 45,
+      "one_price_limit_down_count": 9,
+      "max_consecutive_limit_up": 3,
       "consecutive_board_ladder": {
-        "2": 6,
-        "4": 1
+        "2": 7,
+        "3": 1
       },
-      "prev_limit_up_count": 45,
-      "prev_limit_up_avg_return_pct": 2.87,
-      "prev_limit_up_open_premium_pct": 1.15,
-      "prev_limit_up_win_rate_pct": 64.44,
-      "prev_limit_up_promoted_count": 7,
-      "prev_limit_up_promotion_rate_pct": 15.56,
-      "total_amount_yi": 11716.11,
+      "prev_limit_up_count": 60,
+      "prev_limit_up_avg_return_pct": -1.25,
+      "prev_limit_up_open_premium_pct": 1.55,
+      "prev_limit_up_win_rate_pct": 33.33,
+      "prev_limit_up_promoted_count": 8,
+      "prev_limit_up_promotion_rate_pct": 13.33,
+      "total_amount_yi": 12576.44,
       "amount_is_proxy": false,
-      "regime_stage": "startup",
-      "regime_stage_label": "启动",
+      "regime_stage": "freezing",
+      "regime_stage_label": "冰点",
       "regime_reasons": [
-        "上涨占比 62.3%",
-        "非ST涨停 60",
-        "昨涨停溢价 +2.87%"
+        "上涨占比 24.5%",
+        "非ST涨停 41 / 跌停 45",
+        "昨涨停溢价 -1.25%"
       ],
       "usage_policy": "reporting_and_slice_only",
-      "median_return_pct": 0.55,
+      "median_return_pct": -1.79,
       "return_distribution": {
-        "le_neg7": 54,
-        "neg7_neg3": 187,
-        "neg3_0": 1713,
-        "flat": 150,
-        "pos0_3": 2770,
-        "pos3_7": 548,
-        "ge_pos7": 154
+        "le_neg7": 214,
+        "neg7_neg3": 1419,
+        "neg3_0": 2498,
+        "flat": 81,
+        "pos0_3": 1137,
+        "pos3_7": 156,
+        "ge_pos7": 72
       }
     },
     "announcement_risks": {
@@ -579,26 +582,26 @@
       "by_code": {},
       "flagged_items": [],
       "errors": [
-        "601997 announcement: Expecting value: line 1 column 1 (char 0)",
-        "688187 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600570 announcement: Expecting value: line 1 column 1 (char 0)",
-        "000088 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600941 announcement: Expecting value: line 1 column 1 (char 0)",
-        "688257 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600704 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600901 announcement: Expecting value: line 1 column 1 (char 0)",
-        "000700 announcement: Expecting value: line 1 column 1 (char 0)",
-        "300274 announcement: Expecting value: line 1 column 1 (char 0)",
-        "601918 announcement: Expecting value: line 1 column 1 (char 0)",
-        "002440 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600096 announcement: Expecting value: line 1 column 1 (char 0)",
-        "600664 announcement: Expecting value: line 1 column 1 (char 0)",
-        "002738 announcement: Expecting value: line 1 column 1 (char 0)",
-        "601166 announcement: Expecting value: line 1 column 1 (char 0)",
-        "000938 announcement: Expecting value: line 1 column 1 (char 0)",
+        "002432 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600933 announcement: Expecting value: line 1 column 1 (char 0)",
+        "002048 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600256 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600060 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600801 announcement: Expecting value: line 1 column 1 (char 0)",
+        "300223 announcement: Expecting value: line 1 column 1 (char 0)",
+        "000969 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600036 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600938 announcement: Expecting value: line 1 column 1 (char 0)",
+        "300390 announcement: Expecting value: line 1 column 1 (char 0)",
+        "600392 announcement: Expecting value: line 1 column 1 (char 0)",
         "601128 announcement: Expecting value: line 1 column 1 (char 0)",
-        "601117 announcement: Expecting value: line 1 column 1 (char 0)",
-        "002352 announcement: Expecting value: line 1 column 1 (char 0)"
+        "603799 announcement: Expecting value: line 1 column 1 (char 0)",
+        "300628 announcement: Expecting value: line 1 column 1 (char 0)",
+        "300502 announcement: Expecting value: line 1 column 1 (char 0)",
+        "002241 announcement: Expecting value: line 1 column 1 (char 0)",
+        "601156 announcement: Expecting value: line 1 column 1 (char 0)",
+        "000997 announcement: Expecting value: line 1 column 1 (char 0)",
+        "002040 announcement: Expecting value: line 1 column 1 (char 0)"
       ]
     },
     "strategies": [
@@ -609,67 +612,67 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600664",
-            "name": "哈药股份",
-            "final_score": 75.8,
-            "screen_score": 73.6,
+            "code": "002738",
+            "name": "中矿资源",
+            "final_score": 83.7,
+            "screen_score": 81.5,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "化学制药",
+            "industry": "稀有金属",
+            "concepts": [],
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "300457",
+            "name": "赢合科技",
+            "final_score": 78.96,
+            "screen_score": 76.76,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "专用设备",
             "concepts": [],
             "ranking_reason": "估值+活跃度因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 2,
-            "code": "300223",
-            "name": "君正股份",
-            "final_score": 75.25,
-            "screen_score": 73.05,
+            "rank": 3,
+            "code": "600577",
+            "name": "精达股份",
+            "final_score": 76.83,
+            "screen_score": 76.83,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "半导体",
+            "industry": "输变电设备",
+            "concepts": [],
+            "ranking_reason": "活跃度+流动性因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "300450",
+            "name": "先导智能",
+            "final_score": 75.91,
+            "screen_score": 75.91,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "通用设备",
             "concepts": [],
             "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 3,
-            "code": "002738",
-            "name": "中矿资源",
-            "final_score": 73.31,
-            "screen_score": 71.11,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "稀有金属",
-            "concepts": [],
-            "ranking_reason": "估值+流动性因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "300144",
-            "name": "宋城演艺",
-            "final_score": 71.43,
-            "screen_score": 69.23,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "休闲服务",
-            "concepts": [],
-            "ranking_reason": "活跃度+估值因子靠前",
-            "llm_ranked": false
-          },
-          {
             "rank": 5,
-            "code": "000676",
-            "name": "智度股份",
-            "final_score": 69.04,
-            "screen_score": 69.04,
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 75.84,
+            "screen_score": 75.84,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "营销服务",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "活跃度+低波稳健因子靠前",
+            "ranking_reason": "流动性+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
@@ -683,74 +686,65 @@
             "rank": 1,
             "code": "002738",
             "name": "中矿资源",
-            "final_score": 75.06,
-            "screen_score": 71.11,
+            "final_score": 85.7,
+            "screen_score": 81.5,
             "risk_level": "low",
-            "risk_flags": [
-              "主力资金单日净流出"
-            ],
+            "risk_flags": [],
             "industry": "稀有金属",
             "concepts": [],
-            "ranking_reason": "价值、流动性、稳定性三项均衡领先，相对强弱综合最优故居首",
+            "ranking_reason": "PE仅12.5倍且综合因子领先，兼具极高价值与流动性优势。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "600664",
-            "name": "哈药股份",
-            "final_score": 73.76,
-            "screen_score": 73.6,
+            "code": "300457",
+            "name": "赢合科技",
+            "final_score": 81.26,
+            "screen_score": 76.76,
             "risk_level": "low",
-            "risk_flags": [
-              "板块资金流出线索"
-            ],
-            "industry": "化学制药",
+            "risk_flags": [],
+            "industry": "专用设备",
             "concepts": [],
-            "ranking_reason": "硬筛居首且有融资客线索，但缺公告级催化故列中前",
+            "ranking_reason": "PE 15.8倍、PB 1.5倍，价值因子突出且基本面安全垫足。",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "000088",
-            "name": "盐田港",
-            "final_score": 73.68,
-            "screen_score": 68.8,
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 77.7,
+            "screen_score": 75.84,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "港口航运",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "低PB稳态且无负面情报，纯估值锚而非名气驱动",
+            "ranking_reason": "估值合理（PE 19.3倍），活跃度与稳定因子表现均衡。",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "300144",
-            "name": "宋城演艺",
-            "final_score": 73.14,
-            "screen_score": 69.23,
+            "code": "300223",
+            "name": "君正股份",
+            "final_score": 75.46,
+            "screen_score": 73.43,
             "risk_level": "low",
-            "risk_flags": [
-              "流动性偏弱"
-            ],
-            "industry": "休闲服务",
+            "risk_flags": [],
+            "industry": "半导体",
             "concepts": [],
-            "ranking_reason": "全池唯一回购注销类催化，价值78.8与稳定性77.4亦居前",
+            "ranking_reason": "PE 14.6倍，反转与流动性指标优异，防御性较好。",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "300223",
-            "name": "君正股份",
-            "final_score": 71.03,
-            "screen_score": 73.05,
+            "code": "000969",
+            "name": "安泰科技",
+            "final_score": 70.8,
+            "screen_score": 72.34,
             "risk_level": "low",
-            "risk_flags": [
-              "主力资金流出线索",
-              "板块融资余额下降"
-            ],
-            "industry": "半导体",
+            "risk_flags": [],
+            "industry": "金属非金属新材料",
             "concepts": [],
-            "ranking_reason": "硬筛第二但主力资金出逃榜线索压制，资金面待验证降序",
+            "ranking_reason": "活跃度与稳定性尚可，受概念热度拉动。",
             "llm_ranked": false
           }
         ]
@@ -764,8 +758,8 @@
             "rank": 1,
             "code": "601166",
             "name": "兴业银行",
-            "final_score": 85.16,
-            "screen_score": 82.66,
+            "final_score": 83.05,
+            "screen_score": 80.55,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "银行",
@@ -775,54 +769,56 @@
           },
           {
             "rank": 2,
-            "code": "601919",
-            "name": "中远海控",
-            "final_score": 70.92,
-            "screen_score": 70.92,
+            "code": "601668",
+            "name": "中国建筑",
+            "final_score": 78.95,
+            "screen_score": 76.45,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "港口航运",
+            "industry": "建筑施工",
+            "concepts": [],
+            "ranking_reason": "流动性+估值因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "000001",
+            "name": "平安银行",
+            "final_score": 77.72,
+            "screen_score": 79.22,
+            "risk_level": "low",
+            "risk_flags": [
+              "portfolio_sector_concentration:金融"
+            ],
+            "industry": "银行",
+            "concepts": [],
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "000651",
+            "name": "格力电器",
+            "final_score": 68.47,
+            "screen_score": 68.47,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "白色家电",
             "concepts": [],
             "ranking_reason": "市值规模+活跃度因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 3,
-            "code": "000651",
-            "name": "格力电器",
-            "final_score": 67.45,
-            "screen_score": 67.45,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "白色家电",
-            "concepts": [],
-            "ranking_reason": "流动性+活跃度因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600309",
-            "name": "万华化学",
-            "final_score": 61.72,
-            "screen_score": 61.72,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "化学原料",
-            "concepts": [],
-            "ranking_reason": "活跃度+流动性因子靠前",
-            "llm_ranked": false
-          },
-          {
             "rank": 5,
-            "code": "600150",
-            "name": "中国船舶",
-            "final_score": 61.51,
-            "screen_score": 61.51,
+            "code": "601600",
+            "name": "中国铝业",
+            "final_score": 64.17,
+            "screen_score": 64.17,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "船舶与海洋装备",
+            "industry": "基本金属",
             "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
+            "ranking_reason": "活跃度+低波稳健因子靠前",
             "llm_ranked": false
           }
         ]
@@ -834,75 +830,69 @@
         "picks": [
           {
             "rank": 1,
-            "code": "601166",
-            "name": "兴业银行",
-            "final_score": 85.9,
-            "screen_score": 82.66,
+            "code": "600036",
+            "name": "招商银行",
+            "final_score": 84.04,
+            "screen_score": 78.4,
             "risk_level": "low",
-            "risk_flags": [
-              "板块资金流出"
-            ],
+            "risk_flags": [],
             "industry": "银行",
             "concepts": [],
-            "ranking_reason": "screen_score 82.7居首，估值84.4+流动性95.2+规模91.9占优",
+            "ranking_reason": "拟每股派1.043元派现263亿元，股东回报明确且流动性极佳。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "601919",
-            "name": "中远海控",
-            "final_score": 70.75,
-            "screen_score": 70.92,
+            "code": "601166",
+            "name": "兴业银行",
+            "final_score": 82.23,
+            "screen_score": 80.55,
             "risk_level": "low",
             "risk_flags": [
-              "强周期波动"
+              "portfolio_sector_concentration:金融"
             ],
-            "industry": "港口航运",
+            "industry": "银行",
             "concepts": [],
-            "ranking_reason": "稳定性领跑+成交12.4亿平稳，防守与股东回报逻辑可解释",
+            "ranking_reason": "综合筛选评分第一，成交活跃且PB仅0.51倍，具备估值安全边际。",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "000651",
-            "name": "格力电器",
-            "final_score": 68.27,
-            "screen_score": 67.45,
+            "code": "601668",
+            "name": "中国建筑",
+            "final_score": 81.37,
+            "screen_score": 76.45,
             "risk_level": "low",
-            "risk_flags": [
-              "需求疲弱"
-            ],
-            "industry": "白色家电",
+            "risk_flags": [],
+            "industry": "建筑施工",
             "concepts": [],
-            "ranking_reason": "银行外稀缺防守消费蓝筹，成交14.7亿与活跃度83.5稳定",
+            "ranking_reason": "PB仅0.40倍，今天量比2.39突破放量，资金关注度显著提升。",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "600941",
-            "name": "中国移动",
-            "final_score": 65.07,
-            "screen_score": 60.79,
+            "code": "000651",
+            "name": "格力电器",
+            "final_score": 72.88,
+            "screen_score": 68.47,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "通信运营",
+            "industry": "白色家电",
             "concepts": [],
-            "ranking_reason": "策略契合度高但screen_score仅60.8且情报缺失拖累排序",
+            "ranking_reason": "PE仅8.9倍，现金流与分红历史优异，防守属性明确。",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600309",
-            "name": "万华化学",
-            "final_score": 60.83,
-            "screen_score": 61.72,
+            "code": "600938",
+            "name": "中国海油",
+            "final_score": 70.23,
+            "screen_score": 62.05,
             "risk_level": "low",
-            "risk_flags": [
-              "景气磨底"
-            ],
-            "industry": "化学原料",
+            "risk_flags": [],
+            "industry": "石油天然气",
             "concepts": [],
-            "ranking_reason": "screen_score 61.7中游且无增量情报，周期属性错配防守",
+            "ranking_reason": "现金流防守属性强，高分红确定性极高，符合优质红利标准。",
             "llm_ranked": false
           }
         ]
@@ -914,10 +904,23 @@
         "picks": [
           {
             "rank": 1,
+            "code": "002709",
+            "name": "天赐材料",
+            "final_score": 74.63,
+            "screen_score": 72.23,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "金属非金属新材料",
+            "concepts": [],
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
             "code": "000938",
             "name": "紫光股份",
-            "final_score": 76.29,
-            "screen_score": 73.89,
+            "final_score": 73.23,
+            "screen_score": 73.23,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "计算机软件",
@@ -926,55 +929,42 @@
             "llm_ranked": false
           },
           {
-            "rank": 2,
-            "code": "002008",
-            "name": "大族激光",
-            "final_score": 72.19,
-            "screen_score": 72.19,
+            "rank": 3,
+            "code": "600206",
+            "name": "有研新材",
+            "final_score": 70.16,
+            "screen_score": 70.16,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "电子设备制造",
+            "industry": "稀有金属",
             "concepts": [],
             "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 3,
-            "code": "002049",
-            "name": "紫光国微",
-            "final_score": 71.41,
-            "screen_score": 69.01,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "半导体",
-            "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
-            "llm_ranked": false
-          },
-          {
             "rank": 4,
-            "code": "002611",
-            "name": "东方精工",
-            "final_score": 67.74,
-            "screen_score": 67.74,
+            "code": "300438",
+            "name": "鹏辉能源",
+            "final_score": 66.13,
+            "screen_score": 66.13,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "专用设备",
+            "industry": "电源设备",
             "concepts": [],
-            "ranking_reason": "估值+活跃度因子靠前",
+            "ranking_reason": "流动性+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "000977",
-            "name": "浪潮信息",
-            "final_score": 67.68,
-            "screen_score": 67.68,
+            "code": "603486",
+            "name": "科沃斯",
+            "final_score": 63.2,
+            "screen_score": 63.2,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "计算机硬件",
+            "industry": "机器人",
             "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
+            "ranking_reason": "市值规模+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
@@ -986,73 +976,67 @@
         "picks": [
           {
             "rank": 1,
-            "code": "000938",
-            "name": "紫光股份",
-            "final_score": 80.54,
-            "screen_score": 73.89,
+            "code": "002709",
+            "name": "天赐材料",
+            "final_score": 82.74,
+            "screen_score": 72.23,
             "risk_level": "low",
-            "risk_flags": [
-              "短线涨幅较大"
-            ],
-            "industry": "计算机软件",
+            "risk_flags": [],
+            "industry": "金属非金属新材料",
             "concepts": [],
-            "ranking_reason": "池内screen_score与量比双第一，成交45亿级增量资金全日参与非尾盘异动",
+            "ranking_reason": "拿下宁德时代长单催化，量比2.76且涨幅7.15%，业绩落地确定性高",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "002049",
-            "name": "紫光国微",
-            "final_score": 75.21,
-            "screen_score": 69.01,
+            "code": "000938",
+            "name": "紫光股份",
+            "final_score": 79.74,
+            "screen_score": 73.23,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "半导体",
+            "industry": "计算机软件",
             "concepts": [],
-            "ranking_reason": "因子均衡(价值57.9/动量74.3/稳定性61.5)且板块资金有扩散",
+            "ranking_reason": "52.21亿资金流入计算机股，成交超51亿，量比2.62放量上涨",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "000977",
-            "name": "浪潮信息",
-            "final_score": 72.31,
-            "screen_score": 67.68,
+            "code": "300390",
+            "name": "天华新能",
+            "final_score": 75.55,
+            "screen_score": 68.92,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "计算机硬件",
+            "industry": "金属非金属新材料",
             "concepts": [],
-            "ranking_reason": "估值与稳定性占优，但当日+2.94%量价同步弱于前列",
+            "ranking_reason": "PE仅9.38，量比2.50，主力连续抢筹，估值修复空间大",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "002611",
-            "name": "东方精工",
-            "final_score": 69.94,
-            "screen_score": 67.74,
+            "code": "600392",
+            "name": "盛和资源",
+            "final_score": 73.72,
+            "screen_score": 67.87,
             "risk_level": "low",
-            "risk_flags": [
-              "盈利质量待验证"
-            ],
-            "industry": "专用设备",
+            "risk_flags": [],
+            "industry": "稀有金属",
             "concepts": [],
-            "ranking_reason": "价值分第一且量价同步，安全边际来自极低估值",
+            "ranking_reason": "涨幅5.64%，换手率11.20%，成交超33亿元，资金关注度极高",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "688257",
-            "name": "新锐股份",
-            "final_score": 66.2,
-            "screen_score": 65.01,
+            "code": "600206",
+            "name": "有研新材",
+            "final_score": 68.3,
+            "screen_score": 70.16,
             "risk_level": "low",
-            "risk_flags": [
-              "换手率偏高"
-            ],
-            "industry": "金属制品",
+            "risk_flags": [],
+            "industry": "稀有金属",
             "concepts": [],
-            "ranking_reason": "量价同步良好，估值有支撑，排序居中上游",
+            "ranking_reason": "转让两子公司股权落地，但PE高达113.78，估值已透支部分预期",
             "llm_ranked": false
           }
         ]
@@ -1064,149 +1048,139 @@
         "picks": [
           {
             "rank": 1,
-            "code": "601128",
-            "name": "常熟银行",
-            "final_score": 81.7,
-            "screen_score": 78.7,
+            "code": "601997",
+            "name": "贵阳银行",
+            "final_score": 82.02,
+            "screen_score": 79.02,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "银行",
             "concepts": [],
-            "ranking_reason": "流动性+活跃度因子靠前",
+            "ranking_reason": "估值+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
             "code": "601117",
             "name": "中国化学",
-            "final_score": 81.46,
-            "screen_score": 78.46,
+            "final_score": 79.43,
+            "screen_score": 76.43,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "建筑施工",
             "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
             "code": "600741",
             "name": "华域汽车",
-            "final_score": 77.78,
-            "screen_score": 74.78,
+            "final_score": 76.19,
+            "screen_score": 73.19,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "汽车",
             "concepts": [],
             "ranking_reason": "市值规模+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "002432",
+            "name": "九安医疗",
+            "final_score": 73.52,
+            "screen_score": 72.32,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "医疗器械",
+            "concepts": [],
+            "ranking_reason": "流动性+超跌反转因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "002466",
+            "name": "天齐锂业",
+            "final_score": 71.87,
+            "screen_score": 71.87,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "稀有金属",
+            "concepts": [],
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          }
+        ]
+      },
+      {
+        "strategy": "dual_low",
+        "market": "cn",
+        "source": "ai",
+        "picks": [
+          {
+            "rank": 1,
+            "code": "601117",
+            "name": "中国化学",
+            "final_score": 85.06,
+            "screen_score": 76.43,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "建筑施工",
+            "concepts": [],
+            "ranking_reason": "重大新签订单落地，低PE7.05加持，突破放量形态优异。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "601128",
+            "name": "常熟银行",
+            "final_score": 84.55,
+            "screen_score": 78.25,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "银行",
+            "concepts": [],
+            "ranking_reason": "零售业务优势明显，活跃度适中且基本面在银行股中最为优异。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "600741",
+            "name": "华域汽车",
+            "final_score": 82.31,
+            "screen_score": 73.19,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "汽车",
+            "concepts": [],
+            "ranking_reason": "估值显著低于行业均值，今日逆势走强，换手适中无追高风险。",
             "llm_ranked": false
           },
           {
             "rank": 4,
             "code": "002466",
             "name": "天齐锂业",
-            "final_score": 74.98,
-            "screen_score": 73.78,
+            "final_score": 71.32,
+            "screen_score": 71.87,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "稀有金属",
             "concepts": [],
-            "ranking_reason": "流动性+市值规模因子靠前",
+            "ranking_reason": "成交额高且量比达1.74，但周期下行期业绩减值隐忧仍存。",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "601233",
-            "name": "桐昆股份",
-            "final_score": 73.97,
-            "screen_score": 73.97,
+            "code": "603799",
+            "name": "华友钴业",
+            "final_score": 71.22,
+            "screen_score": 71.03,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "合成纤维及树脂",
+            "industry": "稀有金属",
             "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
-            "llm_ranked": false
-          }
-        ]
-      },
-      {
-        "strategy": "dual_low",
-        "market": "cn",
-        "source": "ai",
-        "picks": [
-          {
-            "rank": 1,
-            "code": "601117",
-            "name": "中国化学",
-            "final_score": 84.28,
-            "screen_score": 78.46,
-            "risk_level": "low",
-            "risk_flags": [
-              "周期波动"
-            ],
-            "industry": "建筑施工",
-            "concepts": [],
-            "ranking_reason": "池内唯一重大合同催化且行业资金净流入，强于纯低估值银行",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "601997",
-            "name": "贵阳银行",
-            "final_score": 81.87,
-            "screen_score": 78.45,
-            "risk_level": "low",
-            "risk_flags": [
-              "区域集中"
-            ],
-            "industry": "银行",
-            "concepts": [],
-            "ranking_reason": "估值深度第一且列入主力5日净流入名单，优于同分银行",
-            "llm_ranked": false
-          },
-          {
-            "rank": 3,
-            "code": "600741",
-            "name": "华域汽车",
-            "final_score": 75.97,
-            "screen_score": 74.78,
-            "risk_level": "low",
-            "risk_flags": [
-              "行业景气"
-            ],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "非银低估值替补+1.02%温和，缺独立催化居中前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600704",
-            "name": "物产中大",
-            "final_score": 72.57,
-            "screen_score": 72.61,
-            "risk_level": "low",
-            "risk_flags": [
-              "量能不足"
-            ],
-            "industry": "物流",
-            "concepts": [],
-            "ranking_reason": "估值达标但活跃度与短线动能不足",
-            "llm_ranked": false
-          },
-          {
-            "rank": 5,
-            "code": "601233",
-            "name": "桐昆股份",
-            "final_score": 71.08,
-            "screen_score": 73.97,
-            "risk_level": "low",
-            "risk_flags": [
-              "周期波动"
-            ],
-            "industry": "合成纤维及树脂",
-            "concepts": [],
-            "ranking_reason": "缺催化与资金共振，景气底部待验证居中后",
+            "ranking_reason": "新能源赛道处于反弹通道，但大宗价格筑底拖累估值表现。",
             "llm_ranked": false
           }
         ]
@@ -1218,51 +1192,38 @@
         "picks": [
           {
             "rank": 1,
-            "code": "002352",
-            "name": "顺丰控股",
-            "final_score": 77.72,
-            "screen_score": 75.92,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "物流",
-            "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "600761",
-            "name": "安徽合力",
-            "final_score": 74.92,
-            "screen_score": 72.42,
+            "code": "600801",
+            "name": "华新建材",
+            "final_score": 76.83,
+            "screen_score": 76.53,
             "risk_level": "low",
             "risk_flags": [
               "rsi_overbought"
             ],
-            "industry": "专用设备",
+            "industry": "水泥",
             "concepts": [],
-            "ranking_reason": "低波稳健+活跃度因子靠前",
+            "ranking_reason": "活跃度+低波稳健因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 2,
+            "code": "600060",
+            "name": "海信视像",
+            "final_score": 76.38,
+            "screen_score": 74.58,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "视听器材",
+            "concepts": [],
+            "ranking_reason": "流动性+低波稳健因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "300124",
-            "name": "汇川技术",
-            "final_score": 73.2,
-            "screen_score": 71.4,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "机器人",
-            "concepts": [],
-            "ranking_reason": "流动性+市值规模因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
             "code": "600674",
             "name": "川投能源",
-            "final_score": 71.72,
-            "screen_score": 69.92,
+            "final_score": 73.69,
+            "screen_score": 71.89,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "电力",
@@ -1271,18 +1232,29 @@
             "llm_ranked": false
           },
           {
-            "rank": 5,
-            "code": "688187",
-            "name": "时代电气",
-            "final_score": 71.3,
-            "screen_score": 71.0,
+            "rank": 4,
+            "code": "002352",
+            "name": "顺丰控股",
+            "final_score": 71.81,
+            "screen_score": 70.01,
             "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought"
-            ],
-            "industry": "轨道交通设备",
+            "risk_flags": [],
+            "industry": "物流",
             "concepts": [],
-            "ranking_reason": "流动性+活跃度因子靠前",
+            "ranking_reason": "市值规模+流动性因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "600901",
+            "name": "江苏金租",
+            "final_score": 69.78,
+            "screen_score": 69.78,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "非银行金融",
+            "concepts": [],
+            "ranking_reason": "低波稳健+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1294,78 +1266,69 @@
         "picks": [
           {
             "rank": 1,
-            "code": "002352",
-            "name": "顺丰控股",
-            "final_score": 81.55,
-            "screen_score": 75.92,
+            "code": "600674",
+            "name": "川投能源",
+            "final_score": 80.74,
+            "screen_score": 71.89,
             "risk_level": "low",
-            "risk_flags": [
-              "量能偏弱"
-            ],
-            "industry": "物流",
+            "risk_flags": [],
+            "industry": "电力",
             "concepts": [],
-            "ranking_reason": "情报最干净且为业绩改善型催化，市值容量98.8全场第一、流动性92.9居前",
+            "ranking_reason": "20日振幅仅7.21%且筹码集中，具备并购催化与高稳定性",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "600674",
-            "name": "川投能源",
-            "final_score": 76.35,
-            "screen_score": 69.92,
+            "code": "002352",
+            "name": "顺丰控股",
+            "final_score": 78.01,
+            "screen_score": 70.01,
             "risk_level": "low",
-            "risk_flags": [
-              "估值中性偏高"
-            ],
-            "industry": "电力",
+            "risk_flags": [],
+            "industry": "物流",
             "concepts": [],
-            "ranking_reason": "低波+强信号+MACD多头，防守结构仅次于宁沪高速",
+            "ranking_reason": "业绩明确改善且主力资金持续关注，20日振幅10.04%",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600761",
-            "name": "安徽合力",
-            "final_score": 75.36,
-            "screen_score": 72.42,
+            "code": "600901",
+            "name": "江苏金租",
+            "final_score": 76.47,
+            "screen_score": 69.78,
             "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought",
-              "RSI超买"
-            ],
-            "industry": "专用设备",
+            "risk_flags": [],
+            "industry": "非银行金融",
             "concepts": [],
-            "ranking_reason": "增持情报+低估值加分，但振幅17.2%与RSI超买削弱防守分",
+            "ranking_reason": "估值不过热且价格整理充分，稳定性81.6",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "300124",
-            "name": "汇川技术",
-            "final_score": 71.24,
-            "screen_score": 71.4,
+            "code": "600801",
+            "name": "华新建材",
+            "final_score": 74.02,
+            "screen_score": 76.53,
             "risk_level": "low",
             "risk_flags": [
-              "估值偏高"
+              "rsi_overbought"
             ],
-            "industry": "机器人",
+            "industry": "水泥",
             "concepts": [],
-            "ranking_reason": "情报正面但PE30.7、价值分12.8全场最贵，估值约束下降档",
+            "ranking_reason": "动量强劲，但20日振幅达20.82%且RSI偏热，顺位后移",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600901",
-            "name": "江苏金租",
-            "final_score": 68.58,
-            "screen_score": 63.31,
+            "code": "600060",
+            "name": "海信视像",
+            "final_score": 73.95,
+            "screen_score": 74.58,
             "risk_level": "low",
-            "risk_flags": [
-              "趋势偏弱"
-            ],
-            "industry": "非银行金融",
+            "risk_flags": [],
+            "industry": "视听器材",
             "concepts": [],
-            "ranking_reason": "低波低估值达标但MACD中性、动量69全场靠后，进攻性弱",
+            "ranking_reason": "基本面扎实，但20日振幅19.16%且MR概念资金流出",
             "llm_ranked": false
           }
         ]
@@ -1377,71 +1340,71 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600320",
-            "name": "振华重工",
-            "final_score": 78.11,
-            "screen_score": 75.41,
+            "code": "300017",
+            "name": "网宿科技",
+            "final_score": 84.04,
+            "screen_score": 81.64,
             "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought"
-            ],
-            "industry": "通用设备",
+            "risk_flags": [],
+            "industry": "互联网技术",
             "concepts": [],
-            "ranking_reason": "动量+估值因子靠前",
+            "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "603337",
-            "name": "杰克科技",
-            "final_score": 75.14,
-            "screen_score": 72.74,
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 77.44,
+            "screen_score": 73.24,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "专用设备",
+            "industry": "汽车",
             "concepts": [],
             "ranking_reason": "动量+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600933",
-            "name": "爱柯迪",
-            "final_score": 69.68,
-            "screen_score": 67.28,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "动量+估值因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 4,
-            "code": "600570",
-            "name": "恒生电子",
-            "final_score": 63.0,
-            "screen_score": 60.6,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "计算机软件",
-            "concepts": [],
-            "ranking_reason": "市值规模+动量因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 5,
-            "code": "300224",
-            "name": "正海磁材",
-            "final_score": 62.23,
-            "screen_score": 61.33,
+            "code": "600320",
+            "name": "振华重工",
+            "final_score": 72.25,
+            "screen_score": 69.55,
             "risk_level": "low",
             "risk_flags": [
               "rsi_overbought"
             ],
-            "industry": "金属非金属新材料",
+            "industry": "通用设备",
             "concepts": [],
-            "ranking_reason": "动量+活跃度因子靠前",
+            "ranking_reason": "活跃度+动量因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "002832",
+            "name": "比音勒芬",
+            "final_score": 72.14,
+            "screen_score": 69.74,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "服装家纺",
+            "concepts": [],
+            "ranking_reason": "动量+低波稳健因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "300454",
+            "name": "深信服",
+            "final_score": 71.35,
+            "screen_score": 70.45,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "计算机软件",
+            "concepts": [],
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1453,69 +1416,74 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600320",
-            "name": "振华重工",
-            "final_score": 83.34,
-            "screen_score": 75.41,
+            "code": "300017",
+            "name": "网宿科技",
+            "final_score": 86.38,
+            "screen_score": 81.64,
             "risk_level": "low",
             "risk_flags": [
-              "rsi_overbought"
+              "估值偏高"
             ],
-            "industry": "通用设备",
+            "industry": "互联网技术",
             "concepts": [],
-            "ranking_reason": "综合得分最高，PB仅1.77，获得主板提质增效政策积极响应",
+            "ranking_reason": "资金净流入1.5亿元且筛选分居首，趋势向上并有算力基础设施逻辑支撑。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "603337",
-            "name": "杰克科技",
-            "final_score": 80.65,
-            "screen_score": 72.74,
+            "code": "600933",
+            "name": "爱柯迪",
+            "final_score": 83.94,
+            "screen_score": 73.24,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "专用设备",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "短线资金关注度高，放量站上均线，动量因子处于领先位置",
+            "ranking_reason": "PE仅19.2倍且获融资客重点加仓，一体化压铸概念资金流入明显。",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "600933",
-            "name": "爱柯迪",
-            "final_score": 78.57,
-            "screen_score": 67.28,
+            "code": "002832",
+            "name": "比音勒芬",
+            "final_score": 78.44,
+            "screen_score": 69.74,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "汽车",
+            "industry": "服装家纺",
             "concepts": [],
-            "ranking_reason": "价值因子高达81.95，PE仅19.02，在汽车板块中具备估值优势",
+            "ranking_reason": "股价创新高且有24亿理财额度充沛现金流，动量因子高达84.2。",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "600570",
-            "name": "恒生电子",
-            "final_score": 71.76,
-            "screen_score": 60.6,
+            "code": "600256",
+            "name": "广汇能源",
+            "final_score": 75.67,
+            "screen_score": 65.95,
             "risk_level": "low",
-            "risk_flags": [],
-            "industry": "计算机软件",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "煤炭",
             "concepts": [],
-            "ranking_reason": "稳定性得分82.15，趋势平稳且技术线型修复良好",
+            "ranking_reason": "PE仅16.5倍且价值因子高达82.95，成交额达16亿元资金深度好。",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "000700",
-            "name": "模塑科技",
-            "final_score": 68.71,
-            "screen_score": 63.52,
+            "code": "300628",
+            "name": "亿联网络",
+            "final_score": 74.71,
+            "screen_score": 68.02,
             "risk_level": "low",
-            "risk_flags": [],
-            "industry": "汽车",
+            "risk_flags": [
+              "rsi_overbought",
+              "RSI超买"
+            ],
+            "industry": "通信设备",
             "concepts": [],
-            "ranking_reason": "动量因子高，但换手率9.84%交易较为活跃",
+            "ranking_reason": "PE仅20.9倍，大涨5.48%展现强劲买盘，均线呈现多头排列。",
             "llm_ranked": false
           }
         ]
@@ -1527,65 +1495,65 @@
         "picks": [
           {
             "rank": 1,
-            "code": "603799",
-            "name": "华友钴业",
-            "final_score": 88.64,
-            "screen_score": 84.24,
+            "code": "002432",
+            "name": "九安医疗",
+            "final_score": 92.06,
+            "screen_score": 87.66,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "稀有金属",
-            "concepts": [],
-            "ranking_reason": "市值规模+流动性因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "002709",
-            "name": "天赐材料",
-            "final_score": 86.49,
-            "screen_score": 84.49,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "金属非金属新材料",
+            "industry": "医疗器械",
             "concepts": [],
             "ranking_reason": "流动性+超跌反转因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 3,
-            "code": "300014",
-            "name": "亿纬锂能",
-            "final_score": 86.15,
-            "screen_score": 84.15,
+            "rank": 2,
+            "code": "002487",
+            "name": "大金重工",
+            "final_score": 88.41,
+            "screen_score": 84.01,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "电源设备",
+            "industry": "金属制品",
+            "concepts": [],
+            "ranking_reason": "超跌反转+流动性因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "000725",
+            "name": "京东方A",
+            "final_score": 88.12,
+            "screen_score": 83.72,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "电子器件",
             "concepts": [],
             "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "300450",
-            "name": "先导智能",
-            "final_score": 81.51,
-            "screen_score": 79.51,
+            "code": "002249",
+            "name": "大洋电机",
+            "final_score": 87.96,
+            "screen_score": 83.56,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "通用设备",
+            "industry": "电机",
             "concepts": [],
-            "ranking_reason": "流动性+超跌反转因子靠前",
+            "ranking_reason": "超跌反转+活跃度因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "601058",
-            "name": "赛轮轮胎",
-            "final_score": 81.48,
-            "screen_score": 79.48,
+            "code": "600699",
+            "name": "均胜电子",
+            "final_score": 87.08,
+            "screen_score": 85.08,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "橡胶制品",
+            "industry": "汽车",
             "concepts": [],
             "ranking_reason": "超跌反转+市值规模因子靠前",
             "llm_ranked": false
@@ -1599,77 +1567,75 @@
         "picks": [
           {
             "rank": 1,
-            "code": "002709",
-            "name": "天赐材料",
-            "final_score": 87.7,
-            "screen_score": 84.49,
+            "code": "002048",
+            "name": "宁波华翔",
+            "final_score": 83.98,
+            "screen_score": 83.63,
             "risk_level": "low",
             "risk_flags": [
-              "盈利增速放缓预期"
+              "板块资金流出"
             ],
-            "industry": "金属非金属新材料",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "最新公告获宁德大单，PE10.1且流动性96.9居池内前列",
+            "ranking_reason": "量比1.92全池领先且跌幅-2.49%小于池中位",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "300274",
-            "name": "阳光电源",
-            "final_score": 79.13,
-            "screen_score": 81.72,
+            "code": "300502",
+            "name": "新易盛",
+            "final_score": 82.8,
+            "screen_score": 83.0,
             "risk_level": "low",
             "risk_flags": [
-              "资金净流出"
+              "高波动"
             ],
-            "industry": "电源设备",
+            "industry": "通信设备",
             "concepts": [],
-            "ranking_reason": "大盘修复载体，但被点名单日资金净流出超亿元",
+            "ranking_reason": "81亿成交流动性全池第一，反转99.6且估值处最低档",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "601918",
-            "name": "新集能源",
-            "final_score": 78.49,
-            "screen_score": 80.64,
+            "code": "002241",
+            "name": "歌尔股份",
+            "final_score": 82.53,
+            "screen_score": 80.06,
             "risk_level": "low",
-            "risk_flags": [
-              "煤价波动"
-            ],
-            "industry": "煤炭",
+            "risk_flags": [],
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "量比1.94承接尚可，行业分散属性有价值",
+            "ranking_reason": "跌幅-1.95%全池最小，稳定性72.2居首",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "601058",
-            "name": "赛轮轮胎",
-            "final_score": 77.79,
-            "screen_score": 79.48,
+            "code": "600699",
+            "name": "均胜电子",
+            "final_score": 82.05,
+            "screen_score": 85.08,
             "risk_level": "low",
             "risk_flags": [
-              "成本波动"
+              "板块资金流出"
             ],
-            "industry": "橡胶制品",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "流动性与稳定性中上，未见利空公告",
+            "ranking_reason": "沪市60余家公司释放利好，反转因子99.6接近满分",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "002440",
-            "name": "闰土股份",
-            "final_score": 77.6,
-            "screen_score": 76.5,
+            "code": "000725",
+            "name": "京东方A",
+            "final_score": 81.93,
+            "screen_score": 83.72,
             "risk_level": "low",
             "risk_flags": [
-              "信息有限"
+              "周期景气待验证"
             ],
-            "industry": "化学制品",
+            "industry": "电子器件",
             "concepts": [],
-            "ranking_reason": "情报有限，按池内中位水平定价",
+            "ranking_reason": "流动性99.3+量比1.66，-2.4%相对抗跌",
             "llm_ranked": false
           }
         ]
@@ -1681,40 +1647,10 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 78.31,
-            "screen_score": 78.01,
-            "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought"
-            ],
-            "industry": "港口航运",
-            "concepts": [],
-            "ranking_reason": "流动性+低波稳健因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 2,
-            "code": "000951",
-            "name": "中国重汽",
-            "final_score": 78.29,
-            "screen_score": 75.19,
-            "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought"
-            ],
-            "industry": "汽车",
-            "concepts": [],
-            "ranking_reason": "估值+活跃度因子靠前",
-            "llm_ranked": false
-          },
-          {
-            "rank": 3,
             "code": "600426",
             "name": "华鲁恒升",
-            "final_score": 77.2,
-            "screen_score": 74.4,
+            "final_score": 79.12,
+            "screen_score": 76.32,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "化肥农药",
@@ -1723,11 +1659,11 @@
             "llm_ranked": false
           },
           {
-            "rank": 4,
+            "rank": 2,
             "code": "600256",
             "name": "广汇能源",
-            "final_score": 76.51,
-            "screen_score": 76.21,
+            "final_score": 78.17,
+            "screen_score": 77.87,
             "risk_level": "low",
             "risk_flags": [
               "rsi_overbought"
@@ -1738,16 +1674,44 @@
             "llm_ranked": false
           },
           {
-            "rank": 5,
+            "rank": 3,
             "code": "600060",
             "name": "海信视像",
-            "final_score": 75.89,
-            "screen_score": 74.09,
+            "final_score": 77.36,
+            "screen_score": 75.56,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "视听器材",
             "concepts": [],
             "ranking_reason": "市值规模+低波稳健因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "002048",
+            "name": "宁波华翔",
+            "final_score": 76.25,
+            "screen_score": 75.05,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "汽车",
+            "concepts": [],
+            "ranking_reason": "流动性+超跌反转因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "600801",
+            "name": "华新建材",
+            "final_score": 75.5,
+            "screen_score": 75.2,
+            "risk_level": "low",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "水泥",
+            "concepts": [],
+            "ranking_reason": "市值规模+活跃度因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1759,81 +1723,76 @@
         "picks": [
           {
             "rank": 1,
-            "code": "600428",
-            "name": "中远海特",
-            "final_score": 80.51,
-            "screen_score": 78.01,
+            "code": "600426",
+            "name": "华鲁恒升",
+            "final_score": 81.19,
+            "screen_score": 76.32,
             "risk_level": "low",
             "risk_flags": [
-              "rsi_overbought",
-              "RSI超买"
+              "资本开支压力"
             ],
-            "industry": "港口航运",
+            "industry": "化肥农药",
             "concepts": [],
-            "ranking_reason": "硬筛分第一+公告干净利好+交运板块获2.13亿资金抢筹，量价估值俱佳",
+            "ranking_reason": "三源公告一致、当日净流入5806万，价值分83且RSI中性未过热",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "000951",
-            "name": "中国重汽",
-            "final_score": 79.61,
-            "screen_score": 75.19,
+            "code": "600060",
+            "name": "海信视像",
+            "final_score": 76.54,
+            "screen_score": 75.56,
             "risk_level": "low",
             "risk_flags": [
-              "rsi_overbought",
-              "乖离偏高"
+              "高位股"
             ],
-            "industry": "汽车",
+            "industry": "视听器材",
             "concepts": [],
-            "ranking_reason": "价值分居前+20日量比1.48放量配合，机构关注度提升",
+            "ranking_reason": "稳定性81、16日整理后缩量回踩，趋势健康不追热",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "688187",
-            "name": "时代电气",
-            "final_score": 76.31,
-            "screen_score": 75.02,
+            "code": "601156",
+            "name": "东航物流",
+            "final_score": 75.95,
+            "screen_score": 70.91,
             "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought",
-              "RSI超买"
-            ],
-            "industry": "轨道交通设备",
+            "risk_flags": [],
+            "industry": "航空机场",
             "concepts": [],
-            "ranking_reason": "公告干净具产业信号，PE17.1与市值容量95.7均衡",
+            "ranking_reason": "价值分81、波动低且无利空，风险收益比占优",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "600060",
-            "name": "海信视像",
-            "final_score": 76.05,
-            "screen_score": 74.09,
+            "code": "600801",
+            "name": "华新建材",
+            "final_score": 73.62,
+            "screen_score": 75.2,
             "risk_level": "low",
             "risk_flags": [
-              "量能偏弱"
+              "rsi_overbought",
+              "超买"
             ],
-            "industry": "视听器材",
+            "industry": "水泥",
             "concepts": [],
-            "ranking_reason": "池内少数未超买标的，估值稳定性与技术结构均衡",
+            "ranking_reason": "60日+26%趋势健康、PE16.7合理，当日仅+0.65%不追热",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600096",
-            "name": "云天化",
-            "final_score": 75.86,
-            "screen_score": 75.26,
+            "code": "002048",
+            "name": "宁波华翔",
+            "final_score": 72.03,
+            "screen_score": 75.05,
             "risk_level": "low",
             "risk_flags": [
-              "rsi_overbought",
-              "周期价格波动"
+              "放量下跌"
             ],
-            "industry": "化肥农药",
+            "industry": "汽车",
             "concepts": [],
-            "ranking_reason": "低涨幅+合理估值+量比1.75温和放量，量价与情报配合最好",
+            "ranking_reason": "价值分83.7池内领先，成交12.7亿充沛便于深研",
             "llm_ranked": false
           }
         ]
@@ -1847,8 +1806,8 @@
             "rank": 1,
             "code": "601169",
             "name": "北京银行",
-            "final_score": 85.58,
-            "screen_score": 81.78,
+            "final_score": 85.19,
+            "screen_score": 81.39,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "银行",
@@ -1860,21 +1819,34 @@
             "rank": 2,
             "code": "600583",
             "name": "海油工程",
-            "final_score": 79.92,
-            "screen_score": 78.52,
+            "final_score": 79.95,
+            "screen_score": 77.35,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "石油天然气",
+            "concepts": [],
+            "ranking_reason": "流动性+活跃度因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 3,
+            "code": "300124",
+            "name": "汇川技术",
+            "final_score": 78.35,
+            "screen_score": 75.75,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "机器人",
             "concepts": [],
             "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 3,
+            "rank": 4,
             "code": "600570",
             "name": "恒生电子",
-            "final_score": 79.42,
-            "screen_score": 78.02,
+            "final_score": 78.16,
+            "screen_score": 76.76,
             "risk_level": "low",
             "risk_flags": [],
             "industry": "计算机软件",
@@ -1883,29 +1855,16 @@
             "llm_ranked": false
           },
           {
-            "rank": 4,
-            "code": "603565",
-            "name": "中谷物流",
-            "final_score": 77.51,
-            "screen_score": 76.11,
-            "risk_level": "low",
-            "risk_flags": [],
-            "industry": "港口航运",
-            "concepts": [],
-            "ranking_reason": "低波稳健+市值规模因子靠前",
-            "llm_ranked": false
-          },
-          {
             "rank": 5,
-            "code": "300759",
-            "name": "康龙化成",
-            "final_score": 77.44,
-            "screen_score": 76.04,
+            "code": "600941",
+            "name": "中国移动",
+            "final_score": 77.78,
+            "screen_score": 76.38,
             "risk_level": "low",
             "risk_flags": [],
-            "industry": "生物医药",
+            "industry": "通信运营",
             "concepts": [],
-            "ranking_reason": "流动性+市值规模因子靠前",
+            "ranking_reason": "市值规模+流动性因子靠前",
             "llm_ranked": false
           }
         ]
@@ -1917,79 +1876,67 @@
         "picks": [
           {
             "rank": 1,
-            "code": "601997",
-            "name": "贵阳银行",
-            "final_score": 80.14,
-            "screen_score": 77.57,
+            "code": "300124",
+            "name": "汇川技术",
+            "final_score": 85.05,
+            "screen_score": 75.75,
             "risk_level": "low",
-            "risk_flags": [
-              "板块资金流出"
-            ],
-            "industry": "银行",
+            "risk_flags": [],
+            "industry": "机器人",
             "concepts": [],
-            "ranking_reason": "价值分89.5全池第一，且入选强势股5日主力净流入名单",
+            "ranking_reason": "成交量缩至0.88，回踩20日线1.51%，趋势保持完好且流动性极佳",
             "llm_ranked": false
           },
           {
             "rank": 2,
             "code": "600583",
             "name": "海油工程",
-            "final_score": 76.71,
-            "screen_score": 78.52,
+            "final_score": 83.61,
+            "screen_score": 77.35,
             "risk_level": "low",
-            "risk_flags": [
-              "回踩不充分",
-              "油价波动"
-            ],
+            "risk_flags": [],
             "industry": "石油天然气",
             "concepts": [],
-            "ranking_reason": "情报面全池最强：连续5日主力净流入且行业资金净流入4.26亿",
+            "ranking_reason": "板块资金净流入明显，20日整理后回调至支撑区",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "603565",
-            "name": "中谷物流",
-            "final_score": 76.47,
-            "screen_score": 76.11,
+            "code": "600570",
+            "name": "恒生电子",
+            "final_score": 82.86,
+            "screen_score": 76.76,
             "risk_level": "low",
-            "risk_flags": [
-              "运价周期"
-            ],
-            "industry": "港口航运",
+            "risk_flags": [],
+            "industry": "计算机软件",
             "concepts": [],
-            "ranking_reason": "20日平台整理+缩量+无利空线索，技术画像与策略最贴合之一",
+            "ranking_reason": "60日涨幅近30%后缩量回调（量比0.75），回调幅度适中",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "300759",
-            "name": "康龙化成",
-            "final_score": 74.73,
-            "screen_score": 76.04,
+            "code": "600941",
+            "name": "中国移动",
+            "final_score": 81.43,
+            "screen_score": 76.38,
             "risk_level": "low",
-            "risk_flags": [
-              "高估值"
-            ],
-            "industry": "生物医药",
+            "risk_flags": [],
+            "industry": "通信运营",
             "concepts": [],
-            "ranking_reason": "缩量明显但距20日突破位-6.3%回调偏深",
+            "ranking_reason": "巨头架构稳固，量比1.01，回调至20日线2.01%，无利空干扰",
             "llm_ranked": false
           },
           {
             "rank": 5,
-            "code": "600570",
-            "name": "恒生电子",
-            "final_score": 74.41,
-            "screen_score": 78.02,
+            "code": "000997",
+            "name": "新大陆",
+            "final_score": 79.09,
+            "screen_score": 72.15,
             "risk_level": "low",
-            "risk_flags": [
-              "高位高估值",
-              "回踩不充分"
-            ],
-            "industry": "计算机软件",
+            "risk_flags": [],
+            "industry": "电子设备制造",
             "concepts": [],
-            "ranking_reason": "产业逻辑与资金共振强，但60日+30.2%且距MA20达7.8%回踩不充分",
+            "ranking_reason": "量比0.86且20日量比仅0.5936，属于典型极度缩量洗盘形态",
             "llm_ranked": false
           }
         ]
@@ -2001,58 +1948,69 @@
         "picks": [
           {
             "rank": 1,
-            "code": "603927",
-            "name": "中科软",
-            "final_score": 82.65,
-            "screen_score": 80.45,
+            "code": "300073",
+            "name": "当升科技",
+            "final_score": 74.72,
+            "screen_score": 76.22,
             "risk_level": "low",
-            "risk_flags": [],
-            "industry": "计算机软件",
+            "risk_flags": [
+              "rsi_overbought"
+            ],
+            "industry": "金属非金属新材料",
             "concepts": [],
             "ranking_reason": "流动性+市值规模因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "002649",
-            "name": "博彦科技",
-            "final_score": 74.59,
-            "screen_score": 77.39,
+            "code": "300678",
+            "name": "中科信息",
+            "final_score": 73.5,
+            "screen_score": 71.3,
             "risk_level": "low",
-            "risk_flags": [
-              "portfolio_sector_concentration:科技电子"
-            ],
+            "risk_flags": [],
             "industry": "计算机软件",
             "concepts": [],
-            "ranking_reason": "活跃度+动量因子靠前",
+            "ranking_reason": "动量+流动性因子靠前",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "300248",
-            "name": "新开普",
-            "final_score": 61.35,
-            "screen_score": 69.15,
+            "code": "002935",
+            "name": "天奥电子",
+            "final_score": 73.12,
+            "screen_score": 73.12,
             "risk_level": "low",
-            "risk_flags": [
-              "portfolio_sector_concentration:科技电子"
-            ],
-            "industry": "计算机软件",
+            "risk_flags": [],
+            "industry": "航空航天装备",
+            "concepts": [],
+            "ranking_reason": "流动性+市值规模因子靠前",
+            "llm_ranked": false
+          },
+          {
+            "rank": 4,
+            "code": "301331",
+            "name": "恩威医药",
+            "final_score": 71.26,
+            "screen_score": 69.06,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "中药生产",
             "concepts": [],
             "ranking_reason": "活跃度+动量因子靠前",
             "llm_ranked": false
           },
           {
-            "rank": 4,
-            "code": "300847",
-            "name": "中船汉光",
-            "final_score": 58.39,
-            "screen_score": 59.89,
+            "rank": 5,
+            "code": "300389",
+            "name": "艾比森",
+            "final_score": 67.96,
+            "screen_score": 67.26,
             "risk_level": "low",
             "risk_flags": [
               "rsi_overbought"
             ],
-            "industry": "计算机硬件",
+            "industry": "光电子器件",
             "concepts": [],
             "ranking_reason": "活跃度+动量因子靠前",
             "llm_ranked": false
@@ -2066,122 +2024,122 @@
         "picks": [
           {
             "rank": 1,
-            "code": "603927",
-            "name": "中科软",
-            "final_score": 83.47,
-            "screen_score": 80.45,
+            "code": "300073",
+            "name": "当升科技",
+            "final_score": 80.43,
+            "screen_score": 76.22,
             "risk_level": "low",
             "risk_flags": [
-              "估值偏高",
-              "单日大涨后短线过热"
+              "rsi_overbought"
             ],
-            "industry": "计算机软件",
+            "industry": "金属非金属新材料",
             "concepts": [],
-            "ranking_reason": "自身主力净流入6565万叠加概念板块双日净流入，信号分89.2与突破幅度均居首",
+            "ranking_reason": "放量8.9%大阳突破，横盘12日结构健康，3亿元投建固态电池获资金抢筹。",
             "llm_ranked": false
           },
           {
             "rank": 2,
-            "code": "002649",
-            "name": "博彦科技",
-            "final_score": 71.43,
-            "screen_score": 77.39,
+            "code": "300678",
+            "name": "中科信息",
+            "final_score": 77.98,
+            "screen_score": 71.3,
             "risk_level": "low",
-            "risk_flags": [
-              "PE149估值压力",
-              "关联概念资金净流出",
-              "portfolio_sector_concentration:科技电子"
-            ],
+            "risk_flags": [],
             "industry": "计算机软件",
             "concepts": [],
-            "ranking_reason": "技术形态强但关联概念小红书/语音资金净流出，板块联动弱于前两名",
+            "ranking_reason": "横盘17日后量比达到4.9，随信创及鲲鹏概念板块大涨完成顺势突破。",
             "llm_ranked": false
           },
           {
             "rank": 3,
-            "code": "300248",
-            "name": "新开普",
-            "final_score": 63.09,
-            "screen_score": 69.15,
+            "code": "301331",
+            "name": "恩威医药",
+            "final_score": 74.23,
+            "screen_score": 69.06,
             "risk_level": "low",
-            "risk_flags": [
-              "小盘流动性偏弱",
-              "突破幅度较浅",
-              "portfolio_sector_concentration:科技电子"
-            ],
-            "industry": "计算机软件",
+            "risk_flags": [],
+            "industry": "中药生产",
             "concepts": [],
-            "ranking_reason": "概念共振有双源确认加自有资金流入，联动质量优于博彦的概念流出",
+            "ranking_reason": "突破前横盘12日，动量领先且与九州通达成战略合作形成利好。",
             "llm_ranked": false
           },
           {
             "rank": 4,
-            "code": "300847",
-            "name": "中船汉光",
-            "final_score": 57.84,
-            "screen_score": 59.89,
+            "code": "002935",
+            "name": "天奥电子",
+            "final_score": 71.67,
+            "screen_score": 73.12,
             "risk_level": "low",
-            "risk_flags": [
-              "rsi_overbought",
-              "RSI超买",
-              "放量滞涨K线偏弱"
-            ],
-            "industry": "计算机硬件",
+            "risk_flags": [],
+            "industry": "航空航天装备",
             "concepts": [],
-            "ranking_reason": "信号分66最低且RSI超买、突破日实体仅1.34%放量滞涨迹象，居末位",
+            "ranking_reason": "量比2.49且突破半年线，但横盘不足10日，题材澄清减弱炒作空间。",
+            "llm_ranked": false
+          },
+          {
+            "rank": 5,
+            "code": "002040",
+            "name": "南京港",
+            "final_score": 61.81,
+            "screen_score": 59.35,
+            "risk_level": "low",
+            "risk_flags": [],
+            "industry": "港口航运",
+            "concepts": [],
+            "ranking_reason": "横盘20日极度充分且PB仅1.07，量比8.42凸显资金关注。",
             "llm_ranked": false
           }
         ]
       }
     ],
     "skeptic": {
-      "date": "2026-12-29",
-      "model": "glm-5.3-flash",
+      "date": "2026-12-30",
+      "model": "gemini-3.6-flash",
       "status": "ok",
-      "overall": "名为双策略共振，实则8只中6只仅单策略入选；银行名义分散实为同质拥挤且板块已两度主力流出，软件仓位踩在AI自报的动量拥挤点上，还有入选理由与得分数据自相矛盾，这是打分结果的拼接而非经得起交叉验证的共识。",
+      "overall": "一句话总评：冰点格局下策略逻辑存在严重矛盾，「低波」标的振幅过高名不副实，高估值追高与弱势回踩极易演变为破位诱多与周期陷阱。",
       "items": [
         {
-          "code": "601997",
-          "attack": "PB0.32、PE4.5的深度折价在银行股上通常是市场对资产质量与息差的定价而非白捡的便宜，AI自己已提示银行板块两度主力流出、池内银行高达13-15席，再买银行是把拥挤当低估；个股「主力5日净流入」与板块流出并存，可能只是板块内资金腾挪。",
-          "invalidator": "银行板块再现单日主力净流出且贵阳银行收盘跌破本次缩量回踩低点3%以上，或其自身5日主力净流入转为净流出。"
+          "code": "002048",
+          "attack": "量比1.92配合-2.49%跌幅属于典型的「放量下跌」，且简报已明确提示板块资金流出，硬解释为「超跌反转」站不住脚。",
+          "invalidator": "股价跌破前低或板块资金持续呈净流出状态。"
         },
         {
-          "code": "600570",
-          "attack": "综合得分71.8是名单里最低却被当共识主推；PE35.2、PB4.71谈不上便宜，「稳定性82.15」只说明波动小不代表有上行空间，而计算机软件正是AI标记的第一大拥挤行业，拥挤板块里的缩量回踩常是缩量阴跌的开始。",
-          "invalidator": "计算机软件板块单日主力转为净流出，且恒生电子收盘跌破回踩平台低点5%以上，趋势与回踩逻辑同时失效。"
+          "code": "600933",
+          "attack": "PE 19.3倍在汽车板块中并不具备绝对低估优势（远高于同行宁波华翔的13.3倍），在汽车板块集中度风险显现时，所谓的「稳定因子」抗风险能力堪忧。",
+          "invalidator": "股价跌破近期趋势支撑线或汽车板块出现群体性大幅回撤。"
         },
         {
-          "code": "002709",
-          "attack": "PE10.1配PB2.32隐含当期ROE约23%，周期材料股的低PE更可能出现在盈利顶部而非底部；唯一依据是宁德大单这一公告催化，单策略入选且无订单金额等数字支撑，公告驱动的跳空最易一日游。",
-          "invalidator": "冲高后放量收阴或收盘跌回公告前一日收盘价即证伪；后续披露的订单金额或交付口径低于公告表述亦证伪。"
+          "code": "600060",
+          "attack": "被「低波质量」策略选中，但20日振幅高达19.16%严重背离低波属性，叠加MR概念资金流出，存在明显的策略标签失真。",
+          "invalidator": "MR概念资金流出进一步扩大或20日振幅突破20%。"
         },
         {
-          "code": "601166",
-          "attack": "入选理由全是静态因子（估值84.4、流动性95.2、规模91.9），没有任何催化与时点信息；它与贵阳银行构成同一组合的双重银行暴露，而蓝筹收益质量池银行已占15席、板块资金两度流出，所谓分散是假的。",
-          "invalidator": "银行板块主力净流出扩大且兴业银行收盘创20日新低，或息差、资产质量、分红指引出现下修信号。"
+          "code": "600801",
+          "attack": "入选「低波」却拥有20.82%的高振幅，且简报明确提示RSI已处于超买偏热状态，在情绪冰点期极易引发获利盘砸盘踩踏。",
+          "invalidator": "RSI指标高位死叉拐头向下或股价回踩跌破振幅区间下沿。"
+        },
+        {
+          "code": "300017",
+          "attack": "PE高达63.5倍、PB 4.7倍，在短线溢价为负（-1.25%）的冰点市场中，追高高估值科技趋势股极易遭遇资金兑现打压。",
+          "invalidator": "1.5亿元单日净流入转为大幅净流出或股价跌破5日均线。"
+        },
+        {
+          "code": "002738",
+          "attack": "周期性稀有金属板块的低估值（PE 12.6倍）极可能是周期景气高点的「估值陷阱」，且面临新能源资源板块同步回撤的集中度风险。",
+          "invalidator": "板块资金出现大幅净流出或股价跌破近期整理箱体下沿。"
         },
         {
           "code": "601117",
-          "attack": "双低规则重合度仅42.9%说明策略间分歧不小，所谓「唯一重大合同催化」对建筑施工股是常规新闻而非稀缺信息，PB0.63的折价对应应收账款与减值的行业常态，单日行业资金净流入样本太短撑不起「强于银行」的结论。",
-          "invalidator": "合同热度消退后收盘跌破公告日开盘价3%以上，且建筑行业资金由净流入转为净流出。"
+          "attack": "依赖订单消息刺激的突破放量，在全市场仅24.48%上涨的冰点环境下，流动性不足极易导致突破演变为「一日游」诱多。",
+          "invalidator": "次日收盘价跌回突破点下方或高位成交量剧烈萎缩。"
         },
         {
-          "code": "603927",
-          "attack": "PE62倍叠加信号分89.2最高、突破幅度居首，买入的是当天全市场最热的一笔，候选池11/30集中于软件、单日中位涨5.29%，正是AI自报的动量拥挤点；单日6565万主力净流入不足以区分建仓与短炒对倒。",
-          "invalidator": "突破后两日内缩量滞涨或主力资金转为净流出，收盘跌回突破前平台上沿（缺口回补）即确认假突破。"
-        },
-        {
-          "code": "600320",
-          "attack": "入选理由称「综合得分最高」与数据直接矛盾，天赐87.7、兴业85.9都比它83.3高，理由本身失真；PE29.1在通用设备里并不算低，「PB仅1.77」是相对话术，催化只是无法量化的政策叙事。",
-          "invalidator": "政策叙事退潮，收盘连续两日跌破20日均线且成交量放大，趋势质量逻辑即告失效。"
-        },
-        {
-          "code": "002352",
-          "attack": "「情报最干净」「业绩改善型催化」没有给出任何数字或具体事件，属于无法验证的空洞理由；市值容量98.8全场第一暗示它是为大资金容量而选而非为弹性而选，81.6的得分在名单内也偏低，低波质量在温和普涨日大概率跑输。",
-          "invalidator": "后续业绩披露未兑现「业绩改善」的表述，或放量跌破近20日箱体下轨，催化与低波假设同时证伪。"
+          "code": "300124",
+          "attack": "PE 30.1倍且PB高达4.06倍缺乏安全边际，在市场中位数收益-1.79%的弱势下，距离20日线仅1.51%的「缩量回踩」极易直接演变成破位下行。",
+          "invalidator": "股价放量跌破20日均线（下破幅度超过1.51%）。"
         }
       ],
-      "generated_at": "2026-12-29T19:37:03+08:00"
+      "generated_at": "2026-12-30T19:07:05+08:00"
     }
   },
   "position": {
@@ -46386,31 +46344,31 @@
     "yesterday_status": "正常"
   },
   "regime": {
-    "date": "2026-12-29",
-    "state": "ranging",
-    "label": "震荡",
-    "reason": "上证收于20日线下方，上涨家数占比62%",
-    "brake_factor": 0.8,
-    "raw_state": "ranging",
+    "date": "2026-12-30",
+    "state": "nervous",
+    "label": "紧张",
+    "reason": "上证收于20日线下方，上涨家数占比24%，跌停54家",
+    "brake_factor": 0.5,
+    "raw_state": "nervous",
     "calm_streak": 0,
     "status": "ok",
     "metrics": {
-      "index_date": "2026-12-29",
-      "index_close": 3562.5,
-      "ma20": 3614.46,
+      "index_date": "2026-12-30",
+      "index_close": 3583.57,
+      "ma20": 3610.25,
       "above_ma20": false,
-      "chg_1d_pct": 0.25,
-      "chg_5d_pct": -1.13,
-      "vol_20d_pct": 0.5,
-      "breadth_date": "2026-12-29",
-      "advance_ratio_pct": 62.2,
-      "up_count": 3471,
-      "down_count": 1954,
-      "limit_up_count": 67,
-      "limit_down_count": 24,
+      "chg_1d_pct": 0.59,
+      "chg_5d_pct": 0.14,
+      "vol_20d_pct": 0.51,
+      "breadth_date": "2026-12-30",
+      "advance_ratio_pct": 24.4,
+      "up_count": 1365,
+      "down_count": 4130,
+      "limit_up_count": 48,
+      "limit_down_count": 54,
       "index_source": "sina",
-      "seal_rate_pct": 75.95
+      "seal_rate_pct": 67.21
     },
-    "generated_at": "2026-12-30T02:55:47+08:00"
+    "generated_at": "2026-12-30T19:07:27+08:00"
   }
 }
