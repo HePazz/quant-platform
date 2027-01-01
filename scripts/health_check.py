@@ -47,19 +47,23 @@ import json
 import os
 import urllib.error
 import urllib.request
-from datetime import date as date_cls, datetime, timedelta
+from datetime import date as date_cls, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from common import (
+    is_trading_day,
+    last_trading_day,
     load_json,
     now_cst_iso,
+    prev_trading_day,
     repo_root,
     save_json,
     setup_logging,
     today_cst,
+    trading_days_between,
 )
-from market_regime import FRESH_DAYS as REGIME_FRESH_DAYS
+from market_regime import FRESH_TRADING_GAP as REGIME_FRESH_GAP
 
 log = setup_logging("health_check")
 
@@ -118,34 +122,11 @@ def _as_date(value) -> str | None:
     return value
 
 
-def _is_weekend(trade_date: str) -> bool:
-    """trade_date 是周六/周日。周末重建（手动或迟到定时）时多项检查
-    按日历日比会误报：AI 最后日期是周五 < 周六、5 趟 run 今天没跑、
-    竞价池还是周五的。2026-12-13 凌晨的健康提示就是这么来的，
-    一直挂到周一晚上重建才刷新。"""
-    try:
-        return date_cls.fromisoformat(trade_date).weekday() >= 5
-    except ValueError:
-        return False
-
-
-def _last_weekday(trade_date: str) -> str:
-    """trade_date 当天或之前最近的工作日（周六→周五，周日→周五）。"""
-    try:
-        day = date_cls.fromisoformat(trade_date)
-    except ValueError:
-        return trade_date
-    while day.weekday() >= 5:
-        day -= timedelta(days=1)
-    return day.isoformat()
-
-
-def _prev_weekday(trade_date: str) -> str:
-    """trade_date 之前最近的工作日（周一→上周五）。"""
-    day = date_cls.fromisoformat(trade_date) - timedelta(days=1)
-    while day.weekday() >= 5:
-        day -= timedelta(days=1)
-    return day.isoformat()
+def _is_non_trading(trade_date: str) -> bool:
+    """trade_date 不是交易日（周末或法定休市）。2027-01-01 修：旧版
+    只认周末，元旦周五休市被当交易日，竞价池/AI/5 趟 run 全按
+    "今天该跑"判，假问题还被时点抑制藏住、总状态显示正常。"""
+    return not is_trading_day(trade_date)
 
 
 def _ai_last_date_from_picks(picks: dict | None) -> str | None:
@@ -198,7 +179,8 @@ def _ai_last_date_from_track(track_record: dict | None) -> str | None:
 
 
 def _prev_snapshot(data_dir: Path, trade_date: str) -> tuple[str | None, dict | None]:
-    """最近一次 days 快照（4 天内；覆盖周五→周一）。返回（日期，快照）。"""
+    """最近一次 days 快照（与检查日之间隔 ≤2 个交易日；覆盖周末和
+    长假，春节后首日还能拿到假期前快照）。返回（日期，快照）。"""
     days_dir = data_dir / "days"
     if not days_dir.is_dir():
         return None, None
@@ -211,8 +193,8 @@ def _prev_snapshot(data_dir: Path, trade_date: str) -> tuple[str | None, dict | 
         day = _as_date(path.name[: -len(".json")])
         if not day:
             continue
-        delta = (today - date_cls.fromisoformat(day)).days
-        if 1 <= delta <= 4:
+        missed = trading_days_between(day, trade_date)
+        if day < trade_date and missed is not None and missed <= 2:
             candidates.append((day, path))
     if not candidates:
         return None, None
@@ -558,9 +540,10 @@ def _check_auction_pool_stale(
 
 def _check_regime_fresh(data_dir: Path, trade_date: str) -> dict:
     """市场状态（regime.json）是否新鲜：market_regime.py 失败时 exit 0
-    不拖垮重建，靠这里兜底告警。缺失或停更超过 FRESH_DAYS 天算有问题
-    （刹车会静默失效）；单源降级（status=degraded）状态照常产出，
-    只在 detail 里注明，不算问题。"""
+    不拖垮重建，靠这里兜底告警。缺失、或与检查日之间隔超过
+    REGIME_FRESH_GAP 个交易日算有问题（刹车会静默失效；长假不算
+    停更）；单源降级（status=degraded）状态照常产出，只在 detail
+    里注明，不算问题。"""
     regime = load_json(data_dir / "regime.json")
     if not isinstance(regime, dict) or not regime.get("date"):
         return {
@@ -569,11 +552,8 @@ def _check_regime_fresh(data_dir: Path, trade_date: str) -> dict:
             "detail": "市场状态文件缺失（regime.json 不存在），刹车未生效",
         }
     regime_date = str(regime["date"])
-    try:
-        gap = (date_cls.fromisoformat(trade_date) - date_cls.fromisoformat(regime_date)).days
-    except ValueError:
-        gap = REGIME_FRESH_DAYS + 1
-    if gap > REGIME_FRESH_DAYS or gap < 0:
+    missed = trading_days_between(regime_date, trade_date)
+    if missed is None or missed > REGIME_FRESH_GAP:
         return {
             "status": "有问题",
             "regime_date": regime_date,
@@ -616,8 +596,8 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     prev_health = _prev_health(data_dir, trade_date)
     prev_status = prev_health.get("status") if isinstance(prev_health, dict) else None
 
-    weekend = _is_weekend(trade_date)
-    last_weekday = _last_weekday(trade_date)
+    non_trading = _is_non_trading(trade_date)
+    last_trading = last_trading_day(trade_date)
 
     # 时点判断（2026-12-29 修）：健康检查正常在 19:22 重建里跑，但
     # GitHub 迟到定时凌晨也能把它带起来（05:45 实测）。那时今天的
@@ -628,7 +608,7 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     minutes = now.hour * 60 + now.minute
 
     def not_due(key: str) -> bool:
-        if not is_today or weekend:
+        if not is_today or non_trading:
             return False
         due_h, due_m = RUN_DUE[key]
         return minutes < due_h * 60 + due_m
@@ -637,7 +617,7 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     # 周末按最近工作日比：AI 最后日期是周五就是正常，不是停更。
     # 工作日选股到点（19:00）之前，AI 最新只能是上一个工作日的，
     # 基准同样退到上一个工作日；真停更昨晚已报过，不重复误报。
-    ai_expected = _prev_weekday(trade_date) if not_due("picks") else last_weekday
+    ai_expected = prev_trading_day(trade_date) if not_due("picks") else last_trading
     checks["ai_track_stale"] = _check_ai_track_stale(latest, prev_health, ai_expected)
     checks["llm_degraded"] = _check_llm_degraded(latest)
     checks["reports_missing"] = _check_reports_missing(latest)
@@ -676,9 +656,15 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     # 周末看到的降级是周五选股的旧账（周五健康检查已报过），不重复报；
     # 周末手动 force 跑出的新选股降级（picks 日期晚于最近工作日）照报。
     picks_date = _as_date((latest.get("picks") or {}).get("trade_date")) if isinstance(latest.get("picks"), dict) else None
-    weekend_old_picks = weekend and (picks_date is None or picks_date <= last_weekday)
-    if llm["status"] == "有问题" and not weekend_old_picks:
+    holiday_old_picks = non_trading and (picks_date is None or picks_date <= last_trading)
+    if llm["status"] == "有问题" and not holiday_old_picks:
         problems.append(llm["detail"].split("（")[0])
+    elif llm["status"] == "有问题":
+        # 被抑制的问题不许在 checks 里留"有问题"、总状态却显示正常
+        # （2027-01-01 实测：竞价池过期标了有问题，警告为空）。抑制
+        # 就把单项一并降为正常并写明原因，真问题照常上浮。
+        llm["status"] = STATUS_OK
+        llm["detail"] += "（休市期间是上一交易日的旧账，不计入总状态）"
     elif llm["status"] == STATUS_UNKNOWN:
         unknowns.append("AI 降级未知")
     rep = checks["reports_missing"]
@@ -687,12 +673,16 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     elif rep["status"] == STATUS_UNKNOWN:
         unknowns.append("研报未知")
     pool = checks["auction_pool_stale"]
-    # 周末竞价池本来就是周五的，不算过期（工作日已报过的也不重复）。
-    # 今天竞价到点前，池子还是昨天的竞价，昨晚已查过，不重复报。
-    if pool["status"] == "有问题" and not weekend and not not_due("auction"):
+    # 休市日竞价池本来就是上一交易日的，不算过期（交易日已报过的
+    # 也不重复）。今天竞价到点前，池子还是昨天的竞价，昨晚已查过，
+    # 不重复报。被抑制时单项同步降为正常并写明原因（同上）。
+    if pool["status"] == "有问题" and not non_trading and not not_due("auction"):
         problems.append(
             f"竞价池过期（用的 {pool.get('picks_trade_date')}，昨天最新 {pool.get('expected_picks_date')}）"
         )
+    elif pool["status"] == "有问题":
+        pool["status"] = STATUS_OK
+        pool["detail"] += "（休市/竞价未到点，池子等下一交易日早上才换，不计入总状态）"
     elif pool["status"] == STATUS_UNKNOWN:
         unknowns.append("竞价池未知")
     regime_check = checks["regime_fresh"]
@@ -703,8 +693,8 @@ def compute(data_dir: Path, trade_date: str, runs_json: str | None, now: datetim
     for key, entry in runs.items():
         if entry["status"] == "失败":
             problems.append(f"{RUN_CN[key]}失败")
-        elif entry["status"] == "未找到" and not weekend and not not_due(key):
-            # 周末本来就不跑这 5 趟，没找到是正常；真跑了且失败照报。
+        elif entry["status"] == "未找到" and not non_trading and not not_due(key):
+            # 休市日本来就不跑这 5 趟，没找到是正常；真跑了且失败照报。
             # 没到点的趟次没找到同样正常（凌晨误报就是这么来的）。
             problems.append(f"{RUN_CN[key]}今天没跑")
         elif entry["status"] == STATUS_UNKNOWN:

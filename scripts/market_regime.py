@@ -45,10 +45,18 @@ import os
 import time
 import urllib.parse
 import urllib.request
-from datetime import date as date_cls
 from pathlib import Path
 
-from common import load_json, now_cst_iso, repo_root, save_json, setup_logging, today_cst
+from common import (
+    load_json,
+    now_cst_iso,
+    prev_trading_day,
+    repo_root,
+    save_json,
+    setup_logging,
+    today_cst,
+    trading_days_between,
+)
 
 log = setup_logging("market_regime")
 
@@ -71,8 +79,11 @@ STATE_BY_SEVERITY = {v: k for k, v in SEVERITY.items()}
 # 平稳要求的波动上限：20 日日收益标准差（%/日）。A 股指数平时约
 # 0.8–1.5，超过 1.2 算波动偏高，不给平稳。
 VOL_CALM_MAX_PCT = 1.2
-# 数据新鲜度：指数/宽度日期距运行日超过这么多天就当没有（覆盖周末+1 天假）。
+# 数据新鲜度（自然日，旧口径保留兼容）：实际判定已改按交易日——
+# 数据日与运行日之间隔超过 FRESH_TRADING_GAP 个交易日就当没有。
+# 旧自然日 4 天在春节长假后首日（隔 11 个自然日）会把刹车误杀。
 FRESH_DAYS = 4
+FRESH_TRADING_GAP = 2
 HISTORY_KEEP = 60
 
 SINA_BASE_DEFAULT = (
@@ -226,7 +237,46 @@ def metrics_from_breadth(breadth: dict) -> dict:
         "down_count": down,
         "limit_up_count": breadth.get("limit_up_count"),
         "limit_down_count": breadth.get("limit_down_count"),
+        "breadth_source": breadth.get("source"),
     }
+
+
+def _breadth_from_picks_report(
+    data_dir: Path, index_date: str | None, trade_date: str
+) -> dict | None:
+    """宽度爬虫挂了时的兜底：选股侧 report.json 的大盘统计。
+
+    2026-12-31 东财 502 + 新浪 SSL 超时，market_breadth.json 写出
+    complete=false、计数全空，刹车被迫单源降级；同一天 AlphaSift
+    报告里有完整涨跌家数（上涨占比 85.3%），接过来用。只认与指数
+    同一天的报告（指数也拿不到时认运行日/上一交易日的），日期对不
+    上宁可不用，避免混天判定。
+    """
+    candidates = [index_date] if index_date else [trade_date, prev_trading_day(trade_date)]
+    for day in candidates:
+        if not day:
+            continue
+        report = load_json(data_dir / "picks" / day / "report.json")
+        if not isinstance(report, dict):
+            continue
+        mr = report.get("market_regime")
+        if not isinstance(mr, dict):
+            continue
+        if mr.get("trade_date") and str(mr["trade_date"]) != day:
+            continue
+        up, down = mr.get("advancing_count"), mr.get("declining_count")
+        if not isinstance(up, (int, float)) or not isinstance(down, (int, float)):
+            continue
+        return {
+            "date": day,
+            "up_count": up,
+            "down_count": down,
+            "flat_count": mr.get("flat_count"),
+            "limit_up_count": mr.get("limit_up_count"),
+            "limit_down_count": mr.get("limit_down_count"),
+            "source": "picks_report",
+        }
+    return None
 
 
 # ---------------------------------------------------------------- 指数抓取
@@ -296,13 +346,6 @@ def fetch_index_closes() -> tuple[list[tuple[str, float]] | None, str | None]:
 
 # ---------------------------------------------------------------- 组装
 
-def _date_gap(later: str, earlier: str) -> int | None:
-    try:
-        return (date_cls.fromisoformat(later) - date_cls.fromisoformat(earlier)).days
-    except (TypeError, ValueError):
-        return None
-
-
 def build_regime(
     data_dir: Path,
     trade_date: str,
@@ -313,11 +356,9 @@ def build_regime(
     closes, index_source = index_data if index_data is not None else fetch_index_closes()
     index_metrics = metrics_from_index(closes or [])
     index_date = index_metrics.get("index_date")
+    index_missed = trading_days_between(index_date, trade_date) if index_date else None
     index_ok = bool(
-        closes
-        and index_date
-        and (_date_gap(trade_date, index_date) is not None)
-        and 0 <= _date_gap(trade_date, index_date) <= FRESH_DAYS
+        closes and index_date and index_missed is not None and index_missed <= FRESH_TRADING_GAP
     )
     if closes and not index_ok:
         log.warning("上证指数日线日期 %s 与运行日 %s 对不上，弃用指数源", index_date, trade_date)
@@ -328,8 +369,8 @@ def build_regime(
     breadth_metrics: dict = {}
     breadth_ok = False
     if isinstance(breadth, dict) and breadth.get("date"):
-        gap = _date_gap(trade_date, str(breadth["date"]))
-        if gap is not None and 0 <= gap <= FRESH_DAYS:
+        gap = trading_days_between(str(breadth["date"]), trade_date)
+        if gap is not None and gap <= FRESH_TRADING_GAP:
             if index_ok and str(breadth["date"]) != index_date:
                 # 宽度和指数不是同一天（比如 DSA 那趟挂了、宽度停在昨天），
                 # 混着判会判错，宁可单源降级。
@@ -340,6 +381,16 @@ def build_regime(
             else:
                 breadth_metrics = metrics_from_breadth(breadth)
                 breadth_ok = breadth_metrics.get("advance_ratio_pct") is not None
+
+    if not breadth_ok:
+        fallback = _breadth_from_picks_report(
+            data_dir, index_date if index_ok else None, trade_date
+        )
+        if fallback is not None:
+            breadth_metrics = metrics_from_breadth(fallback)
+            breadth_ok = breadth_metrics.get("advance_ratio_pct") is not None
+            if breadth_ok:
+                log.info("宽度改用选股报告的大盘统计（%s）", fallback["date"])
 
     if not index_ok and not breadth_ok:
         log.warning("指数与宽度两路数据都拿不到，本次不更新市场状态")
@@ -396,8 +447,9 @@ def build_regime(
 
 
 def load_brake(data_dir: Path, trade_date: str) -> dict | None:
-    """给 position / auction 用的刹车读取：regime.json 存在且日期在
-    FRESH_DAYS 天内才生效，返回 {state, label, factor, regime_date}；
+    """给 position / auction 用的刹车读取：regime.json 存在且与运行日
+    之间隔不超过 FRESH_TRADING_GAP 个交易日才生效（长假不算过期，
+    春节后首日刹车照常），返回 {state, label, factor, regime_date}；
     缺失/过期/损坏返回 None（调用方按无刹车处理，行为与旧版一致）。"""
     regime = load_json(data_dir / "regime.json")
     if not isinstance(regime, dict):
@@ -406,8 +458,8 @@ def load_brake(data_dir: Path, trade_date: str) -> dict | None:
     regime_date = regime.get("date")
     if state not in BRAKE_FACTORS or not regime_date:
         return None
-    gap = _date_gap(trade_date, str(regime_date))
-    if gap is None or not (0 <= gap <= FRESH_DAYS):
+    missed = trading_days_between(str(regime_date), trade_date)
+    if missed is None or missed > FRESH_TRADING_GAP:
         return None
     return {
         "state": state,
