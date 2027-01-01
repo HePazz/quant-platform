@@ -10,7 +10,8 @@ import json
 import logging
 import os
 import sys
-from datetime import datetime
+from datetime import date as _date
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -193,3 +194,72 @@ def strategy_section(cfg: dict, name: str) -> dict:
     if not isinstance(section, dict):
         raise ValueError(f"策略配置 [{name}] 不是映射")
     return section
+
+
+# ---------------------------------------------------------------- 交易日历
+# 2027 年沪深北交易所休市（证监办发〔2026〕105号，2026-12-23 公告）。
+# 只列工作日休市，周末由 weekday 判断。每年公告后更新此表；表外年份
+# 退化为只按周末判断，长假后可能误报过期，属已知限制（健康检查的
+# 休市抑制、竞价过期提醒、刹车新鲜度都靠它，2027-01-01 加入）。
+A_SHARE_HOLIDAYS = {
+    "2027-01-01",  # 元旦
+    "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10",
+    "2027-02-11", "2027-02-12",  # 春节（2-05 至 2-13 休市，2-15 开市）
+    "2027-04-05",  # 清明
+    "2027-05-03", "2027-05-04", "2027-05-05",  # 劳动节
+    "2027-06-09",  # 端午
+    "2027-09-15",  # 中秋
+    "2027-10-01", "2027-10-04", "2027-10-05", "2027-10-06",
+    "2027-10-07",  # 国庆
+}
+
+
+def _parse_day(day: str) -> _date | None:
+    try:
+        return _date.fromisoformat(day)
+    except (TypeError, ValueError):
+        return None
+
+
+def is_trading_day(day: str) -> bool:
+    """day（YYYY-MM-DD）是不是 A 股交易日（周末和法定休市都不是）。"""
+    parsed = _parse_day(day)
+    if parsed is None:
+        return False
+    return parsed.weekday() < 5 and day not in A_SHARE_HOLIDAYS
+
+
+def last_trading_day(day: str) -> str:
+    """day 当天或之前最近的交易日（周六→周五，元旦→上年最后交易日）。"""
+    parsed = _parse_day(day)
+    if parsed is None:
+        return day
+    while not is_trading_day(parsed.isoformat()):
+        parsed -= timedelta(days=1)
+    return parsed.isoformat()
+
+
+def prev_trading_day(day: str) -> str:
+    """day 之前最近的交易日（长假后首日→假期前最后交易日）。"""
+    parsed = _parse_day(day)
+    if parsed is None:
+        return day
+    return last_trading_day((parsed - timedelta(days=1)).isoformat())
+
+
+def trading_days_between(earlier: str, later: str) -> int | None:
+    """严格介于 earlier 与 later 之间的交易日数。
+
+    正常隔夜、周末、长假后首日都是 0（选股是上一个交易日的）；
+    中间有交易日没更新才 ≥1。later 早于 earlier 或日期非法返回 None。
+    """
+    start, end = _parse_day(earlier), _parse_day(later)
+    if start is None or end is None or end < start:
+        return None
+    count = 0
+    day = start + timedelta(days=1)
+    while day < end:
+        if is_trading_day(day.isoformat()):
+            count += 1
+        day += timedelta(days=1)
+    return count

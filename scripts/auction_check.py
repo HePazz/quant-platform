@@ -66,7 +66,16 @@ from datetime import date as date_cls
 from datetime import timedelta
 from pathlib import Path
 
-from common import load_json, now_cst_hhmm, now_cst_iso, repo_root, save_json, setup_logging, today_cst
+from common import (
+    load_json,
+    now_cst_hhmm,
+    now_cst_iso,
+    repo_root,
+    save_json,
+    setup_logging,
+    today_cst,
+    trading_days_between,
+)
 from market_regime import BRAKE_FACTORS, SEVERITY, STATE_LABELS, load_brake
 
 log = setup_logging("auction_check")
@@ -812,13 +821,15 @@ def check(data_dir: Path, date: str) -> dict:
         parts.append(f"{n_weak} 只跳空走弱")
     if n_err:
         parts.append(f"{n_err} 只行情未取到")
-    # 选股过期提醒：交易日比今天早 3 天以上（长假后），明说一句
-    try:
-        gap = (date_cls.fromisoformat(date) - date_cls.fromisoformat(trade_date)).days
-    except (TypeError, ValueError):
-        gap = 0
-    if gap > 3:
-        parts.append(f"注意：选股是 {gap} 天前（{trade_date}）的，已过期")
+    # 选股过期提醒：按交易日算（2027-01-01 修）。旧版按自然日 >3 天，
+    # 元旦长假后周一（选股 12-31、今天 01-04，隔 4 个自然日）会误报
+    # 过期。正常选股是上一个交易日的，中间隔 0 个交易日；隔了 ≥1 个
+    # 交易日说明中间有晚选股没更新，才提醒。
+    missed = trading_days_between(trade_date, date)
+    if missed is not None and missed >= 1:
+        parts.append(
+            f"注意：选股是 {trade_date} 的，中间隔了 {missed} 个交易日没更新，已过期"
+        )
     summary_text = "；".join(parts) + "。"
     return {
         "date": date,
